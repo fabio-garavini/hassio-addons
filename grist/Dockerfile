@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-FROM gristlabs/grist-oss:1.7.22
+FROM gristlabs/grist-oss:1.7.23
 
 # Container Environment variables
 ENV \
