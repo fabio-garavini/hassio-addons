@@ -1,5 +1,5 @@
 
-FROM francislaboratories/homelogger:0.7.0
+FROM francislaboratories/homelogger:0.7.1
 
 # Generic Addon variables
 ENV \

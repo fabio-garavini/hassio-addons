@@ -1,18 +1,10 @@
-# HomeLogger 0.7.0
+## What's Changed
+* feat: select value inside of input on focus by @vernak2539 in https://github.com/FrancisLaboratories/homelogger/pull/162
+* Node upgraded to v26
+* Go Fiber upgraded to v3
+* Other dependency upgrades
 
-As always, make sure you back up your data before upgrading
+## New Contributors
+* @vernak2539 made their first contribution in https://github.com/FrancisLaboratories/homelogger/pull/162
 
-## Highlights
-
-- **Track home improvements:**  No longer limited to just maintenance and repair records. Now you can record improvements for appliances and spaces, including description, date, cost, notes, and file attachments. Create records directly or when completing a task;
-
-## Compatibility
-
-- Docker client images now use **Node.js 26**.
-
-## Other changes
-
-- Updated frontend dependencies and development tooling.
-
-
-**Full Changelog**: https://github.com/FrancisLaboratories/homelogger/compare/0.6.0...0.7.0
+**Full Changelog**: https://github.com/FrancisLaboratories/homelogger/compare/0.7.0...0.7.1
