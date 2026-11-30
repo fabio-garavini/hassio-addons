@@ -12,7 +12,7 @@ services:
       - 18080:8080
       - 18103:8103
     environment:
-      - TZ=Etc/UTC
+      TZ: Etc/UTC
     volumes:
       - data:/data
       - ./options.json:/data/options.json:ro

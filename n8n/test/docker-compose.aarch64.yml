@@ -5,13 +5,13 @@ services:
     build:
       context: ..
       args:
-        BUILD_ARCH: amd64
+        BUILD_ARCH: aarch64
         BUILD_VERSION: ${VERSION:-latest}
     container_name: n8n-aarch64
     ports:
       - 5678:5678
     environment:
-      - TZ=Etc/UTC
+      TZ: Etc/UTC
     volumes:
       - data:/data
       - ./options.json:/data/options.json:ro

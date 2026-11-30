@@ -9,7 +9,7 @@ services:
         BUILD_VERSION: ${VERSION:-latest}
     container_name: syncthing-amd64
     environment:
-      - TZ=Etc/UTC
+      TZ: Etc/UTC
     ports:
       - "8384:8384"
       - "22000:22000"

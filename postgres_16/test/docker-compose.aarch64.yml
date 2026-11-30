@@ -9,7 +9,7 @@ services:
         BUILD_VERSION: ${VERSION:-latest}
     container_name: postgres_16-aarch64
     environment:
-      - TZ=Etc/UTC
+      TZ: Etc/UTC
     volumes:
       - data:/data
       - ./options.json:/data/options.json:ro

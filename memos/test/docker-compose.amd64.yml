@@ -11,7 +11,7 @@ services:
     ports:
       - 5230:5230
     environment:
-      - TZ=Etc/UTC
+      TZ: Etc/UTC
     volumes:
       - data:/data
       - ./options.json:/data/options.json:ro

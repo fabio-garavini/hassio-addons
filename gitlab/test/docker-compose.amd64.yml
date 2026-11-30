@@ -13,7 +13,7 @@ services:
     #  - 8443:443
       - 2222:22
     environment:
-      - TZ=Etc/UTC
+      TZ: Etc/UTC
     volumes:
       - data:/etc/gitlab
       - ./options.json:/etc/gitlab/options.json:ro

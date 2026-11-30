@@ -13,7 +13,7 @@ services:
       - "7359:7359/udp"
       - "1900:1900/udp"
     environment:
-      - TZ=Etc/UTC
+      TZ: Etc/UTC
     volumes:
       - data:/data
       - ./options.json:/data/options.json:ro

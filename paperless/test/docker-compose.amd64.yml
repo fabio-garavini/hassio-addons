@@ -11,7 +11,7 @@ services:
     ports:
       - 8000:8000
     environment:
-      - TZ=Etc/UTC
+      TZ: Etc/UTC
     volumes:
       - data:/data
       - ./options.json:/data/options.json:ro
