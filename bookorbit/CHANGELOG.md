@@ -1,136 +1,165 @@
 ## Highlights
 
-- **Join the BookOrbit community on Reddit**: r/BookOrbit is now open. Ask for help, show a setup or a library, and trade ideas with other BookOrbit users. Join at https://www.reddit.com/r/BookOrbit/ <!-- icon: MessagesSquare -->
+- **Textures for the Nostalgia glow**: Nostalgia's top glow can wear Galaxy, Warp, Starfield, Constellations, Star trails, Milky Way, the original Squares or nothing. Past 100%, the Top glow slider lets the light fall on the cards. Galaxy is the new default. <!-- icon: Sparkles -->
+
+<img width="600" alt="Galaxy, the new default texture" src="https://github.com/user-attachments/assets/5be7cfe8-4ce5-468f-8eff-07bf46b93f26" />
+<img width="600" alt="Constellations under the dashboard glow" src="https://github.com/user-attachments/assets/d3c9524b-b15b-493f-a880-528f38b1c2a5" />
+<img width="600" alt="Warp under the dashboard glow" src="https://github.com/user-attachments/assets/a9e97784-2b87-48a3-9363-cacbf7982514" />
+<img width="600" alt="Star trails under the dashboard glow" src="https://github.com/user-attachments/assets/ad223f7d-1860-451b-a1f6-7be5e422c2eb" />
+<img width="600" alt="Milky Way under the dashboard glow" src="https://github.com/user-attachments/assets/0a0e727b-d836-4c25-8b2d-69a6592a204b" />
+<img width="600" alt="Pick a texture for the glow" src="https://github.com/user-attachments/assets/59a83ab0-0b7c-4b52-8dc9-783f2d336fc7" />
 
 <hr>
 
-- **Every edition of a book, grouped as one**: Group the ebook, the audiobook, a translation and other printings of one book as editions. Lists, series and author pages show the book once, opened at the edition read last, while each edition keeps its own files and progress. Add edition suggests likely matches. iOS 1.12.0 shows editions too and needs BookOrbit 3.10.0 or later. More info: https://bookorbit.app/book-editions <!-- icon: Layers -->
+- **Upload the book to close a request**: When a release never turns up, an approver can upload the files to the request instead. BookOrbit checks them first (wrong format, too large, several books), then imports, checks and files them like a download. iOS 1.13.0 adds Upload beside Pick Another Release and needs BookOrbit 3.11.0 or later. <!-- icon: Upload -->
 
-<img width="600" alt="Every edition of a book sits under its title" src="https://github.com/user-attachments/assets/fdf5ebfa-c4c8-4ed3-9361-eed27501198e" />
-<img width="600" alt="Every edition in one table" src="https://github.com/user-attachments/assets/6f06c691-5a20-4f38-8a35-a937732d4881" />
-<img width="600" alt="Tick the suggestions to group them" src="https://github.com/user-attachments/assets/b2c00e0d-584b-4442-9881-965a43519c1e" />
-<img width="600" alt="Deleting a book asks about its other editions" src="https://github.com/user-attachments/assets/2a8eb0f9-d99e-420b-ba73-3ec9b0fce127" />
+<img width="600" alt="Upload files beside Try another release" src="https://github.com/user-attachments/assets/ff3d9fd2-921c-4beb-bde0-abe420bf3592" />
+<img width="600" alt="The files are checked before anything is sent" src="https://github.com/user-attachments/assets/c4b231fd-535e-46d1-931b-7e3a9f344fc0" />
 
 <hr>
 
-- **Up Next keeps the audiobooks coming on iOS**: When a book ends, the first book in Up Next plays, or else the next audiobook in its series. A short countdown shows what is next, and Listen now starts it at once. Add books from a book's page or a library menu, reorder the queue, and turn off Continue the series in Player Settings. <!-- icon: ListPlus -->
+- **Half-star ratings for every reader**: Rate a book or a past read in half stars, and readers no longer need permission to edit metadata to give a book their own rating. iOS 1.13.0 offers half stars on servers that support them. <!-- icon: Star -->
 
-<img width="300" alt="The next book plays after a countdown" src="https://github.com/user-attachments/assets/ccfd3d67-09ce-4bfd-9860-cf422fcc4429" />
-<img width="300" alt="The Up Next queue" src="https://github.com/user-attachments/assets/e2a8ce5e-e4ff-4e65-80ab-3f0db2605cf5" />
-<img width="300" alt="Add to Up Next in a book's menu" src="https://github.com/user-attachments/assets/f5a1fa5b-d1e7-498d-9c7f-88ece7fe3a7b" />
-<img width="300" alt="The Continue the series setting" src="https://github.com/user-attachments/assets/02883dfb-67e4-4a8b-8c45-38f553cf94f6" />
+<img width="600" alt="A book rated four and a half stars" src="https://github.com/user-attachments/assets/48067f0f-23e6-401c-9bde-e0e6351b81de" />
+<img width="600" alt="Half stars in the library table" src="https://github.com/user-attachments/assets/ed8ec119-6922-4ac2-9c1e-17a7d8455acf" />
 
 <hr>
 
-- **Browse by genre and tag on iOS**: Library gets a Genres and Tags mode that lists every name with its book count. Each name has a page with its libraries, similar names and books, and the chips on a book and in Search open it. On iPad the index is a table or a cloud. Needs BookOrbit 3.9.0 or later. <!-- icon: Tags -->
+- **A night theme for the reader on iOS**: Under Auto, the reader can wear one theme by day and another at night, set from the Theme tab, Ebook Reader settings or the iPad More page. A book with its own page colour keeps it. <!-- icon: MoonStar -->
 
-<img width="300" alt="Library genres, most books first" src="https://github.com/user-attachments/assets/777d9e79-41e9-4385-91f5-4e779466efee" />
-<img width="300" alt="A genre page, split by library" src="https://github.com/user-attachments/assets/2aac3f9f-9084-4827-800a-2bdd43ab340f" />
-<img width="300" alt="The genre chips on a book open their pages" src="https://github.com/user-attachments/assets/58eb9bc7-a95a-4940-99a8-12c10b66aa7d" />
-<img width="300" alt="Genres in Search open their pages" src="https://github.com/user-attachments/assets/1dd50667-2b49-4422-8a52-ea45952325ca" />
-<img width="600" alt="Genres as a table on iPad" src="https://github.com/user-attachments/assets/d0d04911-7ad8-48e8-8af6-493fdfcd2543" />
-<img width="600" alt="Genres as a cloud on iPad" src="https://github.com/user-attachments/assets/2563f1b9-7139-4fd2-8e3a-c53788156eaf" />
+<img width="300" alt="The reader by day" src="https://github.com/user-attachments/assets/a484f46b-30dc-4fd2-92f2-20202afd2722" />
+<img width="300" alt="The same book at night" src="https://github.com/user-attachments/assets/d57bc4bc-d9aa-4a7e-b530-66b1793f2ff1" />
+<img width="300" alt="A gray page at night" src="https://github.com/user-attachments/assets/e88645e8-60da-4569-8e43-4237b1861a88" />
+<img width="300" alt="Choosing a different theme for night" src="https://github.com/user-attachments/assets/11ea742f-843d-4114-b81a-a3655a234f51" />
 
 <hr>
 
-- **Time left at your own speed, up to 4x on iOS**: The time left in the player now counts at the speed set, so an hour at 1x reads as 40 minutes at 1.5x. The Chapters list forecasts the day the book will be finished at the current pace, and playback speed reaches 4x with twelve presets. <!-- icon: Gauge -->
+- **New Smart Scope rules, and scopes to share**: Gather books in series with gaps, comics by story arc and audiobooks by narrator, in Smart Scopes and the library filter. A scope can be shared as a template that others import, mapping libraries and fields to their own. iOS 1.13.0 offers the arc and narrator rules. <!-- icon: Funnel -->
 
-<img width="300" alt="Time left at 2x, with the whole-book bar" src="https://github.com/user-attachments/assets/3909cb21-8123-4604-bf06-6454b7e396d3" />
-<img width="300" alt="Speeds up to 4x" src="https://github.com/user-attachments/assets/d2475fa0-9d3a-4e09-863f-c8e789fa4dac" />
-<img width="300" alt="The finish forecast above the chapters" src="https://github.com/user-attachments/assets/570ea53f-5f41-43cb-84ac-28d304396bdd" />
-
-<hr>
-
-- **A sleep timer that gives the night back on iOS**: Set any length on hours and minutes wheels, or stop at the end of a chapter, two or three chapters on, or any chapter chosen, each with the time it will pause. Shake the phone to add 15 minutes or one more chapter, and let the book rewind a little when the timer stops so the place is easy to find. <!-- icon: Moon -->
-
-<img width="300" alt="Stop at the end of 2 chapters" src="https://github.com/user-attachments/assets/be19e26b-131f-4fb6-be52-63f133c8d6ea" />
-<img width="300" alt="A custom length on hours and minutes wheels" src="https://github.com/user-attachments/assets/c7347e1d-4307-4425-a11a-7abe2bcf0ec5" />
-<img width="300" alt="Chapter stops with the time each one pauses" src="https://github.com/user-attachments/assets/8961ea3a-2d7a-4d38-9dec-1861ec5b33c0" />
-<img width="300" alt="Choose any chapter to stop at" src="https://github.com/user-attachments/assets/d1a55600-07a5-4afd-aaf4-84d78788e3ba" />
-<img width="300" alt="Shake to extend and rewind when it stops" src="https://github.com/user-attachments/assets/dddd8505-ad9f-4f5c-a313-55a9fde103d6" />
+<img width="600" alt="Narrator and series gap rules in a Smart Scope" src="https://github.com/user-attachments/assets/061156f4-eba3-44c5-96d8-7417bb247fb9" />
+<img width="600" alt="Share a scope as a template" src="https://github.com/user-attachments/assets/fdc7934f-f73a-451d-9987-500d4a866594" />
+<img width="600" alt="Import a shared story arc scope" src="https://github.com/user-attachments/assets/e077ea5c-5281-4cb2-86f3-d74727ecde3f" />
 
 <hr>
 
-- **Pick the colour of narration on iOS**: Text to Speech and Read Along can mark the spoken line in the theme's own colour or one of six, at Subtle, Standard or Strong strength, with the margin icon animated, still or hidden. The choices sit in the Highlighting tab of the Listening panel and in Ebook Reader settings, and stay on the device. <!-- icon: Palette -->
+- **A new look for the book grid**: Hovering a cover now shows one panel at its foot: format stripes, title and author, then Read, Continue or Listen with the progress, quick view and the menu. Long titles show in full on hover or focus, and the metadata score moves into the Details card. <!-- icon: LayoutGrid -->
 
-<img width="300" alt="The Highlighting tab with colour, strength and margin icon" src="https://github.com/user-attachments/assets/9404cb18-33de-4abd-bbd0-71dd83034401" />
-<img width="300" alt="The margin icon hidden" src="https://github.com/user-attachments/assets/c8499387-52cb-46dd-84c6-35deb981f4fa" />
-<img width="300" alt="A strong pink highlight with no margin icon" src="https://github.com/user-attachments/assets/b779fb5b-0e7b-4798-b3b7-6115e89fda39" />
-<img width="300" alt="Ink Trail in green on a dark page" src="https://github.com/user-attachments/assets/7a56cf2c-3645-479d-ace9-c194ce01daa7" />
-<img width="300" alt="The colour, strength and margin icon settings" src="https://github.com/user-attachments/assets/4ef93611-af57-4bb4-9797-f4e38024f05b" />
+<img width="600" alt="The hover panel on a book in progress" src="https://github.com/user-attachments/assets/bb780ec7-3466-480a-9f3c-00b837bf43bb" />
+<img width="300" alt="The hover panel up close" src="https://github.com/user-attachments/assets/7d4b2a6a-19e2-45d8-9699-f8c6b58ee214" />
 
 <hr>
 
-- **A bar for the whole book, and skips from 5 to 90 seconds on iOS**: Player Settings can switch the progress bar from the current chapter to the whole book, with a tick at each chapter start, and the Lock Screen, Control Center and CarPlay follow it. The back and forward skips add 5, 75 and 90 seconds to the lengths from 10 to 60. <!-- icon: SkipForward -->
+- **Audiobooks on Apple Watch, easier to reach on iOS**: The Digital Crown turns the volume and double tap plays or pauses. Books on their way from iPhone show on Watch Home and Library with their progress, and dropped transfers resume. <!-- icon: Watch -->
 
-<img width="300" alt="The Progress bar setting set to Whole book" src="https://github.com/user-attachments/assets/dddd8505-ad9f-4f5c-a313-55a9fde103d6" />
-<img width="300" alt="Skip lengths from 5 to 90 seconds" src="https://github.com/user-attachments/assets/5da0f25e-5391-48ce-ab45-c5942afc87ba" />
+<hr>
+
+- **Statistics that open their books**: Click a genre, author, series or one of the largest books on the Statistics page to open its page, with a single selected library carried over so the count matches the chart. Books that have left the library can be removed from reading history. <!-- icon: ChartPie -->
+
+<hr>
+
+- **Notes on comic and DjVu pages**: Pages with no text to select can now hold a note. The Notes panel lists them with page thumbnails, noted pages are marked on the slider, notes take the highlight colours, and a two-page spread asks which page the note is for. <!-- icon: StickyNote -->
+
+<hr>
+
+- **Read-only libraries on network shares**: Mark a library read-only and BookOrbit leaves its files alone, which suits a share mounted without write access: metadata edits stay in BookOrbit and deleting a book removes only its record. Folder watching switches to polling, and the web app and iOS 1.13.0 explain what is off. <!-- icon: Lock -->
+
+<hr>
+
+- **Volumes, chapters and issues kept apart**: A series now knows whether each book is a volume, a chapter or an issue, so manga volumes and chapters no longer share one number line. Comic runs sort run by run (v2 #1, v2 #2, v3 #1), and gaps, counts and the next book follow. iOS 1.13.0 shows Vol., Ch. and # labels too. <!-- icon: Library -->
 
 <hr>
 
 
 ### Features
 
-* **books:** build story guides for Spanish books ([da24fbe](https://github.com/bookorbit/bookorbit/commit/da24fbe0b7433c2465018db7073974bda11b0c85)) by @neonsolstice, closes [#2281](https://github.com/bookorbit/bookorbit/issues/2281)
-* **books:** group linked books as editions of one work ([4881f1f](https://github.com/bookorbit/bookorbit/commit/4881f1f5aec13ea1ec545b27fb485d3ab639b9d7)) by @neonsolstice, closes [#602](https://github.com/bookorbit/bookorbit/issues/602)
+* **ai:** add OpenCode Go and Zen provider presets ([#2276](https://github.com/bookorbit/bookorbit/issues/2276)) ([b774777](https://github.com/bookorbit/bookorbit/commit/b7747775100a97bef5c2a8e3326afe05fe2b13f8)) by @apoapostolov, closes [#2275](https://github.com/bookorbit/bookorbit/issues/2275) [#2275](https://github.com/bookorbit/bookorbit/issues/2275)
+* **annotations:** add page notes to the comic and DjVu reader ([d632625](https://github.com/bookorbit/bookorbit/commit/d632625c1fff7ee5ae87daf2e563b92f7b48ac8b)) by @neonsolstice, closes [#438](https://github.com/bookorbit/bookorbit/issues/438)
+* **annotations:** include book authors in exports ([8095c7d](https://github.com/bookorbit/bookorbit/commit/8095c7db5b539363e46f76f9fa532d3e13dea138)) by @neonsolstice, closes [#2217](https://github.com/bookorbit/bookorbit/issues/2217)
+* **book-requests:** upload files to close a request ([a65b77d](https://github.com/bookorbit/bookorbit/commit/a65b77d5354d9d4db98502b054e03af40915332d)) by @neonsolstice, closes [#2071](https://github.com/bookorbit/bookorbit/issues/2071)
+* **books:** move metadata score to Details, show progress by status ([966ebf2](https://github.com/bookorbit/bookorbit/commit/966ebf27fd7818d908d676f4f454301e5e553160)) by @neonsolstice, closes [#1258](https://github.com/bookorbit/bookorbit/issues/1258)
+* **books:** rebuild the grid card hover as an editorial dock ([35f5ef0](https://github.com/bookorbit/bookorbit/commit/35f5ef0fa6736efc44e038dc2d09e3e36e8b77c3)) by @neonsolstice
+* **books:** reveal clipped book card labels ([0cedff0](https://github.com/bookorbit/bookorbit/commit/0cedff019479120faab5f2af7db28c99ad023c56)) by @neonsolstice, closes [#2144](https://github.com/bookorbit/bookorbit/issues/2144)
+* **books:** support personal half-star ratings ([2596beb](https://github.com/bookorbit/bookorbit/commit/2596bebefa39949250ac26113148283d0b36988e)) by @neonsolstice, closes [#1429](https://github.com/bookorbit/bookorbit/issues/1429) [#2212](https://github.com/bookorbit/bookorbit/issues/2212) [#962](https://github.com/bookorbit/bookorbit/issues/962)
+* **client:** let the Nostalgia top glow brighten and light the cards ([b7bbbfd](https://github.com/bookorbit/bookorbit/commit/b7bbbfd4d774ff9202d21f41d8b50cdadd7e68cf)) by @neonsolstice
+* **client:** search Library Dock from the command palette ([da0d73b](https://github.com/bookorbit/bookorbit/commit/da0d73b2b3a9edfdffada269c609767fe1ec5d80)) by @neonsolstice, closes [#1937](https://github.com/bookorbit/bookorbit/issues/1937)
+* **client:** show book formats in the request fulfilment picker ([a7bc4d0](https://github.com/bookorbit/bookorbit/commit/a7bc4d0053daef2a6fb85394f8ae43d08b08c714)) by @neonsolstice, closes [#1899](https://github.com/bookorbit/bookorbit/issues/1899)
+* **library:** add indexed series and first year to file naming ([f7a2a5d](https://github.com/bookorbit/bookorbit/commit/f7a2a5df406ac913b5fc6603c0b2465ec5356f98)) by @neonsolstice, closes [#1142](https://github.com/bookorbit/bookorbit/issues/1142)
+* **library:** edit tags in the Library Dock ([5dafc9f](https://github.com/bookorbit/bookorbit/commit/5dafc9fd4368674793db5aee25a1ba580e8db239)) by @neonsolstice, closes [#1472](https://github.com/bookorbit/bookorbit/issues/1472)
+* **library:** support read-only libraries on network shares ([e944953](https://github.com/bookorbit/bookorbit/commit/e944953b09767cf81727b2b6eb797613f002403b)) by @neonsolstice, closes [#1960](https://github.com/bookorbit/bookorbit/issues/1960)
+* **reader:** add an epub toolbar pinning default ([031d5fe](https://github.com/bookorbit/bookorbit/commit/031d5febfee6a996460da9d3a4801e72b587bca5)) by @neonsolstice, closes [#2313](https://github.com/bookorbit/bookorbit/issues/2313)
+* **scanner:** send large web uploads in resumable chunks ([bdd98c5](https://github.com/bookorbit/bookorbit/commit/bdd98c5da5e65a78a0f6ec965690cb78904daee8)) by @neonsolstice, closes [#1745](https://github.com/bookorbit/bookorbit/issues/1745)
+* **series:** order chapters and issues run by run ([9ffc1bf](https://github.com/bookorbit/bookorbit/commit/9ffc1bf32a6064f8c630ab319fffeb3da7c7d871)) by @neonsolstice, closes [#1](https://github.com/bookorbit/bookorbit/issues/1) [#1](https://github.com/bookorbit/bookorbit/issues/1) [#1](https://github.com/bookorbit/bookorbit/issues/1) [#2](https://github.com/bookorbit/bookorbit/issues/2) [#1](https://github.com/bookorbit/bookorbit/issues/1) [#2043](https://github.com/bookorbit/bookorbit/issues/2043)
+* **series:** tell volumes, chapters and issues apart in a series ([78cda2d](https://github.com/bookorbit/bookorbit/commit/78cda2d1ced09f4a37a489123f4d38c2ce4549e6)) by @neonsolstice, closes [#1070](https://github.com/bookorbit/bookorbit/issues/1070)
+* **server:** file audiobook and comic grabs under their own categories ([29001f4](https://github.com/bookorbit/bookorbit/commit/29001f49889cb231ee48371fe4bf0069f95a660a)) by @neonsolstice, closes [#1506](https://github.com/bookorbit/bookorbit/issues/1506)
+* **settings:** let Nostalgia users pick the top glow texture ([e881ac3](https://github.com/bookorbit/bookorbit/commit/e881ac330addc318f51d7f7dd8c2eceaa1fc3d5d)) by @neonsolstice
+* **smart-scope:** add template sharing and import ([50e4ea3](https://github.com/bookorbit/bookorbit/commit/50e4ea3d04c4b34963d63c572412da88295d35d1)) by @neonsolstice
+* **smart-scope:** filter books by narrator ([e53e980](https://github.com/bookorbit/bookorbit/commit/e53e980780da6cd14a29ddd935acc5c2ce87a316)) by @neonsolstice, closes [#1930](https://github.com/bookorbit/bookorbit/issues/1930)
+* **smart-scope:** filter books to series with gaps ([dd74a0b](https://github.com/bookorbit/bookorbit/commit/dd74a0b9d3c1c44badfd15b1f2dab4eef0bfef55)) by @neonsolstice, closes [#941](https://github.com/bookorbit/bookorbit/issues/941)
+* **smart-scope:** filter comics by story arc ([a2bcac5](https://github.com/bookorbit/bookorbit/commit/a2bcac541969b12415f36ddb466aa8187c416184)) by @neonsolstice, closes [#980](https://github.com/bookorbit/bookorbit/issues/980)
+* **stats:** let readers remove history entries for deleted books ([dcb084d](https://github.com/bookorbit/bookorbit/commit/dcb084d295b2fabc45d839f122a5e94aa33c4775)) by @neonsolstice, closes [#2048](https://github.com/bookorbit/bookorbit/issues/2048)
+* **stats:** open the books behind statistics chart entries ([5fcb524](https://github.com/bookorbit/bookorbit/commit/5fcb524f14235ac744dc8ab6b41a7654382f8e16)) by @neonsolstice, closes [#1671](https://github.com/bookorbit/bookorbit/issues/1671)
+* **users:** configure starting permissions and Kindle recipients ([fbe6931](https://github.com/bookorbit/bookorbit/commit/fbe69319742256c225c7323bc813080a38e0a055)) by @neonsolstice, closes [#635](https://github.com/bookorbit/bookorbit/issues/635)
+* **users:** make invitation link expiry configurable ([9f64bcb](https://github.com/bookorbit/bookorbit/commit/9f64bcbe44b1006143dea7c6fcd5c8d3557a3e16)) by @neonsolstice, closes [#2045](https://github.com/bookorbit/bookorbit/issues/2045)
 
 
 ### Bug Fixes
 
-* **authors:** save enrichment settings after upgrades ([d4cd3a6](https://github.com/bookorbit/bookorbit/commit/d4cd3a6014dd833d4c4e63e482f7f8bd7c80c62b)) by @neonsolstice, closes [#2172](https://github.com/bookorbit/bookorbit/issues/2172)
-* **books:** align last read ordering with the reading log ([a149f89](https://github.com/bookorbit/bookorbit/commit/a149f89227e518171c0aac3195abb162271ec198)) by @neonsolstice, closes [#2142](https://github.com/bookorbit/bookorbit/issues/2142)
-* **books:** draw a plain cover for an edition whose cover fails to load ([383bdc4](https://github.com/bookorbit/bookorbit/commit/383bdc47201684f3941e54d9c62f25e9ae056b78)) by @neonsolstice
-* **books:** estimate audiobook progress while a track is unmeasured ([9b9650b](https://github.com/bookorbit/bookorbit/commit/9b9650b13140f0f4f469bdca46b850b5c99c37db)) by @neonsolstice, closes [#1742](https://github.com/bookorbit/bookorbit/issues/1742)
-* **books:** keep renamed files on their own book across rescans ([2a7f326](https://github.com/bookorbit/bookorbit/commit/2a7f326769f3ba0c1ece5b144f81082036f797a0)) by @neonsolstice, closes [#2293](https://github.com/bookorbit/bookorbit/issues/2293)
-* **books:** limit Hardcover progress updates to the selected read ([5f54183](https://github.com/bookorbit/bookorbit/commit/5f54183cc4898204d69f5e38deacf5430310c839)) by @neonsolstice, closes [#1827](https://github.com/bookorbit/bookorbit/issues/1827)
-* **books:** show narrators on books without an audio file ([9419db2](https://github.com/bookorbit/bookorbit/commit/9419db2099c11ae6c2098295eaf94fa6d1a900ac)) by @neonsolstice, closes [#2181](https://github.com/bookorbit/bookorbit/issues/2181)
-* **books:** space synopsis paragraphs like the description editor ([545d7c5](https://github.com/bookorbit/bookorbit/commit/545d7c5e4db004b4ddbc3d3e03db14614740e54b)) by @neonsolstice, closes [#2312](https://github.com/bookorbit/bookorbit/issues/2312)
-* **books:** stop duplicate scans pairing different volumes of a series ([981a78e](https://github.com/bookorbit/bookorbit/commit/981a78e52274c9f1ad9e8750489eb8d1a2d368ef)) by @neonsolstice, closes [#2199](https://github.com/bookorbit/bookorbit/issues/2199)
-* **client:** open cards, rows and tiles in a new tab ([5841d4a](https://github.com/bookorbit/bookorbit/commit/5841d4a8999ae632338015d9449e4200e95996ac)) by @neonsolstice, closes [#1770](https://github.com/bookorbit/bookorbit/issues/1770)
-* **client:** prevent unwanted zoom in mobile library search ([c7e4ab5](https://github.com/bookorbit/bookorbit/commit/c7e4ab5630d31e28282f75bf1894f202b9001de0)) by @neonsolstice, closes [#1938](https://github.com/bookorbit/bookorbit/issues/1938)
-* **collections:** refresh cached book lists after membership changes ([aa7ccac](https://github.com/bookorbit/bookorbit/commit/aa7ccac8775a7a3974fa2b561cb2dfd745b5a56e)) by @neonsolstice, closes [#2098](https://github.com/bookorbit/bookorbit/issues/2098)
-* **cover:** update EPUB cover page dimensions on replacement ([3c9c0e8](https://github.com/bookorbit/bookorbit/commit/3c9c0e8db856a97d6096feac8eef47057f9ae7e5)) by @neonsolstice, closes [#2005](https://github.com/bookorbit/bookorbit/issues/2005)
-* **kobo:** announce fixed-layout comics as EPUB3FL again ([17de0da](https://github.com/bookorbit/bookorbit/commit/17de0da90aeebc0febaeb2409975b599b9ac9824)) by @neonsolstice, closes [#1946](https://github.com/bookorbit/bookorbit/issues/1946)
-* **koreader:** recognise books an older plugin downloaded ([7ef1b0b](https://github.com/bookorbit/bookorbit/commit/7ef1b0b18ce6f5eb3b3b94db6df8a12316213ffc)) by @neonsolstice, closes [#1825](https://github.com/bookorbit/bookorbit/issues/1825)
-* **koreader:** restore the not-on-device list as a list filter ([c7e008d](https://github.com/bookorbit/bookorbit/commit/c7e008d75d9915ebbb27c51b52c61a5d0a1e4ffa)) by @neonsolstice, closes [#1972](https://github.com/bookorbit/bookorbit/issues/1972)
-* **koreader:** skip the open-time progress pull after a layout reload ([cf04f93](https://github.com/bookorbit/bookorbit/commit/cf04f93832a0a89323da16fd82f32ffbc8f59fde)) by @neonsolstice, closes [#2331](https://github.com/bookorbit/bookorbit/issues/2331)
-* **library:** count every file of a book in library size ([cc79f1b](https://github.com/bookorbit/bookorbit/commit/cc79f1bc8e6382bb9fdd7de25e697cec7697c4bf)) by @neonsolstice, closes [#2292](https://github.com/bookorbit/bookorbit/issues/2292)
-* **library:** preserve EPUB metadata when selecting a dock cover ([9074d41](https://github.com/bookorbit/bookorbit/commit/9074d414a0182a7fad4d4b76a184b237c47101e7)) by @neonsolstice, closes [#2267](https://github.com/bookorbit/bookorbit/issues/2267)
-* **library:** show all formats held by each book ([5bdc2bd](https://github.com/bookorbit/bookorbit/commit/5bdc2bd56f753069f58516b58c014c312f371b54)) by @neonsolstice, closes [#1901](https://github.com/bookorbit/bookorbit/issues/1901)
-* **library:** skip unreadable subfolders instead of aborting the scan ([#2285](https://github.com/bookorbit/bookorbit/issues/2285)) ([0d1cb5d](https://github.com/bookorbit/bookorbit/commit/0d1cb5d81cb528736412297b8d10e4c509f37889)) by @jstader, closes [#2006](https://github.com/bookorbit/bookorbit/issues/2006) [#2006](https://github.com/bookorbit/bookorbit/issues/2006)
-* **metadata:** find an ISBN printed next to another number ([e812c37](https://github.com/bookorbit/bookorbit/commit/e812c372694e706986800d5724f09029a674afb3)) by @neonsolstice, closes [#2323](https://github.com/bookorbit/bookorbit/issues/2323)
-* **metadata:** stop sending a referer header to amazon ([864e5f7](https://github.com/bookorbit/bookorbit/commit/864e5f7a6618c4614a68414e3ad6be84c9361452)) by @neonsolstice, closes [#2295](https://github.com/bookorbit/bookorbit/issues/2295)
-* **opds:** recover downloads after library files change ([de42168](https://github.com/bookorbit/bookorbit/commit/de42168c02f7a9a6b8fa95c6e7de4e5e5d0bf8f4)) by @neonsolstice, closes [#1810](https://github.com/bookorbit/bookorbit/issues/1810)
-* **reader:** compare KOReader positions before the first page turn ([e60ab43](https://github.com/bookorbit/bookorbit/commit/e60ab43f6f4c859050a090c2e4a2427d65495193)) by @neonsolstice, closes [#2279](https://github.com/bookorbit/bookorbit/issues/2279)
-* **reader:** show embedded PDF page labels ([d8384f1](https://github.com/bookorbit/bookorbit/commit/d8384f19c3734fc62d3cc64f570a91499f3def72)) by @neonsolstice, closes [#1713](https://github.com/bookorbit/bookorbit/issues/1713)
-* **scanner:** import ISBNs from comic metadata ([2f324a7](https://github.com/bookorbit/bookorbit/commit/2f324a7ee914548d0de7f3b4c642b4dec2fccdcd)) by @neonsolstice, closes [#1595](https://github.com/bookorbit/bookorbit/issues/1595)
-* **server:** clear fulfilled requests from jobs review ([3823d11](https://github.com/bookorbit/bookorbit/commit/3823d11ae74252f72509e794e53dd4baaa1b0bee)) by @neonsolstice, closes [#2288](https://github.com/bookorbit/bookorbit/issues/2288)
-* **server:** count every billed ai attempt against the build's cost ([a3184dd](https://github.com/bookorbit/bookorbit/commit/a3184ddb9bf39cdb645c7d5709175b424b96ab0c)) by @neonsolstice, closes [#2321](https://github.com/bookorbit/bookorbit/issues/2321)
-* **server:** hold an older edition filed against a newer edition's request ([0100b90](https://github.com/bookorbit/bookorbit/commit/0100b9037356ccd2db34f0205f2abe10c4661ae2)) by @neonsolstice, closes [#2309](https://github.com/bookorbit/bookorbit/issues/2309)
-* **server:** identify BookOrbit on Newznab requests ([6fa9292](https://github.com/bookorbit/bookorbit/commit/6fa929241465cf0bb06c0de281aee662fe6e477b)) by @neonsolstice, closes [#1815](https://github.com/bookorbit/bookorbit/issues/1815)
-* **server:** route book requests by the downloaded format ([6a3ed48](https://github.com/bookorbit/bookorbit/commit/6a3ed48309bf08e206f862a99200ba81fda45021)) by @neonsolstice, closes [#2297](https://github.com/bookorbit/bookorbit/issues/2297)
-* **server:** stop idle background workers from polling the database ([58531bc](https://github.com/bookorbit/bookorbit/commit/58531bcd4d6b399eb8278c7afbf41e30b2380223)) by @neonsolstice, closes [#2069](https://github.com/bookorbit/bookorbit/issues/2069)
-* **server:** stop pinning a missing format to a library that refuses it ([87361db](https://github.com/bookorbit/bookorbit/commit/87361db53958461a0cec128efef305e94a89b7f6)) by @neonsolstice, closes [#2133](https://github.com/bookorbit/bookorbit/issues/2133)
-* **server:** sync audiobook progress to StoryGraph ([92f28b3](https://github.com/bookorbit/bookorbit/commit/92f28b39af7a57f3df546978cc7b1a788dc85cc7)) by @neonsolstice, closes [#1866](https://github.com/bookorbit/bookorbit/issues/1866)
-* **settings:** honor blank Prowlarr seed limits ([708373e](https://github.com/bookorbit/bookorbit/commit/708373e8226511e4353f3eef3c24bde85f1fa7d7)) by @neonsolstice, closes [#2002](https://github.com/bookorbit/bookorbit/issues/2002)
+* **auth:** accept username case variants at password login ([1b46a8a](https://github.com/bookorbit/bookorbit/commit/1b46a8a8e65bda2fe30f8b4fbe8cbc5c2c5232a3)) by @neonsolstice, closes [#2018](https://github.com/bookorbit/bookorbit/issues/2018)
+* **authors:** skip Goodreads edit links in biographies ([c251e49](https://github.com/bookorbit/bookorbit/commit/c251e4908ec6405db0ae033505e0aa68fe31b298)) by @neonsolstice, closes [#2372](https://github.com/bookorbit/bookorbit/issues/2372)
+* **book-requests:** search books/comics for ebook requests ([2ae17f8](https://github.com/bookorbit/bookorbit/commit/2ae17f8e7ddcf3a2548d8c6437b4b679c606ed8d)) by @neonsolstice, closes [#2105](https://github.com/bookorbit/bookorbit/issues/2105)
+* **book-requests:** treat hash-named formats as one book ([b84f716](https://github.com/bookorbit/bookorbit/commit/b84f716c380b87b2a228b3a0d2f1cccaa6c5b976)) by @neonsolstice, closes [#2310](https://github.com/bookorbit/bookorbit/issues/2310)
+* **books:** honor the reading threshold for first attempts ([da1abb7](https://github.com/bookorbit/bookorbit/commit/da1abb7fe11e901dc239319624b8e4e2e852f458)) by @neonsolstice, closes [#2371](https://github.com/bookorbit/bookorbit/issues/2371)
+* **books:** keep library files when cleaning missing books ([d49876a](https://github.com/bookorbit/bookorbit/commit/d49876aa982aa3dc8b65ea5350264fb238079e0c)) by @neonsolstice, closes [#1729](https://github.com/bookorbit/bookorbit/issues/1729)
+* **books:** label finished books consistently ([201ae74](https://github.com/bookorbit/bookorbit/commit/201ae74090487f9fafdf67679593b70a7a8ea54d)) by @neonsolstice, closes [#1908](https://github.com/bookorbit/bookorbit/issues/1908)
+* **books:** let interrupted Watch downloads resume ([cedb8c4](https://github.com/bookorbit/bookorbit/commit/cedb8c4ab07271df04ac95ceef96c6c513db36da)) by @neonsolstice
+* **books:** preserve audiobook drafts on chapter save conflicts ([adb5f33](https://github.com/bookorbit/bookorbit/commit/adb5f3302855305e17f961847d80e2fc7c0acb6d)) by @neonsolstice, closes [#2388](https://github.com/bookorbit/bookorbit/issues/2388)
+* **books:** prevent duplicate reads when syncing finish dates ([ba5dbe0](https://github.com/bookorbit/bookorbit/commit/ba5dbe05f0c368667fd11b01281238274b1f3643)) by @neonsolstice, closes [#1771](https://github.com/bookorbit/bookorbit/issues/1771)
+* **books:** show VIP badges for Prowlarr MAM releases ([302a3c9](https://github.com/bookorbit/bookorbit/commit/302a3c947bfa406e5b637315638c8beeb6be99c9)) by @neonsolstice, closes [#1932](https://github.com/bookorbit/bookorbit/issues/1932)
+* **cover:** include AudNexus in manual audiobook cover search ([dcc28d3](https://github.com/bookorbit/bookorbit/commit/dcc28d3820900fd63254d676cd43d7d4edea603f)) by @neonsolstice, closes [#2373](https://github.com/bookorbit/bookorbit/issues/2373)
+* **docker:** build shared types before bundling the client ([51a91d5](https://github.com/bookorbit/bookorbit/commit/51a91d515551961db51fa184e180c420c57e3fa5)) by @neonsolstice
+* **koreader:** list On device books offline without waking Wi-Fi ([e26bfdf](https://github.com/bookorbit/bookorbit/commit/e26bfdf946c810fab319c2f1993c4f4e1aaac5d7)) by @neonsolstice, closes [#2361](https://github.com/bookorbit/bookorbit/issues/2361)
+* **library:** preserve existing sidecars when joining book formats ([9860253](https://github.com/bookorbit/bookorbit/commit/986025314b8827b96651651176284d040e2365d9)) by @neonsolstice, closes [#2176](https://github.com/bookorbit/bookorbit/issues/2176)
+* **metadata:** compare stored comic fields ([f648cac](https://github.com/bookorbit/bookorbit/commit/f648cac5399d0b17897a9a168fa37f0da679c62b)) by @neonsolstice, closes [#2396](https://github.com/bookorbit/bookorbit/issues/2396)
+* **metadata:** decode legacy Ghostscript XMP text ([a954912](https://github.com/bookorbit/bookorbit/commit/a9549124505ddc818d56cb348cd9cb619e02293e)) by @neonsolstice, closes [#2344](https://github.com/bookorbit/bookorbit/issues/2344)
+* **opds:** show account names beside the read-aloud delivery picker ([deaaeb8](https://github.com/bookorbit/bookorbit/commit/deaaeb8a535e3d8c908e51f1f47dc31e586571eb)) by @neonsolstice, closes [#2054](https://github.com/bookorbit/bookorbit/issues/2054)
+* **reader:** open EPUBs with obfuscated fonts over HTTP ([17ffd73](https://github.com/bookorbit/bookorbit/commit/17ffd73efc41bfe7d471204799f5e4462a7c1b03)) by @neonsolstice, closes [#2397](https://github.com/bookorbit/bookorbit/issues/2397)
+* **reader:** reflow epub content beside the pinned sidebar ([fc6ef3e](https://github.com/bookorbit/bookorbit/commit/fc6ef3ec094b0a7998e794fce9449ea9bad06d47)) by @neonsolstice, closes [#2382](https://github.com/bookorbit/bookorbit/issues/2382)
+* **scanner:** keep same-stem sidecars with folder books ([245d5c7](https://github.com/bookorbit/bookorbit/commit/245d5c7fcb3335037d4e7b83b1f84bb8e72387bc)) by @neonsolstice, closes [#2175](https://github.com/bookorbit/bookorbit/issues/2175)
+* **series:** restore the library filter on phones ([22d6ca8](https://github.com/bookorbit/bookorbit/commit/22d6ca8ac8db80b1e6e14586f6d59912472aa4cb)) by @neonsolstice, closes [#2215](https://github.com/bookorbit/bookorbit/issues/2215)
+* **server:** run app-info update checks in the background ([3c798fa](https://github.com/bookorbit/bookorbit/commit/3c798fa2f365d53db73d5029a710c8c4ff4238e1)) by @neonsolstice, closes [#2346](https://github.com/bookorbit/bookorbit/issues/2346)
+* **server:** settle held requests filed or discarded in the library dock ([197c7ca](https://github.com/bookorbit/bookorbit/commit/197c7ca829b42bc3bda6a54e4229acc0d74fddeb)) by @neonsolstice, closes [#2341](https://github.com/bookorbit/bookorbit/issues/2341)
+* **settings:** restore manual tts voice entry and LocalAI import ([690841c](https://github.com/bookorbit/bookorbit/commit/690841c4bd24801c68465c06de4f76e046c56c14)) by @neonsolstice, closes [#1522](https://github.com/bookorbit/bookorbit/issues/1522)
+* **smart-scope:** count audiobook playback in reading progress ([03ab268](https://github.com/bookorbit/bookorbit/commit/03ab268609e9bc0b1793e51e0f8b75da6d8c74b1)) by @neonsolstice, closes [#2177](https://github.com/bookorbit/bookorbit/issues/2177)
+* **stats:** count reading sessions once in author-genre chord ([6f8c255](https://github.com/bookorbit/bookorbit/commit/6f8c255c97e5c42be659df9705fd4870545485c9)) by @neonsolstice, closes [#2345](https://github.com/bookorbit/bookorbit/issues/2345)
+* **stats:** keep reading sessions when their book file is deleted ([8f72742](https://github.com/bookorbit/bookorbit/commit/8f7274204448e2f652ceeabef328c8c134526176)) by @neonsolstice
+* **stats:** record rereads from KOReader page statistics ([0792640](https://github.com/bookorbit/bookorbit/commit/07926403dc885b5b0250f9eec372464a1b275ea4)) by @neonsolstice, closes [#2356](https://github.com/bookorbit/bookorbit/issues/2356)
 
 
 ### Internationalization
 
-* **client:** sync translations from Crowdin ([#2162](https://github.com/bookorbit/bookorbit/issues/2162)) ([fc87a2a](https://github.com/bookorbit/bookorbit/commit/fc87a2a241c6b348550a4bfb031c5d57f6e406a5)) by @neonsolstice
+* **client:** sync translations from Crowdin ([#2364](https://github.com/bookorbit/bookorbit/issues/2364)) ([3f2c882](https://github.com/bookorbit/bookorbit/commit/3f2c88295c9517af52c136913fc78d0a379ce009)) by @neonsolstice
+* **client:** sync translations from Crowdin ([#2376](https://github.com/bookorbit/bookorbit/issues/2376)) ([1b6847e](https://github.com/bookorbit/bookorbit/commit/1b6847ee4c66103a9b9cfb56ab39d8958a2b1e2b)) by @neonsolstice
+* **koreader:** load plugin translations, add Spanish and Russian ([#2343](https://github.com/bookorbit/bookorbit/issues/2343)) ([594f7b8](https://github.com/bookorbit/bookorbit/commit/594f7b82ff2258dbc5850e4bfcf3da822430555b)) by @zeedif, closes [#2274](https://github.com/bookorbit/bookorbit/issues/2274) [#1750](https://github.com/bookorbit/bookorbit/issues/1750)
+
+
+### Security
+
+* **koreader:** rate-limit failed KOReader header sign-ins ([17aba9e](https://github.com/bookorbit/bookorbit/commit/17aba9e9974f1ac333c8707a3510077d16667b24)) by @neonsolstice, closes [#2202](https://github.com/bookorbit/bookorbit/issues/2202)
+
+
+### Performance
+
+* **books:** use trigram indexes for quick search ([240d7c1](https://github.com/bookorbit/bookorbit/commit/240d7c1f95ab14018ae0c3876493bd8c08825f0c)) by @neonsolstice, closes [#2393](https://github.com/bookorbit/bookorbit/issues/2393)
+* **library:** pause watchers during book moves instead of restarting them ([4911c65](https://github.com/bookorbit/bookorbit/commit/4911c65c9ec31d96035f49dfb9e6368ff4766181)) by @neonsolstice, closes [#2348](https://github.com/bookorbit/bookorbit/issues/2348)
+* **scanner:** cut per-book work in full library scans ([1d52fb6](https://github.com/bookorbit/bookorbit/commit/1d52fb655a09f6832cf9aa873b81cabda10255db)) by @neonsolstice, closes [#2349](https://github.com/bookorbit/bookorbit/issues/2349)
+* **server:** fetch accessible library IDs directly ([55144d1](https://github.com/bookorbit/bookorbit/commit/55144d1d756e4850b117782f1ecc80f7361bcf25)) by @neonsolstice, closes [#2347](https://github.com/bookorbit/bookorbit/issues/2347)
 
 ---
 
 **Docker**
 
 ```bash
-docker pull ghcr.io/bookorbit/bookorbit:3.10.0
+docker pull ghcr.io/bookorbit/bookorbit:3.11.0
 ```
 
 Multi-arch: `linux/amd64` and `linux/arm64`.
-
-
-<!-- release-metadata -->
-
-[Full diff](https://github.com/bookorbit/bookorbit/compare/v3.9.0...v3.10.0)
-
