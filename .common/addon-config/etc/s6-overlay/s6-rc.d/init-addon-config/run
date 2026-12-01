@@ -28,7 +28,7 @@ while IFS="=" read -r key value; do
             ;;
     esac
 
-    export "$env"
+    export "$key=$value"
 
     # set .env
     echo "$env" >> /.env || true
@@ -58,6 +58,23 @@ done < <(
         | "\(.key)=\(.value|tostring)"
     ' "$OPTIONS_SOURCE"
 )
+
+# Bashio requires a numeric level as soon as it is loaded.
+case "${LOG_LEVEL:-}" in
+    0|off) export LOG_LEVEL=0 ;;
+    1|fatal) export LOG_LEVEL=1 ;;
+    2|error) export LOG_LEVEL=2 ;;
+    3|warning) export LOG_LEVEL=3 ;;
+    4|notice) export LOG_LEVEL=4 ;;
+    5|info) export LOG_LEVEL=5 ;;
+    6|debug) export LOG_LEVEL=6 ;;
+    7|trace) export LOG_LEVEL=7 ;;
+    8|all) export LOG_LEVEL=8 ;;
+esac
+
+if [[ -n "${LOG_LEVEL:-}" ]] && [ -d /var/run/s6/container_environment ]; then
+    printf '%s' "${LOG_LEVEL}" > /var/run/s6/container_environment/LOG_LEVEL
+fi
 
 if [ -n "$TZ" ] && [ -f "/usr/share/zoneinfo/$TZ" ]; then
     if [ -f /usr/share/zoneinfo/"$TZ" ]; then

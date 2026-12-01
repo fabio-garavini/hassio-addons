@@ -15,6 +15,16 @@ certfile="/ssl/$(jq -r '.certfile' $OPTIONS_SOURCE)"
 keyfile="/ssl/$(jq -r '.keyfile' $OPTIONS_SOURCE)"
 ingress_user="$(jq -r '.ingress_user' $OPTIONS_SOURCE)"
 
+nginx_verbose=false
+case "${LOG_LEVEL:-}" in
+    trace|all|7|8) nginx_verbose=true ;;
+esac
+
+printf '{ "verbose": %s }' "${nginx_verbose}" \
+    | tempio \
+        -template /etc/nginx/templates/logging.gtpl \
+        -out /etc/nginx/includes/logging.conf
+
 # Generate upstream configuration
 printf '{ "port": "%s" }' "$service_port" \
     | tempio \
