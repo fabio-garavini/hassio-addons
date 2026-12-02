@@ -15,6 +15,10 @@ ENV \
     S6_SERVICES_READYTIME=50
 
 ENV \
+    SERVICE_PORT=80 \
+    NGINX_PORT=8080
+
+ENV \
 #    APP_URL="*" \
     APP_ENV=production \
     APP_DEBUG=false \
