@@ -62,4 +62,10 @@ chown -R node:node /config/binary /config/medplum
 chmod 700 /config/medplum
 chmod 600 /config/medplum/signing-key.pem /config/medplum/signing-key.pass
 
-echo "[init-medplum] Medplum storage and signing key are ready"
+# Start from pristine app assets so URL changes work on restart.
+rm -rf /var/www/medplum
+mkdir -p /var/www/medplum
+cp -a /opt/medplum/app/. /var/www/medplum/
+node /usr/local/bin/medplum-app-config.js
+
+echo "[init-medplum] Medplum storage, signing key, and app assets are ready"
