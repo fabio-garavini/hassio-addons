@@ -1,6 +1,7 @@
-#!/command/with-contenv bash
+#!/command/with-contenv bashio
 # shellcheck shell=bash
 
 set -e
 
+bashio::log.info "[svc-n8n] Starting n8n"
 exec n8n start
