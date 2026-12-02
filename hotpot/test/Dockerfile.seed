@@ -1,0 +1,6 @@
+# renovate: datasource=docker packageName=ghcr.io/erik/hotpot
+ARG HOTPOT_VERSION=v0.4.0
+FROM ghcr.io/erik/hotpot:${HOTPOT_VERSION}
+
+COPY options.json /seed/options.json
+COPY share/ /seed/share/

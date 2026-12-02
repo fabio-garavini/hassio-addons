@@ -2,43 +2,83 @@
 
 [![Source: Hotpot](https://img.shields.io/badge/Source-Hotpot-blue?logo=git)](https://github.com/erik/hotpot)
 
-Hotpot is a heatmap renderer and tile server for GPS activity data. Activities and privacy settings are stored in the persistent `/data/hotpot.sqlite3` database and are included in app backups.
+Hotpot renders customizable heatmaps from GPS tracks in GPX, TCX, and FIT files. It includes a web interface, an XYZ tile server, activity inspection, image rendering, and optional activity uploads.
 
-## Installation
+## Quick start
 
-1. Install the Hotpot app.
-1. Review the configuration and start the app.
-1. Select **Open Web UI** to open Hotpot through Home Assistant Ingress. You can also enable **Show in sidebar**.
-1. Enable `UPLOAD` and set `HOTPOT_UPLOAD_TOKEN` if you want to import activities from the browser.
+1. Install Hotpot and start the app with its default settings.
+1. Select **Open Web UI** to open Hotpot through Home Assistant Ingress. Enable **Show in sidebar** for quick access.
+1. Copy GPX, TCX, or FIT files to `/share/hotpot` and restart the app to import them. You can skip this step if you prefer browser uploads.
+1. Enable **Activity Uploads** if you want to drag files into Hotpot's upload modal. Set an **Upload Token** before allowing uploads from outside Ingress.
 
-Ingress does not require any network configuration. To access Hotpot directly instead, map port `8080` in the app's network settings. HTTPS is enabled by default for direct access; set `ssl` to `false` for HTTP. The `ssl` option does not affect Ingress. If the configured certificate is unavailable, the app generates a self-signed certificate.
+All configuration changes require an app restart.
 
-## Configuration
+## Configuration options
 
-### Server features
+| Configuration field | Default value | Description |
+| --- | --- | --- |
+| SSL | `true` | Use HTTPS for direct access. A self-signed certificate is generated when no certificate is available. This does not affect Ingress. |
+| SSL Certificate File | `fullchain.pem` | Certificate filename in Home Assistant's `/ssl` directory. |
+| SSL Private Key File | `privkey.pem` | Private-key filename in Home Assistant's `/ssl` directory. |
+| Activity Uploads | `false` | Allow activity uploads through the browser and the `/upload` endpoint. |
+| Image Rendering | `false` | Allow heatmap image exports through the `/render` endpoint. |
+| Activity Inspection | `true` | Allow activity lookup near a point in the web UI. |
+| External Activity Fetching | `false` | Allow pull imports through `/fetch/intervals.icu`. An intervals.icu API key is required. |
+| Strava Webhook | `false` | Enable Strava webhook endpoints after completing Hotpot's OAuth setup. |
+| CORS | `false` | Allow cross-origin GET requests. |
+| Log Level | `info` | Set the Bashio log level. All, trace, and debug also enable verbose Hotpot logs. Other levels use normal Hotpot info logging. |
+| Activity Import Folder | `hotpot` | Folder relative to `/share` or an absolute path inside `/share` that is imported during startup. Leave it empty to disable folder imports. |
+| Upload Token | None | Bearer token used to authenticate activity upload and fetch requests. |
+| intervals.icu API Key | None | API key used to import activities from intervals.icu. |
+| Strava Client ID | None | Client ID of your Strava API application. |
+| Strava Client Secret | None | Client secret of your Strava API application. |
+| Strava Webhook Secret | None | Secret used to validate Strava webhook requests. |
 
-- `UPLOAD`: Enable browser and HTTP activity uploads. Disabled by default. Set a strong `HOTPOT_UPLOAD_TOKEN` before exposing the app externally; without a token, uploads are unauthenticated.
-- `RENDER`: Enable the `/render` image export endpoint.
-- `INSPECT`: Enable activity inspection in the web UI. Enabled by default.
-- `FETCH`: Enable `/fetch/intervals.icu`. Requires `INTERVALS_ICU_API_KEY`; requests use `HOTPOT_UPLOAD_TOKEN` for authentication when one is configured.
-- `STRAVA_WEBHOOK`: Enable Strava webhook endpoints. Requires `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, and `STRAVA_WEBHOOK_SECRET`. Complete Hotpot's Strava OAuth setup before enabling this option.
-- `CORS`: Allow cross-origin GET requests.
-- `VERBOSE`: Enable verbose Hotpot logging.
+## Storage and imports
 
-### Network and credentials
+Activities and privacy settings are stored in `/config/hotpot.sqlite3`. This is the persistent app-config directory, which you can access through Samba, SSH, or a file editor. It is included in app backups. Do not edit the SQLite database while Hotpot is running.
 
-- `ssl`: Enable HTTPS for the external web UI.
-- `certfile` and `keyfile`: Certificate files in Home Assistant's `/ssl` directory.
-- `TZ`: Time zone, for example `Europe/Rome`.
-- `HOTPOT_UPLOAD_TOKEN`: Bearer token for upload and fetch requests.
-- `INTERVALS_ICU_API_KEY`: API key for intervals.icu imports.
-- `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_WEBHOOK_SECRET`: Strava application credentials.
+An existing `/data/hotpot.sqlite3` database is moved to app-config storage automatically during the first startup of this release. If both locations contain a database, the app-config database is used and a warning is logged.
 
-## Activity files
+The Home Assistant `share` directory is mounted read-only at `/share`. Copy activity files to `/share/hotpot` using Samba, SSH, or a file editor, then restart Hotpot. Subfolders are supported. Imports preserve source files and deduplicate them by canonical path. Repeating an import from the same folder is safe. Files imported from a different folder are treated as new files. Replacing an already imported file in place is skipped rather than refreshed.
 
-The Home Assistant `share` directory is mounted at `/share`. It can be used for activity exports and files that you want to process with Hotpot's command-line tools. Browser uploads are the simplest way to import individual GPX, TCX, or FIT files.
+## Direct access
 
-For filtering, privacy masks, bulk imports, and Strava setup, see the [upstream Hotpot documentation](https://github.com/erik/hotpot).
+Ingress is the recommended way to use Hotpot and needs no network configuration. To access Hotpot directly, map port `8080` in the app's network settings and restart the app. HTTPS is enabled by default. Direct access uses HTTP when SSL is disabled.
+
+Hotpot does not provide authentication for viewing the web UI, heatmaps, tiles, or activity metadata. The upload token protects only upload and fetch requests. Publish the direct port only on networks you trust. For untrusted networks, use Ingress or an authenticated reverse proxy that you manage separately.
+
+## intervals.icu
+
+Create an API key under **Settings → Developer Settings** in intervals.icu. Add it to Hotpot and enable **External Activity Fetching**. Set an **Upload Token** to authenticate fetch requests.
+
+When port `8080` is mapped, another app on the Home Assistant network can trigger a 30-day import with:
+
+```bash
+curl -k -X POST \
+  'https://3b88f413-hotpot:8080/fetch/intervals.icu?lookback=30' \
+  --header 'Authorization: Bearer ACCESS_TOKEN'
+```
+
+Replace `ACCESS_TOKEN` with your token. Replace the hostname and port with your Home Assistant address when calling from outside the app network. Use `-k` only with a self-signed certificate. A Home Assistant automation can call this endpoint periodically. Stable Hotpot does not schedule fetches itself.
+
+Garmin activities can be imported indirectly when they are available through intervals.icu. Direct Garmin Personal API support is not part of the stable Hotpot release used by this app.
+
+## Strava
+
+Strava integration requires a Strava API application, all three Strava credentials, a completed Hotpot OAuth flow, and a publicly reachable HTTPS callback. Enable **Strava Webhook** only after completing that setup.
+
+The app exposes the webhook endpoint but does not provide a guided `strava-auth` workflow. Consult the [upstream Hotpot documentation](https://github.com/erik/hotpot/tree/v0.4.0#strava-webhook) for the OAuth and callback requirements. Strava also applies its own membership and API restrictions.
+
+## Advanced features and limitations
+
+Hotpot's web interface supports heatmap gradients, activity filters, tile URLs, and optional image rendering. Privacy masks, Strava export metadata joins, import trimming, database resets, and custom database paths are not exposed as app options. These advanced operations require manual container access and the upstream CLI documentation. The `sqlite3` command-line client is not installed in the app image.
+
+## Help and license
+
+Report app packaging problems in the [repository issue tracker](https://github.com/fabio-garavini/hassio-addons/issues). Report upstream Hotpot problems in the [Hotpot issue tracker](https://github.com/erik/hotpot/issues).
+
+Hotpot is distributed under the [GNU General Public License v3.0](https://github.com/erik/hotpot/blob/v0.4.0/COPYING).
 
 <!-- APP_AUTHOR_START -->
 <hr>

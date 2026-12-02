@@ -11,6 +11,8 @@
 - Import and visualize GPS activities locally.
 - Customize heatmap colors and filter activities by their metadata.
 - Hide sensitive areas with configurable privacy masks.
+- Import GPX, TCX, and FIT files automatically from a Home Assistant share folder.
+- Store activities and privacy settings in persistent app-config storage included in backups.
 - Upload activities from the browser or fetch them from intervals.icu.
 - Optional Strava webhook integration.
 - Home Assistant Ingress and optional direct HTTP/HTTPS access through the shared app proxy.

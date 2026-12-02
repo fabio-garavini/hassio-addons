@@ -1,0 +1,65 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+
+set -e
+
+database_path=/config/hotpot.sqlite3
+legacy_database_path=/data/hotpot.sqlite3
+
+mkdir -p /config
+
+if [[ -f "${legacy_database_path}" ]]; then
+    if [[ ! -e "${database_path}" ]]; then
+        bashio::log.info "[init-hotpot-import] Moving the database to app config storage"
+        mv "${legacy_database_path}" "${database_path}"
+        for suffix in -wal -shm; do
+            if [[ -f "${legacy_database_path}${suffix}" ]]; then
+                mv "${legacy_database_path}${suffix}" "${database_path}${suffix}"
+            fi
+        done
+    else
+        bashio::log.warning "[init-hotpot-import] Ignoring the legacy database because ${database_path} already exists"
+    fi
+fi
+
+import_folder="${IMPORT_FOLDER:-}"
+
+if [[ -z "${import_folder}" ]]; then
+    bashio::log.info "[init-hotpot-import] No import folder configured. Skipping activity import"
+    exit 0
+fi
+
+if [[ "/${import_folder}/" == *"/../"* ]]; then
+    bashio::log.error "[init-hotpot-import] IMPORT_FOLDER must stay inside /share and cannot contain '..'"
+    exit 1
+fi
+
+if [[ "${import_folder}" = /* ]]; then
+    import_path="${import_folder}"
+else
+    import_path="/share/${import_folder}"
+fi
+
+if [[ ! -d "${import_path}" ]]; then
+    bashio::log.info "[init-hotpot-import] Import folder ${import_path} does not exist. Skipping activity import"
+    exit 0
+fi
+
+share_path=$(realpath -e /share)
+import_path=$(realpath -e "${import_path}")
+
+if [[ "${import_path}" == "${share_path}" || "${import_path}" != "${share_path}/"* ]]; then
+    bashio::log.error "[init-hotpot-import] IMPORT_FOLDER must resolve to a folder inside /share"
+    exit 1
+fi
+
+args=(--db "${database_path}")
+
+if [[ "${LOG_LEVEL:-5}" -ge 6 ]]; then
+    args+=(--verbose)
+fi
+
+bashio::log.info "[init-hotpot-import] Importing activities from ${import_path}"
+if ! hotpot "${args[@]}" import "${import_path}"; then
+    bashio::log.error "[init-hotpot-import] Activity import failed. Check the files in ${import_path}"
+fi

@@ -1,5 +1,17 @@
 name: hotpot-amd64
 services:
+  seed:
+    build:
+      context: .
+      dockerfile: Dockerfile.seed
+    restart: "no"
+    entrypoint: ["/bin/sh"]
+    volumes:
+      - data:/data
+      - config:/config
+      - share:/share
+    command: ["-c", "cp /seed/options.json /data/options.json && cp -R /seed/share/. /share/ && if [ ! -f /config/hotpot.sqlite3 ]; then hotpot --db /data/hotpot.sqlite3 import /share/hotpot; fi"]
+
   hotpot-amd64:
     image: fabioogaravini/hassio-hotpot:${VERSION:-latest}-amd64
     build:
@@ -8,17 +20,20 @@ services:
         BUILD_ARCH: amd64
         BUILD_VERSION: ${VERSION:-latest}
     container_name: hotpot-amd64
+    depends_on:
+      seed:
+        condition: service_completed_successfully
     ports:
       - 8080:8080
     environment:
-      TZ: Etc/UTC
+      - TZ=Etc/UTC
     volumes:
       - data:/data
-      - ./options.json:/data/options.json:ro
+      - config:/config
+      - share:/share:ro
       - ssl:/ssl
-      - share:/share
     healthcheck:
-      test: ["CMD-SHELL", "curl -fk https://127.0.0.1:8080/api/activity-count | grep -qx 0 && curl -fk -H 'X-Ingress-Path: /api/hassio_ingress/test' https://127.0.0.1:8080/ | grep -q 'src=\"/api/hassio_ingress/test/static/main.js\"' && curl -fk -H 'X-Ingress-Path: /api/hassio_ingress/test' https://127.0.0.1:8080/static/main.js | grep -q 'fetch(\"/api/hassio_ingress/test/upload\"' && curl -fk -H 'X-Ingress-Path: /api/hassio_ingress/test' https://127.0.0.1:8080/ | grep -q 'map.addImage(event.id, map.getImage(\"circle_11\").data)' && curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8099 | grep -qx 403 && test -f /data/hotpot.sqlite3"]
+      test: ["CMD-SHELL", "curl -fk https://127.0.0.1:8080/api/activity-count | grep -qx 1 && curl -fk --compressed -H 'Accept-Encoding: gzip' -H 'X-Ingress-Path: /api/hassio_ingress/test' https://127.0.0.1:8080/ | grep -q 'src=\"/api/hassio_ingress/test/static/main.js\"' && curl -fk --compressed -H 'Accept-Encoding: gzip' -H 'X-Ingress-Path: /api/hassio_ingress/test' https://127.0.0.1:8080/static/main.js | grep -q 'fetch(\"/api/hassio_ingress/test/upload\"' && curl -fk --compressed -H 'Accept-Encoding: gzip' -H 'X-Ingress-Path: /api/hassio_ingress/test' https://127.0.0.1:8080/ | grep -q 'map.addImage(event.id, map.getImage(\"circle_11\").data)' && curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8099 | grep -qx 403 && test ! -e /data/hotpot.sqlite3 && test -f /config/hotpot.sqlite3"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -26,5 +41,6 @@ services:
 
 volumes:
   data:
-  ssl:
+  config:
   share:
+  ssl:
