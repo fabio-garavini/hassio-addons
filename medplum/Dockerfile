@@ -68,7 +68,7 @@ ARG S6_OVERLAY_VERSION="3.2.1.0"
 ARG TEMPIO_VERSION="2024.11.2"
 
 COPY .common/addon-base /
-RUN /usr/local/bin/install-addon-base-debian.sh
+RUN /usr/local/bin/install-app-base-debian.sh
 
 # Install PostgreSQL 16 from PGDG and Redis from Debian.
 RUN set -eux; \

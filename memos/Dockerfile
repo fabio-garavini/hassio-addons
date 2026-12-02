@@ -33,13 +33,8 @@ ENV \
     SERVICE_PORT=80 \
     NGINX_PORT=5230
 
-# NGINX Install
-RUN \
-    apk add --no-cache \
-        bash \
-        openssl \
-        nginx \
-    && rm -rf /etc/nginx
+# Bash install
+RUN apk add --no-cache bash
 
 # Shell
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -52,49 +47,8 @@ ARG BASHIO_VERSION="v0.20.0"
 ARG S6_OVERLAY_VERSION="3.2.1.0"
 # renovate: datasource=github-releases packageName=home-assistant/tempio
 ARG TEMPIO_VERSION="2024.11.2"
-RUN \
-    apk add --no-cache --virtual .build-dependencies \
-        tar \
-        xz \
-    \
-    && apk add --no-cache \
-        libcrypto3 \
-        libssl3 \
-        musl-utils \
-        musl \
-        curl \
-        jq \
-        tzdata \
-    \
-    && S6_ARCH="${BUILD_ARCH}" \
-    && if [ "${BUILD_ARCH}" = "i386" ]; then S6_ARCH="i686"; \
-    elif [ "${BUILD_ARCH}" = "amd64" ]; then S6_ARCH="x86_64"; \
-    elif [ "${BUILD_ARCH}" = "armv7" ]; then S6_ARCH="arm"; fi \
-    \
-    && curl -L -s "https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-noarch.tar.xz" \
-        | tar -C / -Jxpf - \
-    \
-    && curl -L -s "https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-${S6_ARCH}.tar.xz" \
-        | tar -C / -Jxpf - \
-    \
-    && curl -L -s "https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-symlinks-noarch.tar.xz" \
-        | tar -C / -Jxpf - \
-    \
-    && curl -L -s "https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-symlinks-arch.tar.xz" \
-        | tar -C / -Jxpf - \
-    \
-    && curl -J -L "https://github.com/hassio-addons/bashio/archive/${BASHIO_VERSION}.tar.gz" -o /tmp/bashio.tar.gz \
-    && mkdir /tmp/bashio \
-    && tar zxvf /tmp/bashio.tar.gz --strip 1 -C /tmp/bashio \
-    \
-    && mv /tmp/bashio/lib /usr/lib/bashio \
-    && ln -s /usr/lib/bashio/bashio /usr/bin/bashio \
-    \
-    && curl -L -s "https://github.com/home-assistant/tempio/releases/download/${TEMPIO_VERSION}/tempio_${BUILD_ARCH}" -o /usr/bin/tempio \
-    && chmod a+x /usr/bin/tempio \
-    \
-    && apk del --no-cache --purge .build-dependencies \
-    && rm -rf /tmp/*
+COPY .common/addon-base /
+RUN /usr/local/bin/install-app-base-alpine.sh
 
 ENV PATH="$PATH:/usr/lib/postgresql/$PG_MAJOR/bin:/usr/lib/bin"
 

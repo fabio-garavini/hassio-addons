@@ -81,9 +81,8 @@ ARG BASHIO_VERSION="v0.20.0"
 ARG S6_OVERLAY_VERSION="3.2.1.0"
 # renovate: datasource=github-releases packageName=home-assistant/tempio
 ARG TEMPIO_VERSION="2024.11.2"
-ARG INSTALL_NGINX=false
 COPY .common/addon-base /
-RUN /usr/local/bin/install-addon-base-alpine.sh
+RUN /usr/local/bin/install-app-base-alpine.sh
 
 # renovate: datasource=github-releases packageName=n8n-io/task-runner-launcher
 ARG LAUNCHER_VERSION=1.6.0
