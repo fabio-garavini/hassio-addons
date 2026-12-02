@@ -113,7 +113,10 @@ if [[ -f /config/www/nextcloud/config/needs_migration ]] || [[ -f /tmp/needs_ins
 
     if [[ -f /config/www/nextcloud/config/needs_migration ]] || [[ -f /tmp/needs_upgrade ]]; then
         # Upgrade
-        occ upgrade
+        if ! occ upgrade; then
+            bashio::log.error "Nextcloud upgrade failed!"
+            exit 1
+        fi
     elif [[ -f /tmp/needs_install ]]; then
         # Install
         echo "New nextcloud instance"
@@ -144,8 +147,8 @@ if [[ -f /config/www/nextcloud/config/needs_migration ]] || [[ -f /tmp/needs_ins
             if [[ $? -eq 0 ]]; then
                 echo "Nextcloud installation successful!"
             else
-                echo "Nextcloud installation failed!"
-                echo "Please run the web-based installer or check the logs."
+                bashio::log.error "Nextcloud installation failed!"
+                exit 1
             fi
         else
             echo "Please run the web-based installer on first connect!"

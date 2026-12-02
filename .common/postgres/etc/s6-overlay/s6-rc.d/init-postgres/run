@@ -2,13 +2,15 @@
 # shellcheck shell=bash
 
 if ${DELETE_DB:-false} && ${RESTORE_BACKUP:-false}; then
-  rm -rf $PGDATA
+  if [[ ! -f "${BACKUP_LOCATION:-}" || ! -r "${BACKUP_LOCATION:-}" ]]; then
+    bashio::log.error "Backup file not found or not readable: ${BACKUP_LOCATION:-<unset>}"
+    exit 1
+  fi
+  rm -rf "$PGDATA"
 fi
 
-# Initialize the bundled PostgreSQL data directory on first boot (or skip if
-# already initialized). Plain-bash version (no bashio::log.* calls) so this
-# works in any base image that ships s6-overlay v3 without a working bashio
-# bootstrap. Bash helpers come from /usr/local/bin (postgres-entrypoint.sh)
+# Validate restore input before initializing the bundled PostgreSQL data
+# directory. Bash helpers come from /usr/local/bin (postgres-entrypoint.sh)
 # via COPY .common/postgres. DB_STORAGE_TYPE tunes HDD/SSD planner.
 
 set -Eeo pipefail

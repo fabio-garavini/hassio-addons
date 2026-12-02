@@ -1,7 +1,7 @@
 #!/usr/bin/with-contenv bashio
 # shellcheck shell=bash
 
-set -e
+set -eo pipefail
 
 OPTIONS_SOURCE=/data/options.json
 
