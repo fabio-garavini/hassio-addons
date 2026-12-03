@@ -1,10 +1,10 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-ARG BUILD_VERSION=2.49.9-ha44
+ARG BUILD_VERSION=2.50.6-ha45
 
 FROM ghcr.io/n8n-io/runners:${BUILD_VERSION%-ha*} AS runner
 
-FROM ghcr.io/n8n-io/n8n:2.49.9
+FROM ghcr.io/n8n-io/n8n:2.50.6
 
 # n8n environment variables
 # hadolint ignore=DL3064
@@ -85,7 +85,7 @@ COPY .common/addon-base /
 RUN /usr/local/bin/install-app-base-alpine.sh
 
 # renovate: datasource=github-releases packageName=n8n-io/task-runner-launcher
-ARG LAUNCHER_VERSION=1.6.0
+ARG LAUNCHER_VERSION=1.6.1
 
 RUN set -e; \
     case "$BUILD_ARCH" in \
