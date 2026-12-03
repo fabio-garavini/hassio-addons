@@ -3,3 +3,5 @@
 node_modules
 package-lock.json
 package.json
+!*/test/package-lock.json
+!*/test/package.json

@@ -1,0 +1,601 @@
+name: App pipeline
+
+on:
+  workflow_call:
+    inputs:
+      addon:
+        type: string
+        required: true
+      release:
+        type: boolean
+        default: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: 🏗 Build ${{ inputs.addon }} ${{ matrix.arch }}
+    runs-on: ${{ contains(fromJson('["armhf", "armv7", "aarch64"]'), matrix.arch) && 'ubuntu-26.04-arm' || 'ubuntu-latest' }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [aarch64, amd64]
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+
+    steps:
+      - name: ⤵️ Check out repository
+        uses: actions/checkout@v7
+
+      - name: 🚀 Get add-on information
+        id: info
+        run: |
+          target="${{ inputs.addon }}"
+          config="${target}/config.yaml"
+          echo "target=${target}" >> "$GITHUB_OUTPUT"
+          for key in image version name description; do
+            value=$(yq --no-colors eval ".${key}" "$config")
+            echo "${key}=${value}" >> "$GITHUB_OUTPUT"
+          done
+          architectures=$(yq --no-colors eval -o=json '.arch' "$config" | jq -c '.')
+          echo "architectures=${architectures}" >> "$GITHUB_OUTPUT"
+          image=$(yq --no-colors eval ".image" "$config")
+          image_name="${image##*/}"
+          owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+          echo "ci_image=ghcr.io/${owner}/${image_name}" >> "$GITHUB_OUTPUT"
+          echo "ci_tag=ci-${GITHUB_RUN_ID}-${{ matrix.arch }}" >> "$GITHUB_OUTPUT"
+
+      - name: 🔍 Check add-on arch
+        id: check
+        run: |
+          if [[ "${{ steps.info.outputs.image }}" == "null" ]]; then
+            echo "Image property is not defined, skipping build"
+            echo "build_arch=false" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ steps.info.outputs.architectures }}" =~ ${{ matrix.arch }} ]]; then
+            echo "build_arch=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "${{ matrix.arch }} is not a valid arch for ${{ inputs.addon }}, skipping build"
+            echo "build_arch=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 📌 Load common build files
+        if: steps.check.outputs.build_arch == 'true'
+        run: |
+          cp -r .common ${{ steps.info.outputs.target }}/.common
+
+      - name: 🔑 Login to GHCR
+        if: steps.check.outputs.build_arch == 'true' && !github.event.pull_request.head.repo.fork
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 🔑 Login to DockerHub
+        if: steps.check.outputs.build_arch == 'true' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: 🏗 Set up QEMU
+        if: steps.check.outputs.build_arch == 'true'
+        uses: docker/setup-qemu-action@v4
+
+      - name: 🏗 Set up Docker Buildx
+        if: steps.check.outputs.build_arch == 'true'
+        uses: docker/setup-buildx-action@v4
+
+      - name: ℹ️ Compose build args
+        if: steps.check.outputs.build_arch == 'true'
+        id: args
+        run: |
+          echo "date=$(date +"%Y-%m-%dT%H:%M:%SZ")" >> "$GITHUB_OUTPUT"
+
+          if [[ "${{ matrix.arch }}" = "amd64" ]]; then
+            echo "platform=linux/amd64" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ matrix.arch }}" = "i386" ]]; then
+            echo "platform=linux/386" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ matrix.arch }}" = "armhf" ]]; then
+            echo "platform=linux/arm/v6" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ matrix.arch }}" = "armv7" ]]; then
+            echo "platform=linux/arm/v7" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ matrix.arch }}" = "aarch64" ]]; then
+            echo "platform=linux/arm64/v8" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error ::Could not determine platform for architecture ${{ matrix.arch }}"
+            exit 1
+          fi
+
+      - name: 🚀 Build and stage image
+        if: steps.check.outputs.build_arch == 'true'
+        uses: docker/build-push-action@v7
+        with:
+          push: ${{ github.event.pull_request.head.repo.fork != true }}
+          load: ${{ github.event.pull_request.head.repo.fork == true }}
+          tags: ${{ steps.info.outputs.ci_image }}:${{ steps.info.outputs.ci_tag }}
+          context: ${{ steps.info.outputs.target }}
+          file: ${{ steps.info.outputs.target }}/Dockerfile
+          cache-from: type=gha,scope=${{ inputs.addon }}-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=${{ inputs.addon }}-${{ matrix.arch }}
+          platforms: ${{ steps.args.outputs.platform }}
+          build-args: |
+            BUILD_ARCH=${{ matrix.arch }}
+            BUILD_DATE=${{ steps.args.outputs.date }}
+            BUILD_DESCRIPTION=${{ steps.info.outputs.description }}
+            BUILD_NAME=${{ steps.info.outputs.name }}
+            BUILD_REF=${{ github.sha }}
+            BUILD_REPOSITORY=${{ github.repository }}
+            BUILD_VERSION=${{ steps.info.outputs.version }}
+
+      - name: 📤 Package staged image for fork PR
+        if: steps.check.outputs.build_arch == 'true' && github.event.pull_request.head.repo.fork
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-image"
+          docker save "${{ steps.info.outputs.ci_image }}:${{ steps.info.outputs.ci_tag }}" \
+            | gzip > "$RUNNER_TEMP/ci-image/image.tar.gz"
+
+      - name: 📤 Upload staged image for fork PR
+        if: steps.check.outputs.build_arch == 'true' && github.event.pull_request.head.repo.fork
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-image-${{ inputs.addon }}-${{ matrix.arch }}
+          path: ${{ runner.temp }}/ci-image/image.tar.gz
+          retention-days: 1
+
+  test:
+    name: 🧪 Test ${{ inputs.addon }} ${{ matrix.arch }}
+    runs-on: ${{ contains(fromJson('["armhf", "armv7", "aarch64"]'), matrix.arch) && 'ubuntu-26.04-arm' || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    needs:
+      - build
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [aarch64, amd64]
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+      - name: ⤵️ Check out repository
+        uses: actions/checkout@v7
+
+      - name: 🚀 Get add-on information
+        id: info
+        run: |
+          target="${{ inputs.addon }}"
+          config="${target}/config.yaml"
+          echo "target=${target}" >> "$GITHUB_OUTPUT"
+          for key in image version name description; do
+            value=$(yq --no-colors eval ".${key}" "$config")
+            echo "${key}=${value}" >> "$GITHUB_OUTPUT"
+          done
+          architectures=$(yq --no-colors eval -o=json '.arch' "$config" | jq -c '.')
+          echo "architectures=${architectures}" >> "$GITHUB_OUTPUT"
+          image=$(yq --no-colors eval ".image" "$config")
+          image_name="${image##*/}"
+          owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+          echo "ci_image=ghcr.io/${owner}/${image_name}" >> "$GITHUB_OUTPUT"
+          echo "ci_tag=ci-${GITHUB_RUN_ID}-${{ matrix.arch }}" >> "$GITHUB_OUTPUT"
+
+      - name: 🔍 Check add-on arch
+        id: check
+        run: |
+          if [[ "${{ steps.info.outputs.image }}" == "null" ]]; then
+            echo "Image property is not defined, skipping test"
+            echo "build_arch=false" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ steps.info.outputs.architectures }}" =~ ${{ matrix.arch }} ]]; then
+            echo "build_arch=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "${{ matrix.arch }} is not a valid arch for ${{ inputs.addon }}, skipping test"
+            echo "build_arch=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 🔍 Get add-on version
+        if: steps.check.outputs.build_arch == 'true'
+        id: version
+        run: |
+          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+            echo "version_name=latest" >> "$GITHUB_OUTPUT"
+            echo "VERSION=latest" >> "$GITHUB_ENV"
+          elif [[ "${{ github.ref }}" == "refs/heads/dev" ]]; then
+            echo "version_name=dev" >> "$GITHUB_OUTPUT"
+            echo "VERSION=dev" >> "$GITHUB_ENV"
+          else
+            echo "version_name=test" >> "$GITHUB_OUTPUT"
+            echo "VERSION=test" >> "$GITHUB_ENV"
+          fi
+
+      - name: 🔍 Get add-on tests
+        if: steps.check.outputs.build_arch == 'true'
+        id: tests
+        run: |
+          if [ ! -f "${{ steps.info.outputs.target }}/addon_info.yaml" ]; then
+            echo "test=false" >> "$GITHUB_OUTPUT"
+            echo "max_retries=10" >> "$GITHUB_OUTPUT"
+            echo "retry_interval=20" >> "$GITHUB_OUTPUT"
+          else
+            echo "test=$(yq e '.test.enable // false' "${{ steps.info.outputs.target }}/addon_info.yaml")" >> "$GITHUB_OUTPUT"
+            echo "max_retries=$(yq e '.test.max_retries // 10' "${{ steps.info.outputs.target }}/addon_info.yaml")" >> "$GITHUB_OUTPUT"
+            echo "retry_interval=$(yq e '.test.retry_interval // 20' "${{ steps.info.outputs.target }}/addon_info.yaml")" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 🔑 Login to GHCR
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true' && !github.event.pull_request.head.repo.fork
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 🔑 Login to DockerHub
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: 🏗 Set up Node.js
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 🏗 Set up Docker Compose
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
+        uses: docker/setup-compose-action@v2
+
+      - name: 📥 Download staged image for fork PR
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true' && github.event.pull_request.head.repo.fork
+        uses: actions/download-artifact@v8
+        with:
+          name: ci-image-${{ inputs.addon }}-${{ matrix.arch }}
+          path: ${{ runner.temp }}/ci-image
+
+      - name: 📥 Load staged image for fork PR
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true' && github.event.pull_request.head.repo.fork
+        run: |
+          docker load -i "${{ runner.temp }}/ci-image/image.tar.gz"
+
+      - name: 📥 Pull staged image
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true' && !github.event.pull_request.head.repo.fork
+        run: |
+          docker pull "${{ steps.info.outputs.ci_image }}:${{ steps.info.outputs.ci_tag }}"
+
+      - name: 🏷 Tag staged image
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
+        run: |
+          docker tag \
+            "${{ steps.info.outputs.ci_image }}:${{ steps.info.outputs.ci_tag }}" \
+            "${{ steps.info.outputs.image }}:${{ steps.version.outputs.version_name }}-${{ matrix.arch }}"
+
+      - name: ⚙️ Start Docker Compose services
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
+        run: |
+          cd "${{ steps.info.outputs.target }}/test"
+          if docker compose -f "docker-compose.${{ matrix.arch }}.yml" config --services | grep -qx seed; then
+            docker compose -f "docker-compose.${{ matrix.arch }}.yml" build seed
+          fi
+          docker compose -f "docker-compose.${{ matrix.arch }}.yml" up -d --no-build
+
+      - name: 🔍 Check primary service is running
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
+        run: |
+          cd "${{ steps.info.outputs.target }}/test"
+          service="$(docker compose -f "docker-compose.${{ matrix.arch }}.yml" config --services | grep -- "-${{ matrix.arch }}$" | head -n 1)"
+          docker compose -f "docker-compose.${{ matrix.arch }}.yml" ps --status running --services | grep -qx "$service"
+
+      - name: 🩺 Healthcheck
+        uses: jaracogmbh/docker-compose-health-check-action@v1.0.0
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
+        with:
+          max-retries: ${{ steps.tests.outputs.max_retries }}
+          retry-interval: ${{ steps.tests.outputs.retry_interval }}
+          skip-exited: true
+          skip-no-healthcheck: true
+          compose-file: "${{ steps.info.outputs.target }}/test/docker-compose.${{ matrix.arch }}.yml"
+
+      - name: 🔍 Recheck primary service is running
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
+        run: |
+          cd "${{ steps.info.outputs.target }}/test"
+          service="$(docker compose -f "docker-compose.${{ matrix.arch }}.yml" config --services | grep -- "-${{ matrix.arch }}$" | head -n 1)"
+          docker compose -f "docker-compose.${{ matrix.arch }}.yml" ps --status running --services | grep -qx "$service"
+
+      - name: 🧪 App-specific startup checks
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
+        run: |
+          cd "${{ steps.info.outputs.target }}/test"
+          if [[ ! -f package.json ]]; then
+            echo "No app-specific startup checks"
+            exit 0
+          fi
+          npm ci
+          npm run typecheck --if-present
+          npm run test:setup --if-present
+          export APP_COMPOSE_FILE="$PWD/docker-compose.${{ matrix.arch }}.yml"
+          export APP_SERVICE
+          APP_SERVICE="$(docker compose -f "$APP_COMPOSE_FILE" config --services | grep -- "-${{ matrix.arch }}$" | head -n 1)"
+          export TEST_STATE_DIR="$RUNNER_TEMP/${{ inputs.addon }}-${{ matrix.arch }}-test-state"
+          npm run test -- initial
+
+      - name: 📃 Logs
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true' && ( success() || failure() )
+        run: |
+          cd "${{ steps.info.outputs.target }}/test"
+          docker compose -f "docker-compose.${{ matrix.arch }}.yml" logs
+
+      - name: ¿? Restart Docker Compose services
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
+        run: |
+          cd "${{ steps.info.outputs.target }}/test"
+          docker compose -f "docker-compose.${{ matrix.arch }}.yml" restart
+
+      - name: 🔍 Check primary service is running
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
+        run: |
+          cd "${{ steps.info.outputs.target }}/test"
+          service="$(docker compose -f "docker-compose.${{ matrix.arch }}.yml" config --services | grep -- "-${{ matrix.arch }}$" | head -n 1)"
+          docker compose -f "docker-compose.${{ matrix.arch }}.yml" ps --status running --services | grep -qx "$service"
+
+      - name: 🩺 Healthcheck
+        uses: jaracogmbh/docker-compose-health-check-action@v1.0.0
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
+        with:
+          max-retries: ${{ steps.tests.outputs.max_retries }}
+          retry-interval: ${{ steps.tests.outputs.retry_interval }}
+          skip-exited: true
+          skip-no-healthcheck: true
+          compose-file: "${{ steps.info.outputs.target }}/test/docker-compose.${{ matrix.arch }}.yml"
+
+      - name: 🔍 Recheck primary service is running
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
+        run: |
+          cd "${{ steps.info.outputs.target }}/test"
+          service="$(docker compose -f "docker-compose.${{ matrix.arch }}.yml" config --services | grep -- "-${{ matrix.arch }}$" | head -n 1)"
+          docker compose -f "docker-compose.${{ matrix.arch }}.yml" ps --status running --services | grep -qx "$service"
+
+      - name: 🧪 App-specific restart checks
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
+        run: |
+          cd "${{ steps.info.outputs.target }}/test"
+          if [[ ! -f package.json ]]; then
+            echo "No app-specific restart checks"
+            exit 0
+          fi
+          export APP_COMPOSE_FILE="$PWD/docker-compose.${{ matrix.arch }}.yml"
+          export APP_SERVICE
+          APP_SERVICE="$(docker compose -f "$APP_COMPOSE_FILE" config --services | grep -- "-${{ matrix.arch }}$" | head -n 1)"
+          export TEST_STATE_DIR="$RUNNER_TEMP/${{ inputs.addon }}-${{ matrix.arch }}-test-state"
+          npm run test -- restart
+
+      - name: 📃 Logs
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true' && ( success() || failure() )
+        run: |
+          cd "${{ steps.info.outputs.target }}/test"
+          docker compose -f "docker-compose.${{ matrix.arch }}.yml" logs
+
+      - name: 🏁 Stop Docker Compose services
+        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
+        run: |
+          cd "${{ steps.info.outputs.target }}/test"
+          docker compose -f "docker-compose.${{ matrix.arch }}.yml" down -v
+
+  publish:
+    name: 🚀 Publish ${{ inputs.addon }} ${{ matrix.arch }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs:
+      - test
+    if: inputs.release && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [aarch64, amd64]
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+
+    steps:
+      - name: ⤵️ Check out repository
+        uses: actions/checkout@v7
+
+      - name: 🚀 Get add-on information
+        id: info
+        run: |
+          target="${{ inputs.addon }}"
+          config="${target}/config.yaml"
+          echo "target=${target}" >> "$GITHUB_OUTPUT"
+          for key in image version name description; do
+            value=$(yq --no-colors eval ".${key}" "$config")
+            echo "${key}=${value}" >> "$GITHUB_OUTPUT"
+          done
+          architectures=$(yq --no-colors eval -o=json '.arch' "$config" | jq -c '.')
+          echo "architectures=${architectures}" >> "$GITHUB_OUTPUT"
+          image=$(yq --no-colors eval ".image" "$config")
+          image_name="${image##*/}"
+          owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+          echo "ci_image=ghcr.io/${owner}/${image_name}" >> "$GITHUB_OUTPUT"
+          echo "ci_tag=ci-${GITHUB_RUN_ID}-${{ matrix.arch }}" >> "$GITHUB_OUTPUT"
+
+      - name: 🔍 Check add-on arch
+        id: check
+        run: |
+          if [[ "${{ steps.info.outputs.image }}" == "null" ]]; then
+            echo "Image property is not defined, skipping publish"
+            echo "build_arch=false" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ steps.info.outputs.architectures }}" =~ ${{ matrix.arch }} ]]; then
+            echo "build_arch=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "${{ matrix.arch }} is not a valid arch for ${{ inputs.addon }}, skipping publish"
+            echo "build_arch=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 🔍 Get add-on version
+        if: steps.check.outputs.build_arch == 'true'
+        id: version
+        run: |
+          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+            echo "version_name=latest" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ github.ref }}" == "refs/heads/dev" ]]; then
+            echo "version_name=dev" >> "$GITHUB_OUTPUT"
+          else
+            echo "version_name=test" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 🏗 Set up Docker Buildx
+        if: steps.check.outputs.build_arch == 'true'
+        uses: docker/setup-buildx-action@v4
+
+      - name: 🔑 Login to GHCR
+        if: steps.check.outputs.build_arch == 'true' && !github.event.pull_request.head.repo.fork
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 🔑 Login to DockerHub
+        if: steps.check.outputs.build_arch == 'true'
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: 🚀 Publish tested image
+        if: steps.check.outputs.build_arch == 'true'
+        run: |
+          docker buildx imagetools create \
+            --tag "${{ steps.info.outputs.image }}:${{ steps.info.outputs.version }}-${{ matrix.arch }}" \
+            --tag "${{ steps.info.outputs.image }}:${{ steps.version.outputs.version_name }}-${{ matrix.arch }}" \
+            "${{ steps.info.outputs.ci_image }}:${{ steps.info.outputs.ci_tag }}"
+
+      - name: ✅ Write success artifact
+        if: steps.check.outputs.build_arch == 'true' && success()
+        run: |
+          mkdir -p deploy-status
+          addon_name="${{ inputs.addon }}"
+          echo "success" > "deploy-status/${addon_name}-${{ matrix.arch }}.txt"
+          echo "Build, test, and deployment successful for ${{ inputs.addon }} on ${{ matrix.arch }}"
+
+      - name: 📤 Upload success artifact
+        if: steps.check.outputs.build_arch == 'true' && success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: deploy-status-${{ inputs.addon }}-${{ matrix.arch }}
+          path: deploy-status/
+          retention-days: 1
+
+  manifest:
+    name: 🚀 Deploy ${{ inputs.addon }} Multi Arch Manifest
+    if: always() && inputs.release && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
+    needs:
+      - publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: ⤵️ Check out code from GitHub
+        uses: actions/checkout@v7
+
+      - name: 🚀 Run add-on information action
+        id: info
+        run: |
+          target="${{ inputs.addon }}"
+          config="${target}/config.yaml"
+          echo "target=${target}" >> "$GITHUB_OUTPUT"
+          for key in image version name description; do
+            value=$(yq --no-colors eval ".${key}" "$config")
+            echo "${key}=${value}" >> "$GITHUB_OUTPUT"
+          done
+          architectures=$(yq --no-colors eval -o=json '.arch' "$config" | jq -c '.')
+          echo "architectures=${architectures}" >> "$GITHUB_OUTPUT"
+
+      - name: ℹ️ Get version name tag
+        id: version
+        run: |
+          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+            echo "version_name=latest" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ github.ref }}" == "refs/heads/dev" ]]; then
+            echo "version_name=dev" >> "$GITHUB_OUTPUT"
+          else
+            echo "version_name=test" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 📥 Download all deploy artifacts
+        id: download
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: deploy-status-${{ inputs.addon }}-*
+          path: deploy-status/
+          merge-multiple: true
+
+      - name: ✅ Verify all architectures succeeded
+        id: verify
+        run: |
+          echo "Checking deployment status for ${{ inputs.addon }}"
+          addon_name="${{ inputs.addon }}"
+
+          # Check if any artifacts were downloaded
+          if [[ ! -d "deploy-status" ]] || [[ -z "$(ls -A deploy-status 2>/dev/null)" ]]; then
+            echo "⚠️ No deploy artifacts found - addon may not have a Dockerfile or builds were skipped"
+            echo "all_success=false" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          all_success=true
+          for architecture in $(echo '${{ steps.info.outputs.architectures }}' | jq -r '.[]'); do
+            status_file="deploy-status/${addon_name}-${architecture}.txt"
+
+            if [[ -f "$status_file" ]]; then
+              status=$(cat "$status_file")
+              if [[ "$status" == "success" ]]; then
+                echo "✅ ${architecture}: SUCCESS"
+              else
+                echo "❌ ${architecture}: FAILED (unexpected status: $status)"
+                all_success=false
+              fi
+            else
+              echo "❌ ${architecture}: FAILED (status file not found)"
+              all_success=false
+            fi
+          done
+
+          if [[ "$all_success" == "true" ]]; then
+            echo "all_success=true" >> $GITHUB_OUTPUT
+            echo "✅ All architectures built successfully!"
+          else
+            echo "all_success=false" >> $GITHUB_OUTPUT
+            echo "❌ Some architectures failed. Aborting manifest creation."
+            exit 1
+          fi
+
+      - name: 🏗 Set up Docker Buildx
+        if: steps.verify.outputs.all_success == 'true'
+        uses: docker/setup-buildx-action@v4
+
+      - name: 🔑 Login to DockerHub
+        if: steps.verify.outputs.all_success == 'true'
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: 🚀 Create & Push multi-arch image
+        if: steps.verify.outputs.all_success == 'true'
+        run: |
+          declare -a images
+          for architecture in $(echo '${{ steps.info.outputs.architectures }}' | jq -r '.[]'); do
+            images+=("${{ steps.info.outputs.image }}:${{ steps.info.outputs.version }}-${architecture}")
+          done
+
+          docker buildx imagetools create \
+            --tag "${{ steps.info.outputs.image }}:${{ steps.info.outputs.version }}" \
+            --tag "${{ steps.info.outputs.image }}:${{ steps.version.outputs.version_name }}" \
+            "${images[@]}"

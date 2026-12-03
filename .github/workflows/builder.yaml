@@ -1,7 +1,7 @@
 name: Builder
 
 env:
-  MONITORED_FILES: apparmor.txt config.yaml Dockerfile rootfs
+  MONITORED_FILES: apparmor.txt config.yaml Dockerfile rootfs addon_info.yaml test
 
 on:
   pull_request:
@@ -13,6 +13,8 @@ on:
       - "**/Dockerfile"
       - "**/apparmor.txt"
       - "**/rootfs/**"
+      - "**/addon_info.yaml"
+      - "**/test/**"
       - '!.**'
   push:
     branches:
@@ -23,6 +25,8 @@ on:
       - "**/Dockerfile"
       - "**/apparmor.txt"
       - "**/rootfs/**"
+      - "**/addon_info.yaml"
+      - "**/test/**"
       - '!.**'
 
 defaults:
@@ -36,13 +40,41 @@ jobs:
     outputs:
       changed_addons: ${{ steps.changed_addons.outputs.addons }}
       changed: ${{ steps.changed_addons.outputs.changed }}
+      release_addons: ${{ steps.changed_addons.outputs.release_addons }}
     steps:
       - name: ⤵️ Check out the repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: 📄 Get changed files
         id: changed_files
-        uses: masesgroup/retrieve-changed-files@v4
+        run: |
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            base=$(git merge-base "origin/${{ github.base_ref }}" HEAD)
+          elif [[ "${{ github.event.before }}" =~ ^0+$ ]]; then
+            base=""
+          else
+            git fetch --no-tags origin "${{ github.event.before }}"
+            if git merge-base --is-ancestor "${{ github.event.before }}" HEAD; then
+              base="${{ github.event.before }}"
+            else
+              echo "The push rewritten history; comparing from the common ancestor"
+              base=$(git merge-base "${{ github.event.before }}" HEAD)
+            fi
+          fi
+
+          if [[ -n "$base" ]]; then
+            files=$(git diff --name-only "$base" HEAD)
+          else
+            files=$(git ls-files)
+          fi
+
+          {
+            echo "all<<EOF"
+            echo "$files"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
 
       - name: 🔍 Find apps
         id: addons
@@ -51,355 +83,64 @@ jobs:
       - name: ✏️ Get changed apps
         id: changed_addons
         run: |
-          declare -a changed_addons
+          declare -a changed_addons release_addons
+          all_changed="${{ steps.changed_files.outputs.all }}"
+
           for addon in ${{ steps.addons.outputs.addons }}; do
-            if [[ "${{ steps.changed_files.outputs.all }}" =~ $addon ]]; then
+            [[ -f "$addon/Dockerfile" ]] || continue
+
+            app_changed=false
+            if [[ "$all_changed" =~ $addon ]]; then
               for file in ${{ env.MONITORED_FILES }}; do
-                if [[ "${{ steps.changed_files.outputs.all }}" =~ $addon/$file && -f "$addon/Dockerfile" ]]; then
-                  if [[ ! "${changed_addons[@]}" =~ $addon ]]; then
-                    changed_addons+=("\"${addon}\",");
-                  fi
+                if [[ "$all_changed" =~ $addon/$file ]]; then
+                  app_changed=true
                 fi
               done
+            fi
+
+            for file in apparmor.txt config.yaml Dockerfile rootfs; do
+              if [[ "$all_changed" =~ $addon/$file ]]; then
+                if [[ ! "${release_addons[@]}" =~ $addon ]]; then
+                  release_addons+=("\"${addon}\",")
+                fi
+              fi
+            done
+
+            if [[ "$app_changed" == true && ! "${changed_addons[@]}" =~ $addon ]]; then
+              changed_addons+=("\"${addon}\",")
             fi
           done
 
           changed=$(echo ${changed_addons[@]} | rev | cut -c 2- | rev)
-
-          if [[ -n ${changed} ]]; then
-            echo "Changed apps: $changed";
-            echo "changed=true" >> $GITHUB_OUTPUT;
-            echo "addons=[$changed]" >> $GITHUB_OUTPUT;
+          releases=$(echo ${release_addons[@]} | rev | cut -c 2- | rev)
+          if [[ -n ${releases} ]]; then
+            echo "release_addons=[${releases}]" >> "$GITHUB_OUTPUT"
           else
-            echo "No add-on had any monitored files changed (${{ env.MONITORED_FILES }})";
+            echo "release_addons=[]" >> "$GITHUB_OUTPUT"
           fi
 
-  deploy:
-    name: 👷 Build ${{ matrix.addon }} ${{ matrix.arch }}
-    runs-on: ${{ contains(fromJson('["armhf", "armv7", "aarch64"]'), matrix.arch) && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
+          if [[ -n ${changed} ]]; then
+            echo "Changed apps: $changed"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "addons=[$changed]" >> "$GITHUB_OUTPUT"
+          else
+            echo "No add-on had any monitored files changed (${{ env.MONITORED_FILES }})"
+          fi
+
+  pipeline:
+    name: 🚀 ${{ matrix.addon }}
     needs: init
     if: needs.init.outputs.changed == 'true'
     strategy:
       fail-fast: false
       matrix:
         addon: ${{ fromJson(needs.init.outputs.changed_addons) }}
-        arch: [aarch64, amd64]
     permissions:
       contents: read
       packages: write
       id-token: write
-
-    steps:
-      - name: ⤵️ Check out repository
-        uses: actions/checkout@v7
-
-      - name: 🚀 Get add-on information
-        id: info
-        run: |
-          target="${{ matrix.addon }}"
-          config="${target}/config.yaml"
-          echo "target=${target}" >> "$GITHUB_OUTPUT"
-          for key in image version name description; do
-            value=$(yq --no-colors eval ".${key}" "$config")
-            echo "${key}=${value}" >> "$GITHUB_OUTPUT"
-          done
-          architectures=$(yq --no-colors eval -o=json '.arch' "$config" | jq -c '.')
-          echo "architectures=${architectures}" >> "$GITHUB_OUTPUT"
-
-      - name: 🔍 Check add-on arch
-        id: check
-        run: |
-          if [[ "${{ steps.info.outputs.image }}" == "null" ]]; then
-            echo "Image property is not defined, skipping build"
-            echo "build_arch=false" >> $GITHUB_OUTPUT;
-          elif [[ "${{ steps.info.outputs.architectures }}" =~ ${{ matrix.arch }} ]]; then
-            echo "build_arch=true" >> $GITHUB_OUTPUT;
-          else
-            echo "${{ matrix.arch }} is not a valid arch for ${{ matrix.addon }}, skipping build";
-            echo "build_arch=false" >> $GITHUB_OUTPUT;
-          fi
-
-      - name: 🔍 Get add-on version
-        if: steps.check.outputs.build_arch == 'true'
-        id: version
-        run: |
-          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-            echo "version_name=latest" >> "$GITHUB_OUTPUT"
-            echo "VERSION=latest" >> $GITHUB_ENV
-          elif [[ "${{ github.ref }}" == "refs/heads/dev" ]]; then
-            echo "version_name=dev" >> "$GITHUB_OUTPUT"
-            echo "VERSION=dev" >> $GITHUB_ENV
-          else
-            echo "version_name=test" >> "$GITHUB_OUTPUT"
-            echo "VERSION=test" >> $GITHUB_ENV
-          fi
-
-      - name: 🔍 Get add-on tests
-        if: steps.check.outputs.build_arch == 'true'
-        id: tests
-        run: |
-          if [ ! -f "${{ steps.info.outputs.target }}/addon_info.yaml" ]; then
-            echo "test=false" >> $GITHUB_OUTPUT
-          else
-            echo "test=$(yq e '.test.enable // false' "${{ steps.info.outputs.target }}/addon_info.yaml")" >> $GITHUB_OUTPUT
-          fi
-
-      - name: 📌 Load common build files
-        if: steps.check.outputs.build_arch == 'true'
-        run: |
-          cp -r .common ${{ steps.info.outputs.target }}/.common
-
-      - name: 🔑 Login to DockerHub
-        if: steps.check.outputs.build_arch == 'true' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
-        uses: docker/login-action@v4
-        with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      - name: 🏗 Set up QEMU
-        if: steps.check.outputs.build_arch == 'true'
-        uses: docker/setup-qemu-action@v4
-
-      - name: 🏗 Set up Docker Compose
-        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
-        uses: docker/setup-compose-action@v2
-
-      - name: 🏗 Set up Docker Buildx
-        if: steps.check.outputs.build_arch == 'true'
-        uses: docker/setup-buildx-action@v4
-
-      - name: ℹ️ Compose build args
-        if: steps.check.outputs.build_arch == 'true'
-        id: args
-        run: |
-          echo "date=$(date +"%Y-%m-%dT%H:%M:%SZ")" >> "$GITHUB_OUTPUT"
-
-          if [[ "${{ matrix.arch}}" = "amd64" ]]; then
-            echo "platform=linux/amd64" >> "$GITHUB_OUTPUT"
-          elif [[ "${{ matrix.arch }}" = "i386" ]]; then
-            echo "platform=linux/386" >> "$GITHUB_OUTPUT"
-          elif [[ "${{ matrix.arch }}" = "armhf" ]]; then
-            echo "platform=linux/arm/v6" >> "$GITHUB_OUTPUT"
-          elif [[ "${{ matrix.arch }}" = "armv7" ]]; then
-            echo "platform=linux/arm/v7" >> "$GITHUB_OUTPUT"
-          elif [[ "${{ matrix.arch }}" = "aarch64" ]]; then
-            echo "platform=linux/arm64/v8" >> "$GITHUB_OUTPUT"
-          else
-            echo "::error ::Could not determine platform for architecture ${{ matrix.arch }}"
-            exit 1
-          fi
-
-      - name: 🚀 Build
-        if: steps.check.outputs.build_arch == 'true'
-        uses: docker/build-push-action@v7
-        with:
-          load: true
-          # yamllint disable rule:line-length
-          tags: |
-            ${{ steps.info.outputs.image }}:${{ steps.version.outputs.version_name }}-${{ matrix.arch }}
-            ${{ steps.info.outputs.image }}:${{ steps.info.outputs.version }}-${{ matrix.arch }}
-          # yamllint enable rule:line-length
-          context: ${{ steps.info.outputs.target }}
-          file: ${{ steps.info.outputs.target }}/Dockerfile
-          cache-from: type=gha,scope=${{ matrix.addon }}-${{ matrix.arch }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.addon }}-${{ matrix.arch }}
-          platforms: ${{ steps.args.outputs.platform }}
-          build-args: |
-            BUILD_ARCH=${{ matrix.arch }}
-            BUILD_DATE=${{ steps.args.outputs.date }}
-            BUILD_DESCRIPTION=${{ steps.info.outputs.description }}
-            BUILD_NAME=${{ steps.info.outputs.name }}
-            BUILD_REF=${{ github.sha }}
-            BUILD_REPOSITORY=${{ github.repository }}
-            BUILD_VERSION=${{ steps.info.outputs.version }}
-
-      - name: ⚙️ Start Docker Compose services
-        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
-        run: |
-          cd "${{ steps.info.outputs.target }}/test"
-          docker compose -f "docker-compose.${{ matrix.arch }}.yml" up -d
-
-      - name: 🩺 Healthcheck
-        uses: jaracogmbh/docker-compose-health-check-action@v1.0.0
-        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
-        with:
-          max-retries: 10
-          retry-interval: 20
-          skip-no-healthcheck: true
-          compose-file: "${{ steps.info.outputs.target }}/test/docker-compose.${{ matrix.arch }}.yml"
-
-      - name: 📃 Logs
-        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true' && ( success() || failure() )
-        run: |
-          cd "${{ steps.info.outputs.target }}/test"
-          docker compose -f "docker-compose.${{ matrix.arch }}.yml" logs
-
-      - name: ¿? Restart Docker Compose services
-        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
-        run: |
-          cd "${{ steps.info.outputs.target }}/test"
-          docker compose -f "docker-compose.${{ matrix.arch }}.yml" restart
-
-      - name: 🩺 Healthcheck
-        uses: jaracogmbh/docker-compose-health-check-action@v1.0.0
-        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
-        with:
-          max-retries: 10
-          retry-interval: 20
-          skip-no-healthcheck: true
-          compose-file: "${{ steps.info.outputs.target }}/test/docker-compose.${{ matrix.arch }}.yml"
-
-      - name: 📃 Logs
-        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true' && ( success() || failure() )
-        run: |
-          cd "${{ steps.info.outputs.target }}/test"
-          docker compose -f "docker-compose.${{ matrix.arch }}.yml" logs
-
-      - name: 🏁 Stop Docker Compose services
-        if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
-        run: |
-          cd "${{ steps.info.outputs.target }}/test"
-          docker compose -f "docker-compose.${{ matrix.arch }}.yml" down -v
-
-      - name: 🚀 Push
-        if: steps.check.outputs.build_arch == 'true' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
-        # yamllint disable rule:line-length
-        run: |
-          docker push ${{ steps.info.outputs.image }}:${{ steps.version.outputs.version_name }}-${{ matrix.arch }}
-          docker push ${{ steps.info.outputs.image }}:${{ steps.info.outputs.version }}-${{ matrix.arch }}
-
-      - name: ✅ Write success artifact
-        if: steps.check.outputs.build_arch == 'true' && success()
-        run: |
-          mkdir -p deploy-status
-          # Sanitize addon name for filename (replace / with -)
-          addon_name="${{ matrix.addon }}"
-          echo "success" > "deploy-status/${addon_name}-${{ matrix.arch }}.txt"
-          echo "Build and deployment successful for ${{ matrix.addon }} on ${{ matrix.arch }}"
-
-      - name: 📤 Upload success artifact
-        if: steps.check.outputs.build_arch == 'true' && success()
-        uses: actions/upload-artifact@v7
-        with:
-          name: deploy-status-${{ matrix.addon }}-${{ matrix.arch }}
-          path: deploy-status/
-          retention-days: 1
-
-  manifest:
-    name: 🚀 Deploy ${{ matrix.addon }} Multi Arch Manifest
-    if: always() && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') && needs.init.outputs.changed == 'true'
-    needs:
-      - init
-      - deploy
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        addon: ${{ fromJson(needs.init.outputs.changed_addons) }}
-    steps:
-      - name: ⤵️ Check out code from GitHub
-        uses: actions/checkout@v7
-
-      - name: 🚀 Run add-on information action
-        id: info
-        run: |
-          target="${{ matrix.addon }}"
-          config="${target}/config.yaml"
-          echo "target=${target}" >> "$GITHUB_OUTPUT"
-          for key in image version name description; do
-            value=$(yq --no-colors eval ".${key}" "$config")
-            echo "${key}=${value}" >> "$GITHUB_OUTPUT"
-          done
-          architectures=$(yq --no-colors eval -o=json '.arch' "$config" | jq -c '.')
-          echo "architectures=${architectures}" >> "$GITHUB_OUTPUT"
-
-      - name: ℹ️ Get version name tag
-        id: version
-        run: |
-          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-            echo "version_name=latest" >> "$GITHUB_OUTPUT"
-          elif [[ "${{ github.ref }}" == "refs/heads/dev" ]]; then
-            echo "version_name=dev" >> "$GITHUB_OUTPUT"
-          else
-            echo "version_name=test" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: 📥 Download all deploy artifacts
-        id: download
-        uses: actions/download-artifact@v8
-        continue-on-error: true
-        with:
-          pattern: deploy-status-${{ matrix.addon }}-*
-          path: deploy-status/
-          merge-multiple: true
-
-      - name: ✅ Verify all architectures succeeded
-        id: verify
-        run: |
-          echo "Checking deployment status for ${{ matrix.addon }}"
-          addon_name="${{ matrix.addon }}"
-          
-          # Check if any artifacts were downloaded
-          if [[ ! -d "deploy-status" ]] || [[ -z "$(ls -A deploy-status 2>/dev/null)" ]]; then
-            echo "⚠️ No deploy artifacts found - addon may not have a Dockerfile or builds were skipped"
-            echo "all_success=false" >> $GITHUB_OUTPUT
-            exit 0
-          fi
-          
-          all_success=true
-          for architecture in $(echo '${{ steps.info.outputs.architectures }}' | jq -r '.[]'); do
-            status_file="deploy-status/${addon_name}-${architecture}.txt"
-            
-            if [[ -f "$status_file" ]]; then
-              status=$(cat "$status_file")
-              if [[ "$status" == "success" ]]; then
-                echo "✅ ${architecture}: SUCCESS"
-              else
-                echo "❌ ${architecture}: FAILED (unexpected status: $status)"
-                all_success=false
-              fi
-            else
-              echo "❌ ${architecture}: FAILED (status file not found)"
-              all_success=false
-            fi
-          done
-          
-          if [[ "$all_success" == "true" ]]; then
-            echo "all_success=true" >> $GITHUB_OUTPUT
-            echo "✅ All architectures built successfully!"
-          else
-            echo "all_success=false" >> $GITHUB_OUTPUT
-            echo "❌ Some architectures failed. Aborting manifest creation."
-            exit 1
-          fi
-
-      - name: 🏗 Set up Docker Buildx
-        if: steps.verify.outputs.all_success == 'true'
-        uses: docker/setup-buildx-action@v4
-
-      - name: 🔑 Login to DockerHub
-        if: steps.verify.outputs.all_success == 'true'
-        uses: docker/login-action@v4
-        with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      - name: 🚀 Create & Push multi-arch image
-        if: steps.verify.outputs.all_success == 'true'
-        run: |
-          declare -a images
-          for architecture in $(echo '${{ steps.info.outputs.architectures }}' | jq -r '.[]'); do
-            images+=("${{ steps.info.outputs.image }}:${{ steps.info.outputs.version }}-${architecture}")
-          done
-
-          docker manifest create \
-            "${{ steps.info.outputs.image }}:${{ steps.info.outputs.version }}" \
-            "${images[@]}"
-          docker manifest push \
-            "${{ steps.info.outputs.image }}:${{ steps.info.outputs.version }}"
-
-          docker manifest create \
-            "${{ steps.info.outputs.image }}:${{ steps.version.outputs.version_name }}" \
-            "${images[@]}"
-          docker manifest push \
-            "${{ steps.info.outputs.image }}:${{ steps.version.outputs.version_name }}"
+    uses: ./.github/workflows/app-pipeline.yaml
+    with:
+      addon: ${{ matrix.addon }}
+      release: ${{ contains(fromJson(needs.init.outputs.release_addons), matrix.addon) }}
+    secrets: inherit
