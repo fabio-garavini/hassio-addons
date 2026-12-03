@@ -8,6 +8,7 @@ services:
         BUILD_ARCH: amd64
         BUILD_VERSION: ${VERSION:-latest}
     container_name: gitlab-amd64
+    stop_grace_period: 120s
     ports:
       - 8088:80
     #  - 8443:443
@@ -20,7 +21,7 @@ services:
       - config:/var/opt/gitlab
       - ssl:/ssl
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost/-/liveness"]
+      test: ["CMD", "curl", "-f", "http://localhost/-/readiness"]
       interval: 10s
       timeout: 10s
       retries: 60

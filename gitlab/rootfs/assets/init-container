@@ -147,6 +147,20 @@ fi
 echo "Starting services..."
 GITLAB_OMNIBUS_CONFIG= /opt/gitlab/embedded/bin/runsvdir-start &
 
+supervisor_ready=false
+for _ in {1..60}; do
+  if /opt/gitlab/embedded/bin/sv status /opt/gitlab/service/sshd >/dev/null 2>&1; then
+    supervisor_ready=true
+    break
+  fi
+  sleep 1
+done
+
+if [[ "$supervisor_ready" != true ]]; then
+  echo "Timed out waiting for the service supervisor" >&2
+  exit 1
+fi
+
 echo "Configuring GitLab..."
 gitlab-ctl reconfigure
 
