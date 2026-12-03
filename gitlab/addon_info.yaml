@@ -13,4 +13,6 @@ changelog:
   source: none
   version_template: "{{major}}.{{minor}}.{{patch}}"
 test:
-  enable: false
+  enable: true
+  max_retries: 60
+  retry_interval: 20
