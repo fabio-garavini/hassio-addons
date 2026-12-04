@@ -1,5 +1,5 @@
 
-FROM ghcr.io/foldergram/foldergram:1.4.1
+FROM ghcr.io/foldergram/foldergram:1.4.2
 
 # Generic app variables
 ENV \
