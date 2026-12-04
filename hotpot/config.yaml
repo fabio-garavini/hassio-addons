@@ -1,5 +1,5 @@
 name: Hotpot
-version: 0.5.1-ha5
+version: 0.5.1-ha6
 slug: hotpot
 description: Heatmap renderer and tile server for GPS activity data
 url: https://github.com/erik/hotpot
@@ -23,16 +23,15 @@ schema:
   ssl: bool
   certfile: str?
   keyfile: str?
-  HOTPOT_UPLOAD: bool
   HOTPOT_RENDER: bool
   HOTPOT_INSPECT: bool
   HOTPOT_FETCH: bool
-  STRAVA_WEBHOOK: bool
   HOTPOT_CORS: bool
   LOG_LEVEL: list(all|trace|debug|info|notice|warning|error|fatal|off)
   IMPORT_FOLDER: str?
   HOTPOT_UPLOAD_TOKEN: password?
   INTERVALS_ICU_API_KEY: password?
+  GARMIN_API_KEY: password?
   STRAVA_CLIENT_ID: str?
   STRAVA_CLIENT_SECRET: password?
   STRAVA_WEBHOOK_SECRET: password?
@@ -40,11 +39,9 @@ options:
   ssl: true
   certfile: fullchain.pem
   keyfile: privkey.pem
-  HOTPOT_UPLOAD: false
   HOTPOT_RENDER: false
   HOTPOT_INSPECT: true
   HOTPOT_FETCH: false
-  STRAVA_WEBHOOK: false
   HOTPOT_CORS: false
   LOG_LEVEL: info
   IMPORT_FOLDER: hotpot

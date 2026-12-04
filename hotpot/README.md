@@ -2,18 +2,18 @@
 
 [![Source: Hotpot](https://img.shields.io/badge/Source-Hotpot-blue?logo=git)](https://github.com/erik/hotpot)
 
-![Hotpot heatmap](https://user-images.githubusercontent.com/188935/273125894-7f76eabb-585b-405d-af16-a93df2d85cb4.png)
+![Hotpot heatmap](https://github.com/user-attachments/assets/4110b9fd-99e4-47c9-ab10-5426f2b1ef74)
 
 [Hotpot](https://github.com/erik/hotpot) renders customizable activity heatmaps from GPS tracks in GPX, TCX, and FIT files. It includes a web interface, an XYZ tile server, activity inspection, image rendering, and optional activity uploads.
 
 ## Main features
 
 - Import and visualize GPS activities locally.
-- Customize heatmap colors and filter activities by their metadata.
+- Edit heatmap gradients with light and dark basemap palettes and filter activities by their metadata.
 - Hide sensitive areas with configurable privacy masks.
 - Import GPX, TCX, and FIT files automatically from a Home Assistant share folder.
 - Store activities and privacy settings in persistent app-config storage included in backups.
-- Upload activities from the browser or fetch them from intervals.icu.
+- Upload activities from the browser, fetch them from intervals.icu, or import new Garmin Connect activities automatically at startup.
 - Optional Strava webhook integration.
 - Home Assistant Ingress and optional direct HTTP/HTTPS access through the shared app proxy.
 
