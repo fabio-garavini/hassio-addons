@@ -116,6 +116,7 @@ jobs:
         if: steps.check.outputs.build_arch == 'true'
         uses: docker/build-push-action@v7
         with:
+          provenance: false
           push: ${{ github.event.pull_request.head.repo.fork != true }}
           load: ${{ github.event.pull_request.head.repo.fork == true }}
           tags: ${{ steps.info.outputs.ci_image }}:${{ steps.info.outputs.ci_tag }}
