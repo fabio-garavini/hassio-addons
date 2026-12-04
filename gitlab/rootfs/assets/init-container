@@ -162,7 +162,11 @@ if [[ "$supervisor_ready" != true ]]; then
 fi
 
 echo "Configuring GitLab..."
-gitlab-ctl reconfigure
+if ! gitlab-ctl reconfigure; then
+  echo "Reconfiguration failed while services were starting. Retrying..."
+  sleep 10
+  gitlab-ctl reconfigure
+fi
 
 # This must be false when the opt-in PostgreSQL version is the default for pg-upgrade,
 # otherwise it must be true.
