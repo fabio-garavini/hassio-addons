@@ -8,6 +8,28 @@ legacy_database_path=/data/hotpot.sqlite3
 
 mkdir -p /config
 
+remove_obsolete_option() {
+    local key="$1"
+    local label="$2"
+    local tmp_options
+
+    if [[ -z "${!key+x}" ]]; then
+        return
+    fi
+
+    bashio::log.info "[init-hotpot-import] Removing the obsolete ${label} option"
+    if ! bashio::app.option "${key}"; then
+        bashio::log.warning "[init-hotpot-import] Could not remove the obsolete option through the Supervisor API"
+        tmp_options=$(mktemp)
+        jq --arg key "${key}" 'del(.[$key])' /data/options.json > "${tmp_options}"
+        cat "${tmp_options}" > /data/options.json
+        rm -f "${tmp_options}"
+    fi
+}
+
+remove_obsolete_option HOTPOT_UPLOAD 'Activity Uploads'
+remove_obsolete_option STRAVA_WEBHOOK 'Strava Webhook'
+
 if [[ -f "${legacy_database_path}" ]]; then
     if [[ ! -e "${database_path}" ]]; then
         bashio::log.info "[init-hotpot-import] Moving the database to app config storage"
@@ -22,44 +44,49 @@ if [[ -f "${legacy_database_path}" ]]; then
     fi
 fi
 
-import_folder="${IMPORT_FOLDER:-}"
-
-if [[ -z "${import_folder}" ]]; then
-    bashio::log.info "[init-hotpot-import] No import folder configured. Skipping activity import"
-    exit 0
-fi
-
-if [[ "/${import_folder}/" == *"/../"* ]]; then
-    bashio::log.error "[init-hotpot-import] IMPORT_FOLDER must stay inside /share and cannot contain '..'"
-    exit 1
-fi
-
-if [[ "${import_folder}" = /* ]]; then
-    import_path="${import_folder}"
-else
-    import_path="/share/${import_folder}"
-fi
-
-if [[ ! -d "${import_path}" ]]; then
-    bashio::log.info "[init-hotpot-import] Import folder ${import_path} does not exist. Skipping activity import"
-    exit 0
-fi
-
-share_path=$(realpath -e /share)
-import_path=$(realpath -e "${import_path}")
-
-if [[ "${import_path}" == "${share_path}" || "${import_path}" != "${share_path}/"* ]]; then
-    bashio::log.error "[init-hotpot-import] IMPORT_FOLDER must resolve to a folder inside /share"
-    exit 1
-fi
-
 args=(--db "${database_path}")
 
 if [[ "${LOG_LEVEL:-5}" -ge 6 ]]; then
     args+=(--verbose)
 fi
 
-bashio::log.info "[init-hotpot-import] Importing activities from ${import_path}"
-if ! hotpot "${args[@]}" import "${import_path}"; then
-    bashio::log.error "[init-hotpot-import] Activity import failed. Check the files in ${import_path}"
+import_folder="${IMPORT_FOLDER:-}"
+
+if [[ -n "${import_folder}" ]]; then
+    if [[ "/${import_folder}/" == *"/../"* ]]; then
+        bashio::log.error "[init-hotpot-import] IMPORT_FOLDER must stay inside /share and cannot contain '..'"
+        exit 1
+    fi
+
+    if [[ "${import_folder}" = /* ]]; then
+        import_path="${import_folder}"
+    else
+        import_path="/share/${import_folder}"
+    fi
+
+    if [[ -d "${import_path}" ]]; then
+        share_path=$(realpath -e /share)
+        import_path=$(realpath -e "${import_path}")
+
+        if [[ "${import_path}" == "${share_path}" || "${import_path}" != "${share_path}/"* ]]; then
+            bashio::log.error "[init-hotpot-import] IMPORT_FOLDER must resolve to a folder inside /share"
+            exit 1
+        fi
+
+        bashio::log.info "[init-hotpot-import] Importing activities from ${import_path}"
+        if ! hotpot "${args[@]}" import "${import_path}"; then
+            bashio::log.error "[init-hotpot-import] Activity import failed. Check the files in ${import_path}"
+        fi
+    else
+        bashio::log.info "[init-hotpot-import] Import folder ${import_path} does not exist. Skipping activity import"
+    fi
+else
+    bashio::log.info "[init-hotpot-import] No import folder configured. Skipping activity import"
+fi
+
+if [[ -n "${GARMIN_API_KEY:-}" ]]; then
+    bashio::log.info "[init-hotpot-import] Fetching Garmin activities from the last 30 days"
+    if ! hotpot "${args[@]}" fetch garmin --lookback 30; then
+        bashio::log.error "[init-hotpot-import] Garmin activity fetch failed. Check the API key and network connection"
+    fi
 fi

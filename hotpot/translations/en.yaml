@@ -14,12 +14,6 @@ configuration:
     name: SSL Private Key File
     description: >-
       Name of the SSL private key file located under the `/ssl/` directory.
-  HOTPOT_UPLOAD:
-    name: Activity Uploads
-    description: >-
-      Enable browser and HTTP activity uploads. Set a strong upload token
-      before exposing the app externally. Without a token, uploads are
-      unauthenticated.
   HOTPOT_RENDER:
     name: Image Rendering
     description: >-
@@ -31,13 +25,8 @@ configuration:
   HOTPOT_FETCH:
     name: External Activity Fetching
     description: >-
-      Enable the `/fetch/intervals.icu` endpoint. An intervals.icu API key is
-      required.
-  STRAVA_WEBHOOK:
-    name: Strava Webhook
-    description: >-
-      Enable Strava activity webhook endpoints. All Strava credentials must be
-      configured and Hotpot's Strava OAuth setup must be completed first.
+      Enable the intervals.icu and Garmin Connect fetch endpoints. The
+      corresponding API key is required.
   HOTPOT_CORS:
     name: CORS
     description: >-
@@ -57,11 +46,18 @@ configuration:
     name: Upload Token
     description: >-
       Bearer token used to authenticate activity upload and fetch requests.
-      Strongly recommended when uploads or fetching are enabled.
+      Setting a token enables browser and HTTP uploads. Leave empty to disable
+      uploads.
   INTERVALS_ICU_API_KEY:
     name: intervals.icu API Key
     description: >-
       API key used to import activities from intervals.icu.
+  GARMIN_API_KEY:
+    name: Garmin Connect API Key
+    description: >-
+      Personal API key used to import Garmin Connect activities from the last
+      30 days during startup. Leave empty to disable automatic imports. Garmin
+      API keys expire and cannot be refreshed.
   STRAVA_CLIENT_ID:
     name: Strava Client ID
     description: >-
@@ -73,6 +69,8 @@ configuration:
   STRAVA_WEBHOOK_SECRET:
     name: Strava Webhook Secret
     description: >-
-      Secret used to validate Strava webhook requests.
+      Secret used to validate Strava webhook requests. Setting a secret
+      enables the webhook endpoints after OAuth setup. Leave empty to disable
+      them.
 network:
   8080/tcp: Web UI and API (not required for Ingress)

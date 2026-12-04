@@ -1,4 +1,4 @@
-ARG BUILD_VERSION=0.5.1-ha5
+ARG BUILD_VERSION=0.5.1-ha6
 
 FROM ghcr.io/erik/hotpot:v0.5.1
 

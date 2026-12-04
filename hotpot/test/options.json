@@ -2,11 +2,9 @@
   "ssl": true,
   "certfile": "fullchain.pem",
   "keyfile": "privkey.pem",
-  "HOTPOT_UPLOAD": false,
   "HOTPOT_RENDER": false,
   "HOTPOT_INSPECT": true,
   "HOTPOT_FETCH": false,
-  "STRAVA_WEBHOOK": false,
   "HOTPOT_CORS": false,
   "LOG_LEVEL": "info",
   "IMPORT_FOLDER": "hotpot"
