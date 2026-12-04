@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-FROM ghcr.io/linuxserver/nextcloud:35.0.3-ls4
+FROM ghcr.io/linuxserver/nextcloud:35.0.3-ls5
 
 ENV REDIS_SOCKET="/var/run/redis/redis.sock"
 
