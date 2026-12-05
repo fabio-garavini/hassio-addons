@@ -1,16 +1,21 @@
-## [2.50.7](https://github.com/n8n-io/n8n/compare/n8n@2.50.6...n8n@2.50.7) (2026-12-04)
+## [3.4.4](https://github.com/n8n-io/n8n/compare/n8n@3.4.3...n8n@3.4.4) (2026-12-04)
 
 
 ### Bug Fixes
 
-* **core:** Catch throwing non-enumerable cause getters in Error transfer ([#46218](https://github.com/n8n-io/n8n/issues/46218)) ([3ea614a](https://github.com/n8n-io/n8n/commit/3ea614a970ed5549d1fc956bf6e6c0d1ddda822e))
-* **core:** Only clear leader key on shutdown if this instance still holds it ([#46044](https://github.com/n8n-io/n8n/issues/46044)) ([e5cf8a1](https://github.com/n8n-io/n8n/commit/e5cf8a1153e346cc62926b65cc481767e1cf98af))
-* **core:** Validate the resolved request target before dispatch ([#46080](https://github.com/n8n-io/n8n/issues/46080)) ([ffb5d30](https://github.com/n8n-io/n8n/commit/ffb5d30141858459e6aa2d96068efb3004dacdd6))
+* **ai-builder, core:** Use the default node version, not the latest, in AI builders ([#46058](https://github.com/n8n-io/n8n/issues/46058)) ([cf1dbbc](https://github.com/n8n-io/n8n/commit/cf1dbbc85674426890041f485ffba4784df1c4b2))
+* **ai-builder:** Stop credential and agent prompt checks from blocking existing credentials and unchanged nodes ([#46127](https://github.com/n8n-io/n8n/issues/46127)) ([35f4fb2](https://github.com/n8n-io/n8n/commit/35f4fb259c4ec2c9ba3ee8b283240489b9484019))
+* **Azure Cosmos DB Node:** Sign the decoded resource link so item IDs with special characters work ([#46298](https://github.com/n8n-io/n8n/issues/46298)) ([ca51112](https://github.com/n8n-io/n8n/commit/ca51112f9777be2af188e52fba726c83d0ace2a0))
+* **core:** Accept a single string for the SSO project role claim ([#46271](https://github.com/n8n-io/n8n/issues/46271)) ([5fe4aa3](https://github.com/n8n-io/n8n/commit/5fe4aa3624deac258033ca01cb77f74cecea0cda))
+* **core:** Catch throwing non-enumerable cause getters in Error transfer ([#46216](https://github.com/n8n-io/n8n/issues/46216)) ([f67fde3](https://github.com/n8n-io/n8n/commit/f67fde399369e8b43000815b7e885891fe130b73))
 
 
 ### Features
 
-* **core:** Expose the agent service accounts flag to the editor ([#46263](https://github.com/n8n-io/n8n/issues/46263)) ([7ad8662](https://github.com/n8n-io/n8n/commit/7ad8662ed351126edb490369984ab77e2f4293bb))
-* **core:** Manage the data redaction enforcement scope with an environment variable ([#46064](https://github.com/n8n-io/n8n/issues/46064)) ([ea1d9ca](https://github.com/n8n-io/n8n/commit/ea1d9ca651f78143be26a69e63e9a88de5d02c55))
-* **core:** Pass a host context from an agent run to its tool handlers ([#46264](https://github.com/n8n-io/n8n/issues/46264)) ([7407545](https://github.com/n8n-io/n8n/commit/74075458c8b50ac6f67cb1307ced85187ace74b7))
-* **editor:** Make QuickJS the default expression engine of the editor ([#46344](https://github.com/n8n-io/n8n/issues/46344)) ([304ce84](https://github.com/n8n-io/n8n/commit/304ce84ecb6ebc46d30896ab304eb43e8341c243))
+* **core:** Gate tool guardrails behind the approvals module ([#46250](https://github.com/n8n-io/n8n/issues/46250)) ([41454db](https://github.com/n8n-io/n8n/commit/41454db7670622c04f38a720f25773351f02981c))
+* **editor:** Make QuickJS the default expression engine of the editor ([#46343](https://github.com/n8n-io/n8n/issues/46343)) ([a62e54c](https://github.com/n8n-io/n8n/commit/a62e54c459b2e98285a6abbafaee1c95859fa91f))
+
+<!-- This is an auto-generated description by cubic. -->
+<a href="https://cubic.dev/pr/n8n-io/n8n/pull/46350?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/review-in-cubic-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://www.cubic.dev/buttons/review-in-cubic-light.svg"><img alt="View guided diff" src="https://www.cubic.dev/buttons/review-in-cubic-light.svg"></picture></a> <a href="https://www.cubic.dev/action/auto-fix/pr/n8n-io/n8n/46350?returnTo=https%3A%2F%2Fgithub.com%2Fn8n-io%2Fn8n%2Fpull%2F46350&source=description" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/turn-on-auto-fix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://www.cubic.dev/buttons/turn-on-auto-fix-light.svg"><img alt="Turn on auto-fix" src="https://www.cubic.dev/buttons/turn-on-auto-fix-light.svg"></picture></a>
+<!-- End of auto-generated description by cubic. -->
+
