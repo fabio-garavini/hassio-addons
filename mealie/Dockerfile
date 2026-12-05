@@ -1,5 +1,5 @@
 
-FROM ghcr.io/mealie-recipes/mealie:v3.31.0
+FROM ghcr.io/mealie-recipes/mealie:v3.32.0
 
 ARG BUILD_ARCH=amd64
 
