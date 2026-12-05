@@ -1,8 +1,8 @@
 # check=skip=SecretsUsedInArgOrEnv
-ARG BUILD_VERSION=0.7.1-ha3
+ARG BUILD_VERSION=0.8.1-ha4
 
 # renovate: datasource=gitlab-tags depName=futo-notes/futo-notes-server registryUrl=https://gitlab.futo.org
-ARG FUTO_NOTES_VERSION=v0.7.1
+ARG FUTO_NOTES_VERSION=v0.8.1
 
 FROM futotech/notes-server:${FUTO_NOTES_VERSION} AS futo-notes
 
