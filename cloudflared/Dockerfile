@@ -24,7 +24,7 @@ ARG S6_OVERLAY_VERSION="3.2.1.0"
 COPY .common/addon-base /
 RUN /usr/local/bin/install-app-base-alpine.sh && apk add --no-cache yq
 
-ARG BUILD_VERSION=2026.11.2-ha13
+ARG BUILD_VERSION=2026.12.0-ha14
 
 RUN \
     case "$BUILD_ARCH" in \
