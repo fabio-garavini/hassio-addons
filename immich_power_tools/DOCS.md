@@ -8,11 +8,11 @@ A unofficial immich client to provide better tools to organize and manage your i
 
 ## 🛠 Installation Guide
 
-1. **Install the Add-on**:
-   - Navigate to **Home Assistant Supervisor** → **Add-on Store**
+1. **Install the App**:
+   - Navigate to **Home Assistant Supervisor** → **App Store**
    - Search for "Immich Power Tools" → Click **Install**
 1. **Initial Setup**:
-   - Start the add-on
+   - Start the app
    - Click **OPEN WEB UI**
 
 ---

@@ -33,21 +33,21 @@
 
 ### Add Repository
 
-1. Go to Settings > Apps > Add-on Store
+1. Go to Settings > Apps > App Store
 1. Add repository URL:
 
-    [![Open your Home Assistant instance and show the add add-on repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Ffabio-garavini%2Fhassio-addons)
+    [![Open your Home Assistant instance and show the add app repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Ffabio-garavini%2Fhassio-addons)
 
-### Install Addon
+### Install App
 
-1. Search for `Gitea` in the Add-on Store
+1. Search for `Gitea` in the App Store
 1. Click Install
 
 ### Configure
 
 1. (Optional) Set UID/GID matching your system user
 1. (Recommended) Set a custom SECRET_KEY for enhanced security
-1. Start the addon
+1. Start the app
 
 ## 🌐 Access
 
@@ -74,7 +74,7 @@
 
 ### Troubleshooting Permission Issues
 
-1. Check addon logs for permission errors
+1. Check app logs for permission errors
 1. Verify UID/GID exists on host system:
 
     ```bash

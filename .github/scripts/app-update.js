@@ -24,12 +24,12 @@ main(process.argv[2]).catch((err) => {
   process.exit(1);
 });
 
-async function main(addonSlug) {
-  if (!addonSlug) {
-    throw new Error('Usage: node addon-update.js <addon-slug>');
+async function main(appSlug) {
+  if (!appSlug) {
+    throw new Error('Usage: node app-update.js <app-slug>');
   }
 
-  const ctx = loadContext(addonSlug);
+  const ctx = loadContext(appSlug);
 
   const previousVersion = ctx.config.version;
   ctx.info.config.build = incrementBuildCounter(ctx.info.config);
@@ -42,37 +42,37 @@ async function main(addonSlug) {
 
   writeAll(ctx, { changelog, buildResult });
 
-  console.log(`updated ${addonSlug}: ${previousVersion} -> ${configVersion}`);
+  console.log(`updated ${appSlug}: ${previousVersion} -> ${configVersion}`);
 }
 
-function loadContext(addonSlug) {
-  if (!fs.existsSync(addonSlug)) {
-    throw new Error(`Add-on directory "${addonSlug}" does not exist`);
+function loadContext(appSlug) {
+  if (!fs.existsSync(appSlug)) {
+    throw new Error(`App directory "${appSlug}" does not exist`);
   }
 
-  const addonInfoFile = path.join(addonSlug, 'addon_info.yaml');
-  const configFile = path.join(addonSlug, 'config.yaml');
+  const appInfoFile = path.join(appSlug, 'app_info.yaml');
+  const configFile = path.join(appSlug, 'config.yaml');
 
-  const info = readYamlFile(addonInfoFile);
+  const info = readYamlFile(appInfoFile);
   const config = readYamlFile(configFile);
 
-  if (!info?.source) throw new Error(`${addonInfoFile}: missing "source" section`);
-  if (!info?.config) throw new Error(`${addonInfoFile}: missing "config" section`);
+  if (!info?.source) throw new Error(`${appInfoFile}: missing "source" section`);
+  if (!info?.config) throw new Error(`${appInfoFile}: missing "config" section`);
   if (!info.source.current_version) {
-    throw new Error(`${addonInfoFile}: missing "source.current_version"`);
+    throw new Error(`${appInfoFile}: missing "source.current_version"`);
   }
   if (!info.config.version_template) {
-    throw new Error(`${addonInfoFile}: missing "config.version_template"`);
+    throw new Error(`${appInfoFile}: missing "config.version_template"`);
   }
 
   return {
-    addonSlug,
-    addonInfoFile,
+    appSlug,
+    appInfoFile,
     configFile,
     info,
     config,
     currentVersion: info.source.current_version,
-    versionRegex: resolveVersionRegex(info.source.version_template, addonInfoFile),
+    versionRegex: resolveVersionRegex(info.source.version_template, appInfoFile),
   };
 }
 
@@ -106,7 +106,7 @@ function renderVersionTemplate(ctx, template) {
     });
   } catch (err) {
     throw new Error(
-      `${ctx.addonInfoFile}: failed to render version template ${JSON.stringify(template)}: ${err.message}`
+      `${ctx.appInfoFile}: failed to render version template ${JSON.stringify(template)}: ${err.message}`
     );
   }
 }
@@ -120,10 +120,10 @@ function resolveImage(ctx, buildEnabled) {
 }
 
 async function renderChangelog(ctx) {
-  const { info, addonSlug } = ctx;
+  const { info, appSlug } = ctx;
   if (!(info.changelog?.enabled ?? true)) return null;
 
-  const changelogVersion = renderVersionTemplate(ctx, info.changelog.version_template);
+  const changelogVersion = renderVersionTemplate(ctx, info.changelog?.version_template ?? '{{major}}.{{minor}}.{{patch}}');
   const fallback = `# ${changelogVersion}`;
 
   const changelogSource = info.changelog?.source ?? info.source?.type ?? 'none';
@@ -133,7 +133,7 @@ async function renderChangelog(ctx) {
 
   const repo = info.changelog?.repo ?? info.source?.repo;
   const tag = info.changelog?.source != null ? changelogVersion : ctx.currentVersion;
-  const body = await fetchGithubReleaseBody(ctx.addonInfoFile, repo, tag);
+  const body = await fetchGithubReleaseBody(ctx.appInfoFile, repo, tag);
   return body ?? fallback;
 }
 
@@ -167,10 +167,10 @@ async function fetchGithubReleaseBody(source, repo, tag) {
 }
 
 function renderBuild(ctx) {
-  const { info, config, addonSlug } = ctx;
+  const { info, config, appSlug } = ctx;
   if (info.build == null || !(info.build?.enabled ?? true)) return null;
 
-  const dockerfile = path.join(addonSlug, 'Dockerfile');
+  const dockerfile = path.join(appSlug, 'Dockerfile');
   const buildVersion =
     info.build?.version_template != null ? renderVersionTemplate(ctx, info.build.version_template) : null;
   const buildImage = info.build?.image ?? info.source.image;
@@ -185,6 +185,10 @@ function renderBuild(ctx) {
       'im'
     );
     const fromMatch = fromRegex.exec(dockerfileContent);
+    const sourceBuilt = buildImage === info.source.repo && dockerfileContent.includes(`https://github.com/${info.source.repo}/`);
+    if (!fromMatch && !sourceBuilt) {
+      throw new Error(`${dockerfile}: base image FROM not found for ${buildImage}`);
+    }
     if (fromMatch) {
       const versionSuffix = buildVersion != null ? `:${buildVersion}` : fromMatch.groups.suffix;
       const stage = fromMatch.groups.stage ?? '';
@@ -221,11 +225,11 @@ function replaceDockerfileArg(content, name, value, file, required) {
 }
 
 function writeAll(ctx, { changelog, buildResult }) {
-  fs.writeFileSync(ctx.addonInfoFile, yaml.stringify(ctx.info), 'utf8');
+  fs.writeFileSync(ctx.appInfoFile, yaml.stringify(ctx.info), 'utf8');
   fs.writeFileSync(ctx.configFile, yaml.stringify(ctx.config), 'utf8');
 
   if (changelog != null) {
-    fs.writeFileSync(path.join(ctx.addonSlug, 'CHANGELOG.md'), changelog, 'utf8');
+    fs.writeFileSync(path.join(ctx.appSlug, 'CHANGELOG.md'), changelog, 'utf8');
   }
 
   if (buildResult != null) {

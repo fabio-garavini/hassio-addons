@@ -2,7 +2,7 @@
 # Start Backend API
 set -e
 
-OPTIONS_SOURCE=${ADDON_DATA_FOLDER:-"/data"}/options.json
+OPTIONS_SOURCE=${APP_DATA_FOLDER:-"/data"}/options.json
 
 echo "Loading env variables:"
 

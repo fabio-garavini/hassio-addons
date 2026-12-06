@@ -4,7 +4,7 @@
 
 ![main screenshot](https://github.com/immich-app/immich/raw/main/design/immich-screenshots.png)
 
-[Immich](https://immich.app) is a self-hosted photo and video backup solution designed to replace proprietary cloud services. This all-in-one addon provides a complete media management ecosystem with AI-powered features.
+[Immich](https://immich.app) is a self-hosted photo and video backup solution designed to replace proprietary cloud services. This all-in-one app provides a complete media management ecosystem with AI-powered features.
 
 ## ✨ Features
 

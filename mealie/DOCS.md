@@ -6,10 +6,10 @@ An open-source, self-hosted note-taking solution designed for seamless deploymen
 
 ## Installation
 
-To install the Mealie Addon, follow these steps:
+To install the Mealie App, follow these steps:
 
 1. Open the Home Assistant UI and navigate to the Apps page
-1. Click the "Mealie" addon
+1. Click the "Mealie" app
 1. Click the "Install" button
 1. Click the "Open Web UI" button
 1. Create a new user
@@ -20,7 +20,7 @@ For other configs take a look at the [official documentation](https://docs.meali
 
 ## Ports
 
-The Mealie Addon exposes the following ports:
+The Mealie App exposes the following ports:
 
 - `9000/tcp`: The web UI port
 

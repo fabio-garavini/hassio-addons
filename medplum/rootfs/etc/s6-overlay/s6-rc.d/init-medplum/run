@@ -15,7 +15,7 @@ if [ -z "$base_url" ] || [ -z "$app_base_url" ]; then
     fi
 
     scheme="http"
-    if jq -e '.ssl == true' "${ADDON_DATA_FOLDER:-/data}/options.json" > /dev/null; then
+    if jq -e '.ssl == true' "${APP_DATA_FOLDER:-/data}/options.json" > /dev/null; then
         scheme="https"
     fi
 
@@ -48,7 +48,7 @@ fi
 mkdir -p /config/binary /config/medplum
 
 # Keep a stable signing key so previously issued binary-storage URLs remain
-# valid across add-on restarts.
+# valid across app restarts.
 if [ ! -s /config/medplum/signing-key.pem ] || [ ! -s /config/medplum/signing-key.pass ]; then
     echo "[init-medplum] Generating persistent binary-storage signing key"
     passphrase="$(openssl rand -hex 32)"

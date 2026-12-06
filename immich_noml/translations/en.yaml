@@ -102,7 +102,7 @@ configuration:
   storage_mounts:
     name: Storage Mounts
     description: >-
-      List of local, smb and nfs storgae to be mounted inside the addon. Checkout the documentation
+      List of local, smb and nfs storgae to be mounted inside the app. Checkout the documentation
   clean_redis:
     name: Clean Redis cache
     description: >-

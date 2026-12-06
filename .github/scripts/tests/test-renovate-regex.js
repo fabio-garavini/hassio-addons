@@ -248,7 +248,7 @@ for (const [label, { targets, matched }] of matchResults) {
 
       // Cross-check against the ARG/ENV assignment immediately following
       // the annotation (next non-empty, non-comment line). Only applies
-      // to Dockerfile-style annotations; addon_info captures the value
+      // to Dockerfile-style annotations; app_info captures the value
       // on the same line.
       if (!file.endsWith('.yaml') && !file.endsWith('.yml')) {
         const rest = content.slice(m.index);
@@ -350,7 +350,7 @@ const dockerFixture = {
   expected: ['v0.18.1', '2024.11.2', '3.2.1.0', 'v0.8.6', 'v9.12.0', 'unzip-v2.1.0'],
 };
 
-const addonInfoFixture = {
+const appInfoFixture = {
   prefix: 'source:',
   text: [
     'source:',
@@ -375,7 +375,7 @@ const addonInfoFixture = {
 
 for (const [needle, fixture] of [
   ['Dockerfile', dockerFixture],
-  ['addon_info', addonInfoFixture],
+  ['app_info', appInfoFixture],
 ]) {
   const manager = findManager(needle);
   if (!manager) {

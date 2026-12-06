@@ -5,7 +5,7 @@ set -e
 
 bashio::log.info "[init-nginx] Initializing NGINX config"
 
-OPTIONS_SOURCE=${ADDON_DATA_FOLDER:-"/data"}/options.json
+OPTIONS_SOURCE=${APP_DATA_FOLDER:-"/data"}/options.json
 
 service_port=${SERVICE_PORT:-80}
 service_protocol=${SERVICE_PROTOCOL:-http}

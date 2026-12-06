@@ -32,8 +32,8 @@ jobs:
       - name: Test version format
         run: node .github/scripts/tests/test-version-format.js
 
-      - name: Test add-on version consistency
-        run: node .github/scripts/tests/test-addon-consistency.js
+      - name: Test app version consistency
+        run: node .github/scripts/tests/test-app-consistency.js
 
   yamllint:
     runs-on: ubuntu-latest
@@ -51,8 +51,8 @@ jobs:
     name: Find apps
     runs-on: ubuntu-latest
     outputs:
-      addons: ${{ steps.changed_addons.outputs.addons }}
-      changed: ${{ steps.changed_addons.outputs.changed }}
+      apps: ${{ steps.changed_apps.outputs.apps }}
+      changed: ${{ steps.changed_apps.outputs.changed }}
     steps:
       - name: ⤵️ Check out the repository
         uses: actions/checkout@v7
@@ -89,40 +89,40 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: 🔍 Find apps
-        id: addons
+        id: apps
         uses: home-assistant/actions/helpers/find-addons@master
 
       - name: Get changed apps
-        id: changed_addons
+        id: changed_apps
         run: |
-          declare -a changed_addons
-          for addon in ${{ steps.addons.outputs.addons }}; do
-            if [[ "${{ steps.changed_files.outputs.all }}" =~ $addon ]]; then
-              if [[ ! "${changed_addons[@]}" =~ $addon ]]; then
-                changed_addons+=("\"${addon}\",");
+          declare -a changed_apps
+          for app in ${{ steps.apps.outputs.addons }}; do
+            if [[ "${{ steps.changed_files.outputs.all }}" =~ $app ]]; then
+              if [[ ! "${changed_apps[@]}" =~ $app ]]; then
+                changed_apps+=("\"${app}\",");
               fi
             fi
           done
 
-          changed=$(echo ${changed_addons[@]} | rev | cut -c 2- | rev)
+          changed=$(echo ${changed_apps[@]} | rev | cut -c 2- | rev)
 
           if [[ -n ${changed} ]]; then
             echo "Changed apps: $changed";
             echo "changed=true" >> $GITHUB_OUTPUT;
-            echo "addons=[$changed]" >> $GITHUB_OUTPUT;
+            echo "apps=[$changed]" >> $GITHUB_OUTPUT;
           else
-            echo "No add-on had any monitored files changed";
+            echo "No app had any monitored files changed";
           fi
 
   lint:
-    name: Lint add-on ${{ matrix.path }}
+    name: Lint app ${{ matrix.path }}
     runs-on: ubuntu-latest
     needs: find
     if: needs.find.outputs.changed == 'true'
     strategy:
       fail-fast: false
       matrix:
-        path: ${{ fromJson(needs.find.outputs.addons) }}
+        path: ${{ fromJson(needs.find.outputs.apps) }}
     steps:
       - name: ⤵️ Check out code from GitHub
         uses: actions/checkout@v7

@@ -6,17 +6,17 @@ An open-source, self-hosted note-taking solution designed for seamless deploymen
 
 ## Installation
 
-To install the Memos Addon, follow these steps:
+To install the Memos App, follow these steps:
 
 1. Open the Home Assistant UI and navigate to the Apps page
-1. Click the "Memos" addon
+1. Click the "Memos" app
 1. Click the "Install" button
 1. Click the "Open Web UI" button
 1. Create a new user
 
 ## Ports
 
-The Memos Addon exposes the following ports:
+The Memos App exposes the following ports:
 
 - `5230/tcp`: The web UI port
 

@@ -1,7 +1,7 @@
 name: Builder
 
 env:
-  MONITORED_FILES: apparmor.txt config.yaml Dockerfile rootfs addon_info.yaml test
+  MONITORED_FILES: apparmor.txt config.yaml Dockerfile rootfs app_info.yaml
 
 on:
   pull_request:
@@ -13,7 +13,7 @@ on:
       - "**/Dockerfile"
       - "**/apparmor.txt"
       - "**/rootfs/**"
-      - "**/addon_info.yaml"
+      - "**/app_info.yaml"
       - "**/test/**"
       - '!.**'
   push:
@@ -25,7 +25,7 @@ on:
       - "**/Dockerfile"
       - "**/apparmor.txt"
       - "**/rootfs/**"
-      - "**/addon_info.yaml"
+      - "**/app_info.yaml"
       - "**/test/**"
       - '!.**'
 
@@ -38,9 +38,9 @@ jobs:
     runs-on: ubuntu-latest
     name: ℹ️ Gather apps information
     outputs:
-      changed_addons: ${{ steps.changed_addons.outputs.addons }}
-      changed: ${{ steps.changed_addons.outputs.changed }}
-      release_addons: ${{ steps.changed_addons.outputs.release_addons }}
+      changed_apps: ${{ steps.changed_apps.outputs.apps }}
+      changed: ${{ steps.changed_apps.outputs.changed }}
+      release_apps: ${{ steps.changed_apps.outputs.release_apps }}
     steps:
       - name: ⤵️ Check out the repository
         uses: actions/checkout@v7
@@ -77,70 +77,70 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: 🔍 Find apps
-        id: addons
+        id: apps
         uses: home-assistant/actions/helpers/find-addons@master
 
       - name: ✏️ Get changed apps
-        id: changed_addons
+        id: changed_apps
         run: |
-          declare -a changed_addons release_addons
+          declare -a changed_apps release_apps
           all_changed="${{ steps.changed_files.outputs.all }}"
 
-          for addon in ${{ steps.addons.outputs.addons }}; do
-            [[ -f "$addon/Dockerfile" ]] || continue
+          for app in ${{ steps.apps.outputs.addons }}; do
+            [[ -f "$app/Dockerfile" ]] || continue
 
             app_changed=false
-            if [[ "$all_changed" =~ $addon ]]; then
+            if [[ "$all_changed" =~ $app ]]; then
               for file in ${{ env.MONITORED_FILES }}; do
-                if [[ "$all_changed" =~ $addon/$file ]]; then
+                if [[ "$all_changed" =~ $app/$file ]]; then
                   app_changed=true
                 fi
               done
             fi
 
             for file in apparmor.txt config.yaml Dockerfile rootfs; do
-              if [[ "$all_changed" =~ $addon/$file ]]; then
-                if [[ ! "${release_addons[@]}" =~ $addon ]]; then
-                  release_addons+=("\"${addon}\",")
+              if [[ "$all_changed" =~ $app/$file ]]; then
+                if [[ ! "${release_apps[@]}" =~ $app ]]; then
+                  release_apps+=("\"${app}\",")
                 fi
               fi
             done
 
-            if [[ "$app_changed" == true && ! "${changed_addons[@]}" =~ $addon ]]; then
-              changed_addons+=("\"${addon}\",")
+            if [[ "$app_changed" == true && ! "${changed_apps[@]}" =~ $app ]]; then
+              changed_apps+=("\"${app}\",")
             fi
           done
 
-          changed=$(echo ${changed_addons[@]} | rev | cut -c 2- | rev)
-          releases=$(echo ${release_addons[@]} | rev | cut -c 2- | rev)
+          changed=$(echo ${changed_apps[@]} | rev | cut -c 2- | rev)
+          releases=$(echo ${release_apps[@]} | rev | cut -c 2- | rev)
           if [[ -n ${releases} ]]; then
-            echo "release_addons=[${releases}]" >> "$GITHUB_OUTPUT"
+            echo "release_apps=[${releases}]" >> "$GITHUB_OUTPUT"
           else
-            echo "release_addons=[]" >> "$GITHUB_OUTPUT"
+            echo "release_apps=[]" >> "$GITHUB_OUTPUT"
           fi
 
           if [[ -n ${changed} ]]; then
             echo "Changed apps: $changed"
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "addons=[$changed]" >> "$GITHUB_OUTPUT"
+            echo "apps=[$changed]" >> "$GITHUB_OUTPUT"
           else
-            echo "No add-on had any monitored files changed (${{ env.MONITORED_FILES }})"
+            echo "No app had any monitored files changed (${{ env.MONITORED_FILES }})"
           fi
 
   pipeline:
-    name: 🚀 ${{ matrix.addon }}
+    name: 🚀 ${{ matrix.app }}
     needs: init
     if: needs.init.outputs.changed == 'true'
     strategy:
       fail-fast: false
       matrix:
-        addon: ${{ fromJson(needs.init.outputs.changed_addons) }}
+        app: ${{ fromJson(needs.init.outputs.changed_apps) }}
     permissions:
       contents: read
       packages: write
       id-token: write
     uses: ./.github/workflows/app-pipeline.yaml
     with:
-      addon: ${{ matrix.addon }}
-      release: ${{ contains(fromJson(needs.init.outputs.release_addons), matrix.addon) }}
+      app: ${{ matrix.app }}
+      release: ${{ contains(fromJson(needs.init.outputs.release_apps), matrix.app) }}
     secrets: inherit

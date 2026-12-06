@@ -4,7 +4,7 @@
 
 [BETA Documentation](https://deploy-preview-13787--frigate-docs.netlify.app)
 
-This is the beta addon for the bleeding edge releases of Frigate. Please reference the [release notes](https://github.com/blakeblackshear/frigate/releases) for breaking changes.
+This is the beta app for the bleeding edge releases of Frigate. Please reference the [release notes](https://github.com/blakeblackshear/frigate/releases) for breaking changes.
 
 You must create a config file as `frigate.yml` in the root of your Home Assistant configuration directory.
 

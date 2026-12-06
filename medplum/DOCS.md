@@ -1,16 +1,16 @@
 # Medplum 📝
 
-This add-on runs the complete Medplum stack in one container. PostgreSQL data, Redis data, uploaded files, and the binary-storage signing key are persisted in the add-on configuration directory and included in cold backups. Medplum connects to both databases through Unix sockets; neither database listens on a TCP port.
+This app runs the complete Medplum stack in one container. PostgreSQL data, Redis data, uploaded files, and the binary-storage signing key are persisted in the app configuration directory and included in cold backups. Medplum connects to both databases through Unix sockets; neither database listens on a TCP port.
 
-> Always keep tested backups before applying upgrades or relying on the add-on for important medical records.
+> Always keep tested backups before applying upgrades or relying on the app for important medical records.
 
 ## Installation
 
-1. Install and start the Medplum add-on. The first start can take several minutes while Medplum initializes its database.
+1. Install and start the Medplum app. The first start can take several minutes while Medplum initializes its database.
 2. Open **Medplum** in the Home Assistant sidebar and register the initial account.
 3. After creating the accounts you need, consider turning off **Enable Registration**.
 
-No host ports are published by default. Nginx serves the web app at `/web/` and the API at `/server/` beneath Home Assistant's current ingress URL. With the URL options left empty, the add-on discovers that URL automatically.
+No host ports are published by default. Nginx serves the web app at `/web/` and the API at `/server/` beneath Home Assistant's current ingress URL. With the URL options left empty, the app discovers that URL automatically.
 
 ## URLs
 
@@ -30,11 +30,11 @@ The externally reachable URL of the Medplum web app, including a trailing slash.
 
 Default: not set (empty).
 
-Direct access on ports `8080` and `8103` can be enabled in the add-on Network settings as a fallback. Explicit direct URLs must include the mapped host ports. Do not use `localhost` unless the browser runs on the Home Assistant host itself.
+Direct access on ports `8080` and `8103` can be enabled in the app Network settings as a fallback. Explicit direct URLs must include the mapped host ports. Do not use `localhost` unless the browser runs on the Home Assistant host itself.
 
 ## SSL
 
-Ingress uses Home Assistant's existing connection and does not require a separate Medplum certificate. The SSL option applies only to the optional direct listeners. If direct SSL is enabled and no certificate is available in `/ssl`, the add-on generates a self-signed certificate.
+Ingress uses Home Assistant's existing connection and does not require a separate Medplum certificate. The SSL option applies only to the optional direct listeners. If direct SSL is enabled and no certificate is available in `/ssl`, the app generates a self-signed certificate.
 
 ## Email
 
@@ -56,9 +56,9 @@ All email settings are optional and can remain undefined while email is disabled
 
 ## Backups and privacy
 
-The add-on uses cold backups so PostgreSQL is stopped while data is copied. Backups contain medical data, uploaded files, database credentials, and signing keys; protect them accordingly. Redis contains cache and background-job state and is intentionally included.
+The app uses cold backups so PostgreSQL is stopped while data is copied. Backups contain medical data, uploaded files, database credentials, and signing keys; protect them accordingly. Redis contains cache and background-job state and is intentionally included.
 
-This add-on does not by itself make a deployment compliant with healthcare regulations. Review access control, TLS, remote access, retention, and backup practices for your environment.
+This app does not by itself make a deployment compliant with healthcare regulations. Review access control, TLS, remote access, retention, and backup practices for your environment.
 
 <!-- APP_AUTHOR_START -->
 <hr>

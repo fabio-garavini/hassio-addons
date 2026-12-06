@@ -4,11 +4,11 @@
 
 > [!NOTE]
 >
-> This addon is still under development and many of its configuration are not available
+> This app is still under development and many of its configuration are not available
 
 ## Setup
 
-1. Start and stop the addon to generate the `app_configs` folder
+1. Start and stop the app to generate the `app_configs` folder
 2. Then create a `prometheus.yml` file inside your *app_configs* prometheus folder
 3. Write inside your config
 

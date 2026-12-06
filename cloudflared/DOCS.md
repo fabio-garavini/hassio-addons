@@ -12,9 +12,9 @@ There are 2 ways of creating a Cloudflare tunnel:
 
   Everything is configured through the [Cloudflare Zero Trust](https://one.dash.cloudflare.com/) web page
 
-* [**Addon managed**](#addon-managed)
+* [**App managed**](#app-managed)
 
-  All configurations are stored in the addon config
+  All configurations are stored in the app config
 
 ### Dashboard managed
 
@@ -26,16 +26,16 @@ You can follow the [Cloudflare guide](https://developers.cloudflare.com/cloudfla
 1. Enter a name for your tunnel (for example `HomeAssistant`)
 1. Select **Save tunnel**
 1. Next, select **Docker** and **copy only the toke** which is the string after `--token`
-1. Paste your token in the addon config `TOKEN`
+1. Paste your token in the app config `TOKEN`
 
 Now you can:
 * [**connect an application**](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/get-started/create-remote-tunnel/#2a-connect-an-application) which means exposing an internal service/webpage to the public internet
 * [**connect a network**](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/get-started/create-remote-tunnel/#2b-connect-a-network) which means let remotely connect to your private network another authenticated device running `cloudflared` or the `1.1.1.1` phone app
 
-### Addon managed
+### App managed
 
-1. (optional) edit your addon configuration
-1. Start the addon and check the log output
+1. (optional) edit your app configuration
+1. Start the app and check the log output
 1. Open the link and log into your Cloudflare account
 1. Select your domain name and authorize
 
@@ -60,7 +60,7 @@ You can find more info about in the [ingress services documentation](https://dev
 
 #### **`Network Routings`**
 
-Network subnets routed through Cloudflare addon, make your private network accessible from outside
+Network subnets routed through Cloudflare app, make your private network accessible from outside
 
 Must be in the following format `<IP/CIDR>` example: `192.168.1.0/24`
 

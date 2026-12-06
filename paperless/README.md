@@ -4,11 +4,11 @@
 
 ![Screenshot](https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/main/docs/assets/screenshots/documents-smallcards-dark.png)
 
-**Paperless-ngx** is a powerful document management system that digitizes your physical documents into a searchable archive. This all-in-one addon bundles essential services for seamless operation:
+**Paperless-ngx** is a powerful document management system that digitizes your physical documents into a searchable archive. This all-in-one app bundles essential services for seamless operation:
 
 ## 🧩 All-in-One Components
 
-This addon includes everything needed for full functionality:
+This app includes everything needed for full functionality:
 
 - **Paperless-ngx**: Core document management system
 - **PostgreSQL**: Primary database for document storage

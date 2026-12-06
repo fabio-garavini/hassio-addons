@@ -3,7 +3,7 @@ name: App pipeline
 on:
   workflow_call:
     inputs:
-      addon:
+      app:
         type: string
         required: true
       release:
@@ -14,9 +14,12 @@ defaults:
   run:
     shell: bash
 
+env:
+  GHCR_NAMESPACE: ghcr.io/${{ github.repository_owner }}
+
 jobs:
   build:
-    name: 🏗 Build ${{ inputs.addon }} ${{ matrix.arch }}
+    name: 🏗 Build ${{ inputs.app }} ${{ matrix.arch }}
     runs-on: ${{ contains(fromJson('["armhf", "armv7", "aarch64"]'), matrix.arch) && 'ubuntu-26.04-arm' || 'ubuntu-latest' }}
     timeout-minutes: 90
     strategy:
@@ -32,34 +35,33 @@ jobs:
       - name: ⤵️ Check out repository
         uses: actions/checkout@v7
 
-      - name: 🚀 Get add-on information
+      - name: 🚀 Get app information
         id: info
+        uses: ./.github/actions/app-info
+        with:
+          app: ${{ inputs.app }}
+
+
+      - name: 🏷 Compose CI image reference
+        id: image
         run: |
-          target="${{ inputs.addon }}"
-          config="${target}/config.yaml"
-          echo "target=${target}" >> "$GITHUB_OUTPUT"
-          for key in image version name description; do
-            value=$(yq --no-colors eval ".${key}" "$config")
-            echo "${key}=${value}" >> "$GITHUB_OUTPUT"
-          done
-          architectures=$(yq --no-colors eval -o=json '.arch' "$config" | jq -c '.')
-          echo "architectures=${architectures}" >> "$GITHUB_OUTPUT"
-          image=$(yq --no-colors eval ".image" "$config")
-          image_name="${image##*/}"
-          owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
-          echo "ci_image=ghcr.io/${owner}/${image_name}" >> "$GITHUB_OUTPUT"
+          image_name="${{ steps.info.outputs.image }}"
+          echo "ghcr_image=${GHCR_NAMESPACE,,}/${image_name##*/}" >> "$GITHUB_OUTPUT"
           echo "ci_tag=ci-${GITHUB_RUN_ID}-${{ matrix.arch }}" >> "$GITHUB_OUTPUT"
 
-      - name: 🔍 Check add-on arch
+      - name: 🔍 Check app arch
         id: check
         run: |
-          if [[ "${{ steps.info.outputs.image }}" == "null" ]]; then
+          if [[ "${{ steps.info.outputs.has_dockerfile }}" != "true" ]]; then
+            echo "Dockerfile is not defined, skipping build"
+            echo "build_arch=false" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ steps.info.outputs.image }}" == "null" ]]; then
             echo "Image property is not defined, skipping build"
             echo "build_arch=false" >> "$GITHUB_OUTPUT"
           elif [[ "${{ steps.info.outputs.architectures }}" =~ ${{ matrix.arch }} ]]; then
             echo "build_arch=true" >> "$GITHUB_OUTPUT"
           else
-            echo "${{ matrix.arch }} is not a valid arch for ${{ inputs.addon }}, skipping build"
+            echo "${{ matrix.arch }} is not a valid arch for ${{ inputs.app }}, skipping build"
             echo "build_arch=false" >> "$GITHUB_OUTPUT"
           fi
 
@@ -119,11 +121,11 @@ jobs:
           provenance: false
           push: ${{ github.event.pull_request.head.repo.fork != true }}
           load: ${{ github.event.pull_request.head.repo.fork == true }}
-          tags: ${{ steps.info.outputs.ci_image }}:${{ steps.info.outputs.ci_tag }}
+          tags: ${{ steps.image.outputs.ghcr_image }}:${{ steps.image.outputs.ci_tag }}
           context: ${{ steps.info.outputs.target }}
           file: ${{ steps.info.outputs.target }}/Dockerfile
-          cache-from: type=gha,scope=${{ inputs.addon }}-${{ matrix.arch }}
-          cache-to: type=gha,mode=max,scope=${{ inputs.addon }}-${{ matrix.arch }}
+          cache-from: type=gha,scope=${{ inputs.app }}-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=${{ inputs.app }}-${{ matrix.arch }}
           platforms: ${{ steps.args.outputs.platform }}
           build-args: |
             BUILD_ARCH=${{ matrix.arch }}
@@ -138,19 +140,19 @@ jobs:
         if: steps.check.outputs.build_arch == 'true' && github.event.pull_request.head.repo.fork
         run: |
           mkdir -p "$RUNNER_TEMP/ci-image"
-          docker save "${{ steps.info.outputs.ci_image }}:${{ steps.info.outputs.ci_tag }}" \
+          docker save "${{ steps.image.outputs.ghcr_image }}:${{ steps.image.outputs.ci_tag }}" \
             | gzip > "$RUNNER_TEMP/ci-image/image.tar.gz"
 
       - name: 📤 Upload staged image for fork PR
         if: steps.check.outputs.build_arch == 'true' && github.event.pull_request.head.repo.fork
         uses: actions/upload-artifact@v7
         with:
-          name: ci-image-${{ inputs.addon }}-${{ matrix.arch }}
+          name: ci-image-${{ inputs.app }}-${{ matrix.arch }}
           path: ${{ runner.temp }}/ci-image/image.tar.gz
           retention-days: 1
 
   test:
-    name: 🧪 Test ${{ inputs.addon }} ${{ matrix.arch }}
+    name: 🧪 Test ${{ inputs.app }} ${{ matrix.arch }}
     runs-on: ${{ contains(fromJson('["armhf", "armv7", "aarch64"]'), matrix.arch) && 'ubuntu-26.04-arm' || 'ubuntu-latest' }}
     timeout-minutes: 60
     needs:
@@ -167,64 +169,61 @@ jobs:
       - name: ⤵️ Check out repository
         uses: actions/checkout@v7
 
-      - name: 🚀 Get add-on information
+      - name: 🚀 Get app information
         id: info
+        uses: ./.github/actions/app-info
+        with:
+          app: ${{ inputs.app }}
+
+
+      - name: 🏷 Compose CI image reference
+        id: image
         run: |
-          target="${{ inputs.addon }}"
-          config="${target}/config.yaml"
-          echo "target=${target}" >> "$GITHUB_OUTPUT"
-          for key in image version name description; do
-            value=$(yq --no-colors eval ".${key}" "$config")
-            echo "${key}=${value}" >> "$GITHUB_OUTPUT"
-          done
-          architectures=$(yq --no-colors eval -o=json '.arch' "$config" | jq -c '.')
-          echo "architectures=${architectures}" >> "$GITHUB_OUTPUT"
-          image=$(yq --no-colors eval ".image" "$config")
-          image_name="${image##*/}"
-          owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
-          echo "ci_image=ghcr.io/${owner}/${image_name}" >> "$GITHUB_OUTPUT"
+          image_name="${{ steps.info.outputs.image }}"
+          echo "ghcr_image=${GHCR_NAMESPACE,,}/${image_name##*/}" >> "$GITHUB_OUTPUT"
           echo "ci_tag=ci-${GITHUB_RUN_ID}-${{ matrix.arch }}" >> "$GITHUB_OUTPUT"
 
-      - name: 🔍 Check add-on arch
+      - name: 🔍 Check app arch
         id: check
         run: |
-          if [[ "${{ steps.info.outputs.image }}" == "null" ]]; then
+          if [[ "${{ steps.info.outputs.has_dockerfile }}" != "true" ]]; then
+            echo "Dockerfile is not defined, skipping test"
+            echo "build_arch=false" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ steps.info.outputs.image }}" == "null" ]]; then
             echo "Image property is not defined, skipping test"
             echo "build_arch=false" >> "$GITHUB_OUTPUT"
           elif [[ "${{ steps.info.outputs.architectures }}" =~ ${{ matrix.arch }} ]]; then
             echo "build_arch=true" >> "$GITHUB_OUTPUT"
           else
-            echo "${{ matrix.arch }} is not a valid arch for ${{ inputs.addon }}, skipping test"
+            echo "${{ matrix.arch }} is not a valid arch for ${{ inputs.app }}, skipping test"
             echo "build_arch=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: 🔍 Get add-on version
-        if: steps.check.outputs.build_arch == 'true'
-        id: version
+      - name: 🏷 Get release channel
+        id: release
         run: |
-          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-            echo "version_name=latest" >> "$GITHUB_OUTPUT"
-            echo "VERSION=latest" >> "$GITHUB_ENV"
-          elif [[ "${{ github.ref }}" == "refs/heads/dev" ]]; then
-            echo "version_name=dev" >> "$GITHUB_OUTPUT"
-            echo "VERSION=dev" >> "$GITHUB_ENV"
+          if [[ "$GITHUB_REF" == "refs/heads/main" ]]; then
+            channel=latest
+          elif [[ "$GITHUB_REF" == "refs/heads/dev" ]]; then
+            channel=dev
           else
-            echo "version_name=test" >> "$GITHUB_OUTPUT"
-            echo "VERSION=test" >> "$GITHUB_ENV"
+            channel=test
           fi
+          echo "channel=${channel}" >> "$GITHUB_OUTPUT"
+          echo "VERSION=${channel}" >> "$GITHUB_ENV"
 
-      - name: 🔍 Get add-on tests
+      - name: 🔍 Get app tests
         if: steps.check.outputs.build_arch == 'true'
         id: tests
         run: |
-          if [ ! -f "${{ steps.info.outputs.target }}/addon_info.yaml" ]; then
+          if [ ! -f "${{ steps.info.outputs.target }}/app_info.yaml" ]; then
             echo "test=false" >> "$GITHUB_OUTPUT"
             echo "max_retries=10" >> "$GITHUB_OUTPUT"
             echo "retry_interval=20" >> "$GITHUB_OUTPUT"
           else
-            echo "test=$(yq e '.test.enable // false' "${{ steps.info.outputs.target }}/addon_info.yaml")" >> "$GITHUB_OUTPUT"
-            echo "max_retries=$(yq e '.test.max_retries // 10' "${{ steps.info.outputs.target }}/addon_info.yaml")" >> "$GITHUB_OUTPUT"
-            echo "retry_interval=$(yq e '.test.retry_interval // 20' "${{ steps.info.outputs.target }}/addon_info.yaml")" >> "$GITHUB_OUTPUT"
+            echo "test=$(yq e '.test.enable // false' "${{ steps.info.outputs.target }}/app_info.yaml")" >> "$GITHUB_OUTPUT"
+            echo "max_retries=$(yq e '.test.max_retries // 10' "${{ steps.info.outputs.target }}/app_info.yaml")" >> "$GITHUB_OUTPUT"
+            echo "retry_interval=$(yq e '.test.retry_interval // 20' "${{ steps.info.outputs.target }}/app_info.yaml")" >> "$GITHUB_OUTPUT"
           fi
 
       - name: 🔑 Login to GHCR
@@ -256,7 +255,7 @@ jobs:
         if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true' && github.event.pull_request.head.repo.fork
         uses: actions/download-artifact@v8
         with:
-          name: ci-image-${{ inputs.addon }}-${{ matrix.arch }}
+          name: ci-image-${{ inputs.app }}-${{ matrix.arch }}
           path: ${{ runner.temp }}/ci-image
 
       - name: 📥 Load staged image for fork PR
@@ -267,14 +266,14 @@ jobs:
       - name: 📥 Pull staged image
         if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true' && !github.event.pull_request.head.repo.fork
         run: |
-          docker pull "${{ steps.info.outputs.ci_image }}:${{ steps.info.outputs.ci_tag }}"
+          docker pull "${{ steps.image.outputs.ghcr_image }}:${{ steps.image.outputs.ci_tag }}"
 
       - name: 🏷 Tag staged image
         if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
         run: |
           docker tag \
-            "${{ steps.info.outputs.ci_image }}:${{ steps.info.outputs.ci_tag }}" \
-            "${{ steps.info.outputs.image }}:${{ steps.version.outputs.version_name }}-${{ matrix.arch }}"
+            "${{ steps.image.outputs.ghcr_image }}:${{ steps.image.outputs.ci_tag }}" \
+            "${{ steps.info.outputs.image }}:${{ steps.release.outputs.channel }}-${{ matrix.arch }}"
 
       - name: ⚙️ Start Docker Compose services
         if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
@@ -323,7 +322,7 @@ jobs:
           export APP_COMPOSE_FILE="$PWD/docker-compose.${{ matrix.arch }}.yml"
           export APP_SERVICE
           APP_SERVICE="$(docker compose -f "$APP_COMPOSE_FILE" config --services | grep -- "-${{ matrix.arch }}$" | head -n 1)"
-          export TEST_STATE_DIR="$RUNNER_TEMP/${{ inputs.addon }}-${{ matrix.arch }}-test-state"
+          export TEST_STATE_DIR="$RUNNER_TEMP/${{ inputs.app }}-${{ matrix.arch }}-test-state"
           npm run test -- initial
 
       - name: 📃 Logs
@@ -373,7 +372,7 @@ jobs:
           export APP_COMPOSE_FILE="$PWD/docker-compose.${{ matrix.arch }}.yml"
           export APP_SERVICE
           APP_SERVICE="$(docker compose -f "$APP_COMPOSE_FILE" config --services | grep -- "-${{ matrix.arch }}$" | head -n 1)"
-          export TEST_STATE_DIR="$RUNNER_TEMP/${{ inputs.addon }}-${{ matrix.arch }}-test-state"
+          export TEST_STATE_DIR="$RUNNER_TEMP/${{ inputs.app }}-${{ matrix.arch }}-test-state"
           npm run test -- restart
 
       - name: 📃 Logs
@@ -389,7 +388,7 @@ jobs:
           docker compose -f "docker-compose.${{ matrix.arch }}.yml" down -v
 
   publish:
-    name: 🚀 Publish ${{ inputs.addon }} ${{ matrix.arch }}
+    name: 🚀 Publish ${{ inputs.app }} ${{ matrix.arch }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs:
@@ -408,48 +407,48 @@ jobs:
       - name: ⤵️ Check out repository
         uses: actions/checkout@v7
 
-      - name: 🚀 Get add-on information
+      - name: 🚀 Get app information
         id: info
+        uses: ./.github/actions/app-info
+        with:
+          app: ${{ inputs.app }}
+
+
+      - name: 🏷 Compose CI image reference
+        id: image
         run: |
-          target="${{ inputs.addon }}"
-          config="${target}/config.yaml"
-          echo "target=${target}" >> "$GITHUB_OUTPUT"
-          for key in image version name description; do
-            value=$(yq --no-colors eval ".${key}" "$config")
-            echo "${key}=${value}" >> "$GITHUB_OUTPUT"
-          done
-          architectures=$(yq --no-colors eval -o=json '.arch' "$config" | jq -c '.')
-          echo "architectures=${architectures}" >> "$GITHUB_OUTPUT"
-          image=$(yq --no-colors eval ".image" "$config")
-          image_name="${image##*/}"
-          owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
-          echo "ci_image=ghcr.io/${owner}/${image_name}" >> "$GITHUB_OUTPUT"
+          image_name="${{ steps.info.outputs.image }}"
+          echo "ghcr_image=${GHCR_NAMESPACE,,}/${image_name##*/}" >> "$GITHUB_OUTPUT"
           echo "ci_tag=ci-${GITHUB_RUN_ID}-${{ matrix.arch }}" >> "$GITHUB_OUTPUT"
 
-      - name: 🔍 Check add-on arch
+      - name: 🔍 Check app arch
         id: check
         run: |
-          if [[ "${{ steps.info.outputs.image }}" == "null" ]]; then
+          if [[ "${{ steps.info.outputs.has_dockerfile }}" != "true" ]]; then
+            echo "Dockerfile is not defined, skipping publish"
+            echo "build_arch=false" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ steps.info.outputs.image }}" == "null" ]]; then
             echo "Image property is not defined, skipping publish"
             echo "build_arch=false" >> "$GITHUB_OUTPUT"
           elif [[ "${{ steps.info.outputs.architectures }}" =~ ${{ matrix.arch }} ]]; then
             echo "build_arch=true" >> "$GITHUB_OUTPUT"
           else
-            echo "${{ matrix.arch }} is not a valid arch for ${{ inputs.addon }}, skipping publish"
+            echo "${{ matrix.arch }} is not a valid arch for ${{ inputs.app }}, skipping publish"
             echo "build_arch=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: 🔍 Get add-on version
+      - name: 🏷 Get release channel
         if: steps.check.outputs.build_arch == 'true'
-        id: version
+        id: release
         run: |
-          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-            echo "version_name=latest" >> "$GITHUB_OUTPUT"
-          elif [[ "${{ github.ref }}" == "refs/heads/dev" ]]; then
-            echo "version_name=dev" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF" == "refs/heads/main" ]]; then
+            channel=latest
+          elif [[ "$GITHUB_REF" == "refs/heads/dev" ]]; then
+            channel=dev
           else
-            echo "version_name=test" >> "$GITHUB_OUTPUT"
+            channel=test
           fi
+          echo "channel=${channel}" >> "$GITHUB_OUTPUT"
 
       - name: 🏗 Set up Docker Buildx
         if: steps.check.outputs.build_arch == 'true'
@@ -473,86 +472,103 @@ jobs:
       - name: 🚀 Publish tested image
         if: steps.check.outputs.build_arch == 'true'
         run: |
+          declare -a tags
+          for image in "${{ steps.info.outputs.image }}" "${{ steps.image.outputs.ghcr_image }}"; do
+            for tag in "${{ steps.info.outputs.version }}" "${{ steps.release.outputs.channel }}"; do
+              tags+=(--tag "${image}:${tag}-${{ matrix.arch }}")
+            done
+          done
+
           docker buildx imagetools create \
-            --tag "${{ steps.info.outputs.image }}:${{ steps.info.outputs.version }}-${{ matrix.arch }}" \
-            --tag "${{ steps.info.outputs.image }}:${{ steps.version.outputs.version_name }}-${{ matrix.arch }}" \
-            "${{ steps.info.outputs.ci_image }}:${{ steps.info.outputs.ci_tag }}"
+            "${tags[@]}" \
+            "${{ steps.image.outputs.ghcr_image }}:${{ steps.image.outputs.ci_tag }}"
 
       - name: ✅ Write success artifact
         if: steps.check.outputs.build_arch == 'true' && success()
         run: |
           mkdir -p deploy-status
-          addon_name="${{ inputs.addon }}"
-          echo "success" > "deploy-status/${addon_name}-${{ matrix.arch }}.txt"
-          echo "Build, test, and deployment successful for ${{ inputs.addon }} on ${{ matrix.arch }}"
+          app_name="${{ inputs.app }}"
+          echo "success" > "deploy-status/${app_name}-${{ matrix.arch }}.txt"
+          echo "Build, test, and deployment successful for ${{ inputs.app }} on ${{ matrix.arch }}"
 
       - name: 📤 Upload success artifact
         if: steps.check.outputs.build_arch == 'true' && success()
         uses: actions/upload-artifact@v7
         with:
-          name: deploy-status-${{ inputs.addon }}-${{ matrix.arch }}
+          name: deploy-status-${{ inputs.app }}-${{ matrix.arch }}
           path: deploy-status/
           retention-days: 1
 
   manifest:
-    name: 🚀 Deploy ${{ inputs.addon }} Multi Arch Manifest
+    name: 🚀 Deploy ${{ inputs.app }} Multi Arch Manifest
     if: always() && inputs.release && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
     needs:
       - publish
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: ⤵️ Check out code from GitHub
         uses: actions/checkout@v7
 
-      - name: 🚀 Run add-on information action
+      - name: 🚀 Get app information
         id: info
-        run: |
-          target="${{ inputs.addon }}"
-          config="${target}/config.yaml"
-          echo "target=${target}" >> "$GITHUB_OUTPUT"
-          for key in image version name description; do
-            value=$(yq --no-colors eval ".${key}" "$config")
-            echo "${key}=${value}" >> "$GITHUB_OUTPUT"
-          done
-          architectures=$(yq --no-colors eval -o=json '.arch' "$config" | jq -c '.')
-          echo "architectures=${architectures}" >> "$GITHUB_OUTPUT"
+        uses: ./.github/actions/app-info
+        with:
+          app: ${{ inputs.app }}
 
-      - name: ℹ️ Get version name tag
-        id: version
+      - name: 🏷 Compose release image references
+        id: image
         run: |
-          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-            echo "version_name=latest" >> "$GITHUB_OUTPUT"
-          elif [[ "${{ github.ref }}" == "refs/heads/dev" ]]; then
-            echo "version_name=dev" >> "$GITHUB_OUTPUT"
+          image_name="${{ steps.info.outputs.image }}"
+          echo "ghcr_image=${GHCR_NAMESPACE,,}/${image_name##*/}" >> "$GITHUB_OUTPUT"
+
+      - name: 🏷 Get release channel
+        id: release
+        run: |
+          if [[ "$GITHUB_REF" == "refs/heads/main" ]]; then
+            channel=latest
+          elif [[ "$GITHUB_REF" == "refs/heads/dev" ]]; then
+            channel=dev
           else
-            echo "version_name=test" >> "$GITHUB_OUTPUT"
+            channel=test
+          fi
+          echo "channel=${channel}" >> "$GITHUB_OUTPUT"
+
+      - name: 🔍 Check whether app requires a manifest
+        id: check
+        run: |
+          if [[ "${{ steps.info.outputs.has_dockerfile }}" != "true" || "${{ steps.info.outputs.image }}" == "null" ]]; then
+            echo "required=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "required=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: 📥 Download all deploy artifacts
+        if: steps.check.outputs.required == 'true'
         id: download
         uses: actions/download-artifact@v8
-        continue-on-error: true
         with:
-          pattern: deploy-status-${{ inputs.addon }}-*
+          pattern: deploy-status-${{ inputs.app }}-*
           path: deploy-status/
           merge-multiple: true
 
       - name: ✅ Verify all architectures succeeded
+        if: steps.check.outputs.required == 'true'
         id: verify
         run: |
-          echo "Checking deployment status for ${{ inputs.addon }}"
-          addon_name="${{ inputs.addon }}"
+          echo "Checking deployment status for ${{ inputs.app }}"
+          app_name="${{ inputs.app }}"
 
-          # Check if any artifacts were downloaded
           if [[ ! -d "deploy-status" ]] || [[ -z "$(ls -A deploy-status 2>/dev/null)" ]]; then
-            echo "⚠️ No deploy artifacts found - addon may not have a Dockerfile or builds were skipped"
-            echo "all_success=false" >> $GITHUB_OUTPUT
-            exit 0
+            echo "❌ No deploy artifacts found for ${app_name}"
+            exit 1
           fi
 
           all_success=true
           for architecture in $(echo '${{ steps.info.outputs.architectures }}' | jq -r '.[]'); do
-            status_file="deploy-status/${addon_name}-${architecture}.txt"
+            status_file="deploy-status/${app_name}-${architecture}.txt"
 
             if [[ -f "$status_file" ]]; then
               status=$(cat "$status_file")
@@ -581,6 +597,14 @@ jobs:
         if: steps.verify.outputs.all_success == 'true'
         uses: docker/setup-buildx-action@v4
 
+      - name: 🔑 Login to GHCR
+        if: steps.verify.outputs.all_success == 'true'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: 🔑 Login to DockerHub
         if: steps.verify.outputs.all_success == 'true'
         uses: docker/login-action@v4
@@ -596,7 +620,13 @@ jobs:
             images+=("${{ steps.info.outputs.image }}:${{ steps.info.outputs.version }}-${architecture}")
           done
 
+          declare -a tags
+          for image in "${{ steps.info.outputs.image }}" "${{ steps.image.outputs.ghcr_image }}"; do
+            for tag in "${{ steps.info.outputs.version }}" "${{ steps.release.outputs.channel }}"; do
+              tags+=(--tag "${image}:${tag}")
+            done
+          done
+
           docker buildx imagetools create \
-            --tag "${{ steps.info.outputs.image }}:${{ steps.info.outputs.version }}" \
-            --tag "${{ steps.info.outputs.image }}:${{ steps.version.outputs.version_name }}" \
+            "${tags[@]}" \
             "${images[@]}"

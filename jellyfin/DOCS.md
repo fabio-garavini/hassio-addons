@@ -6,7 +6,7 @@ A user-friendly **Jellyfin Media Server** integration for Home Assistant, design
 
 ## Installation 💻
 
-1. Install Jellyfin addon.
+1. Install Jellyfin app.
 1. Start Jellyfin
 
 ---
@@ -15,7 +15,7 @@ A user-friendly **Jellyfin Media Server** integration for Home Assistant, design
 
 ### Options
 
-Configure via the **Configuration** tab in the add-on UI.  
+Configure via the **Configuration** tab in the app UI.
 Below are the available settings:
 
 | Option                     | Type    | Default       | Description                                                                 |

@@ -52,7 +52,7 @@ echo "Thank you for using GitLab Docker Image!"
 echo "Current version: $RELEASE_PACKAGE=$RELEASE_VERSION"
 echo ""
 echo "Configure GitLab for your system by editing /config/gitlab.rb file"
-echo "And restart this addon to reload settings."
+echo "And restart this app to reload settings."
 echo
 sleep 3s
 
