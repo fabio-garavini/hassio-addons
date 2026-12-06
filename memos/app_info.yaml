@@ -9,7 +9,7 @@ config:
   image: fabioogaravini/hassio-memos
 build:
   image: alpine
-  version_template: latest
+  version_template: "3.22"
 changelog:
   source: github-releases
   repo: usememos/memos
