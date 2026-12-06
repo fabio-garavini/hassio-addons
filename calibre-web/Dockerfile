@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-FROM lscr.io/linuxserver/calibre-web:0.6.27-ls412
+FROM lscr.io/linuxserver/calibre-web:0.6.27-ls413
 
 ARG BUILD_ARCH=amd64
 
