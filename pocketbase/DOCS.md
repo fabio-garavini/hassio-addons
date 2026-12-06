@@ -6,9 +6,9 @@
 
 ## Installation
 
-1. Install the PocketBase addon
-1. Edit the addon configuration
-1. Start the addon
+1. Install the PocketBase app
+1. Edit the app configuration
+1. Start the app
 
 ## Configs
 

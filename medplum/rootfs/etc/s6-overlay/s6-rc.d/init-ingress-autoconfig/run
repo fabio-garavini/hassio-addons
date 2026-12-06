@@ -8,7 +8,7 @@ source /usr/lib/bashio/bashio.sh
 
 # Explicit URLs are a direct-access/reverse-proxy configuration; do not replace them.
 if ! jq -e '[.MEDPLUM_BASE_URL, .MEDPLUM_APP_BASE_URL] | all(. == null or . == "")' \
-    "${ADDON_DATA_FOLDER:-/data}/options.json" > /dev/null; then
+    "${APP_DATA_FOLDER:-/data}/options.json" > /dev/null; then
     exit 0
 fi
 

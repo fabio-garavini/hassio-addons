@@ -6,11 +6,11 @@ SpeedTest by [OpenSpeedTest™](https://openspeedtest.com/) is a Free and Open-S
 
 ## Installation
 
-The installation of this add-on is pretty straightforward and not different in
+The installation of this app is pretty straightforward and not different in
 comparison to installing any other Home Assistant app.
 
-1. Click the "Install" button to install the add-on.
-1. Start the add-on.
+1. Click the "Install" button to install the app.
+1. Start the app.
 1. Click the "OPEN WEB UI".
 1. Ready to go!
 

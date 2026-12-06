@@ -18,14 +18,14 @@
 
 Follow these steps to install Paperless-ngx in Home Assistant:
 
-1. **Add the Repository** (if not already in your add-on store)
-2. **Install the Add-on**:
-   - Navigate to **Home Assistant Supervisor** → **Add-on Store**.
+1. **Add the Repository** (if not already in your app store)
+2. **Install the App**:
+   - Navigate to **Home Assistant Supervisor** → **App Store**.
    - Search for "Paperless" and click **Install**.
 3. **Configure Settings**:
    - Open the **Configuration** tab
    - Define a admin username and password.
-4. **Start** the Add-on
+4. **Start** the App
 5. **Open Web UI**
 
 ---
@@ -58,7 +58,7 @@ To store documents on a NAS:
      - **Name**: `paperless`
      - **Usage**: `Share`
      - Protocol: SMB/NFS (configure credentials as needed).
-1. **Start the addon**
+1. **Start the app**
 
 ⚠️ **Warning**: Failure to set up NAS storage before initial startup will default to local storage. Changing later requires manual file migration.
 
@@ -77,7 +77,7 @@ To store documents on a NAS:
     - paperless.example.com
   ```
 
-  Enter hostnames or IP addresses without URL schemes or ports. The add-on automatically allows its own app hostname, while Paperless automatically allows the hostname from `PAPERLESS_URL` and `localhost`; you do not need to add those entries yourself.
+  Enter hostnames or IP addresses without URL schemes or ports. The app automatically allows its own app hostname, while Paperless automatically allows the hostname from `PAPERLESS_URL` and `localhost`; you do not need to add those entries yourself.
 
   If neither `PAPERLESS_URL` nor any allowed hosts are configured, Paperless keeps its default of accepting all hosts. Adding `*` as the only allowed-host entry also enables unrestricted access, but this is not recommended for internet-exposed installations.
 
@@ -91,7 +91,7 @@ To store documents on a NAS:
 - If you customized `PAPERLESS_OCR_USER_ARGS`, remove the Paperless-managed arguments `input_file_or_options`, `output_file`, and `sidecar`; these are now rejected or ignored.
 - Expired sessions are now cleared automatically every day at 03:00. Use `PAPERLESS_SESSION_CLEANUP_TASK_CRON` through `env_vars` to customize the schedule.
 - OIDC deployments using `PAPERLESS_SOCIAL_ACCOUNT_MFA_TRUSTED_AMR` should review their trusted values; the default now correctly resolves to `mfa`.
-- AI users do not need to rebuild or re-embed their index. To apply the new on-disk layout and performance improvements to an existing index, optionally run `document_llmindex compact` inside the add-on container after the upgrade.
+- AI users do not need to rebuild or re-embed their index. To apply the new on-disk layout and performance improvements to an existing index, optionally run `document_llmindex compact` inside the app container after the upgrade.
 
 ---
 
@@ -104,11 +104,11 @@ To store documents on a NAS:
 
 ## 🚨 Troubleshooting
 
-- **Add-on Won’t Start**:
+- **App Won’t Start**:
   - Verify all required config fields are filled.
   - Check logs in **Supervisor** → **Paperless** → **Logs**.
 - **Login Problems**:
-  - Reset credentials by stopping the add-on, updating `PAPERLESS_ADMIN_USER`/`PAPERLESS_ADMIN_PASSWORD`, and restarting.
+  - Reset credentials by stopping the app, updating `PAPERLESS_ADMIN_USER`/`PAPERLESS_ADMIN_PASSWORD`, and restarting.
 
 ---
 

@@ -30,7 +30,7 @@ RUN apk add --no-cache bash
 # Shell
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-# Addon base configuration
+# App base configuration
 ARG BUILD_ARCH=amd64
 # renovate: datasource=github-releases packageName=hassio-addons/bashio
 ARG BASHIO_VERSION="v0.20.0"
@@ -89,7 +89,7 @@ LABEL \
     io.hass.name="${BUILD_NAME}" \
     io.hass.description="${BUILD_DESCRIPTION}" \
     io.hass.arch="${BUILD_ARCH}" \
-    io.hass.type="addon" \
+    io.hass.type="app" \
     io.hass.version="${BUILD_VERSION}" \
     maintainer="Fabio Garavini <info@fabiogaravini.dev>" \
     org.opencontainers.image.title="${BUILD_NAME}" \

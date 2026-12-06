@@ -6,8 +6,8 @@
 
 ## Installation
 
-1. Click the "Install" button to install the add-on.
-1. Start the add-on.
+1. Click the "Install" button to install the app.
+1. Start the app.
 1. Click the "Open web UI" button.
 1. Log-in with default admin credentials
   - user: `root`
@@ -17,7 +17,7 @@
 ## Advanced Configuration
 
 For any configuration follow the [official documentation](https://docs.gitlab.com/ee/install/next_steps.html)
-You can set all your configs inside the `gitlab.rb` file which you can find under the `app_configs` folder of your Gitlab addon
+You can set all your configs inside the `gitlab.rb` file which you can find under the `app_configs` folder of your Gitlab app
 
 <!-- APP_AUTHOR_START -->
 <hr>

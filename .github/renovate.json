@@ -1,8 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": ["config:recommended", ":disableDependencyDashboard"],
   "baseBranchPatterns": ["main"],
-  "dependencyDashboard": false,
   "commitMessagePrefix": "⬆️",
   "commitMessageTopic": "{{depName}}",
   "gitAuthor": "Fabio Garavini <info@fabiogaravini.dev>",
@@ -11,8 +10,8 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Update Add-on versions",
-      "managerFilePatterns": ["/(^|/)addon_info\\.ya?ml$/"],
+      "description": "Update App versions",
+      "managerFilePatterns": ["/(^|/)app_info\\.yaml$/"],
       "matchStrings": [
         "source:\\s*type:\\s(?<datasource>\\S+)\\s*(?:registry:\\s(?<registryUrl>\\S+))?\\s*(?:repo|image):\\s(?<depName>.*?)\\s*current_version:\\s[\\\"|']?(?<currentValue>[^\\s\\\"']+)[\\\"|']?(?:\\s*version_template:\\s(?<versioning>\\S+))?"
       ],
@@ -34,19 +33,19 @@
   "packageRules": [
     {
       "matchFileNames": [
-        "*/addon_info.yaml",
+        "*/app_info.yaml",
         "*/Dockerfile"
       ],
       "postUpgradeTasks": {
         "commands": [
           "/usr/local/sbin/install-tool node latest",
           "/usr/local/sbin/install-tool npm latest",
-          "node .github/scripts/addon-update.js {{packageFileDir}}"
+          "node .github/scripts/app-update.js {{packageFileDir}}"
         ],
         "fileFilters": [
           "*/config.yaml",
           "*/CHANGELOG.md",
-          "*/addon_info.yaml",
+          "*/app_info.yaml",
           "*/Dockerfile"
         ],
         "executionMode": "branch"
@@ -67,7 +66,7 @@
       "groupName": "opencloud"
     },
     {
-      "description": "Group add-on base images into one PR per app",
+      "description": "Group app base images into one PR per app",
       "matchPackageNames": [
         "hassio-addons/bashio",
         "home-assistant/tempio",

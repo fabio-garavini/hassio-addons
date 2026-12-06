@@ -2,7 +2,7 @@
 
 [![Source: FUTO Notes (Server)](https://img.shields.io/badge/Source-FUTO%20Notes%20(Server)-blue?logo=git)](https://notes.futo.tech)
 
-**FUTO Notes** is an end-to-end encrypted notes app. This add-on runs the self-hosted **sync server**: it stores opaque encrypted blobs of your notes and never sees plaintext content.
+**FUTO Notes** is an end-to-end encrypted notes app. This app runs the self-hosted **sync server**: it stores opaque encrypted blobs of your notes and never sees plaintext content.
 
 - Upstream: [gitlab.futo.org/futo-notes/futo-notes-server](https://gitlab.futo.org/futo-notes/futo-notes-server)
 - All-in-one: bundles the FUTO Notes server **and** its own PostgreSQL 16
@@ -11,14 +11,14 @@
 
 ## 🛠 Installation
 
-1. **Add the repository** (if not already added) from the Add-on Store.
-2. **Install** this add-on.
+1. **Add the repository** (if not already added) from the App Store.
+2. **Install** this app.
 3. Open **Configuration** and set:
    - **FUTO Notes Password** — the admin password you'll also enter in the
      FUTO Notes app.
    - **Postgres Password** — any strong random string (used internally for
      the bundled DB; recommend `openssl rand -hex 32`).
-4. **Start** the add-on.
+4. **Start** the app.
 5. In the FUTO Notes app, go to **Settings → Sync** and enter:
    - **Server URL**: `http://<HOME_ASSISTANT_IP>:3005`
    - **Password**: the same admin password from step 3.
@@ -36,7 +36,7 @@
 | `AUTH_RATE_LIMIT_WINDOW_MS` | No | `60000` | Rate-limit window in milliseconds. |
 | `MAX_BLOB_BYTES` | No | `104857600` | Max note blob upload size, in bytes (default 100 MiB). |
 | `BLOB_RETENTION_DAYS` | No | unset | Optional blob GC retention window in days. |
-| `ssl` / `certfile` / `keyfile` | No | `true` / `fullchain.pem` / `privkey.pem` | Cosmetic SSL toggle for the add-on web UI link; FUTO Notes itself speaks HTTP (use a reverse proxy for HTTPS). |
+| `ssl` / `certfile` / `keyfile` | No | `true` / `fullchain.pem` / `privkey.pem` | Cosmetic SSL toggle for the app web UI link; FUTO Notes itself speaks HTTP (use a reverse proxy for HTTPS). |
 
 ---
 
@@ -47,7 +47,7 @@
 
 ### HTTPS
 
-FUTO Notes speaks HTTP only. For remote access, place a reverse proxy in front that terminates TLS — e.g. the **Cloudflared** add-on, Caddy, or your existing nginx. With `TRUST_PROXY: true` (the default), the login rate-limiter keys on the real client IP from `X-Forwarded-For`.
+FUTO Notes speaks HTTP only. For remote access, place a reverse proxy in front that terminates TLS — e.g. the **Cloudflared** app, Caddy, or your existing nginx. With `TRUST_PROXY: true` (the default), the login rate-limiter keys on the real client IP from `X-Forwarded-For`.
 
 ---
 
@@ -56,13 +56,13 @@ FUTO Notes speaks HTTP only. For remote access, place a reverse proxy in front t
 - `/data/blobs/` — encrypted note content (opaque to the server)
 - `/data/postgres/` — Postgres data (sync metadata)
 
-Both are inside the add-on data folder and are included in **cold backups**.
+Both are inside the app data folder and are included in **cold backups**.
 
 ---
 
 ## 🛡 Backup & Restore
 
-- **Backup**: take a Home Assistant backup of the add-on.
+- **Backup**: take a Home Assistant backup of the app.
 - **Restore**: restore from backup and re-set `FUTO_NOTES_PASSWORD` (the
   password is *not* stored on disk; the hash stored by postgres +
   `/data/postgres` is what identifies the admin).

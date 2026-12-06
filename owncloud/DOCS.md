@@ -10,7 +10,7 @@
 
 ## Limitations
 
-At the moment if you want to change the `Storage Location` you can do it **only before running the addon for the first time**
+At the moment if you want to change the `Storage Location` you can do it **only before running the app for the first time**
 
 <!-- APP_AUTHOR_START -->
 <hr>

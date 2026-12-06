@@ -2,7 +2,7 @@
 
 [![Source: Karakeep](https://img.shields.io/badge/Source-Karakeep-blue?logo=git)](https://karakeep.app/)
 
-The Karakeep Addon is a bookmark-everything app with a touch of AI, designed specifically for data hoarders. This addon allows you to save and organize your favorite bookmarks, with features like AI-powered search and recommendation.
+The Karakeep App is a bookmark-everything app with a touch of AI, designed specifically for data hoarders. This app allows you to save and organize your favorite bookmarks, with features like AI-powered search and recommendation.
 
 ## Configuration
 
@@ -27,16 +27,16 @@ More informations about other configs can be found in the [official documentatio
 
 ## Ports
 
-The Karakeep Addon exposes the following ports:
+The Karakeep App exposes the following ports:
 
 - `3000/tcp`: The web UI port.
 
 ## Installation
 
-To install the Karakeep Addon, follow these steps:
+To install the Karakeep App, follow these steps:
 
 1. Open the Home Assistant UI and navigate to the Apps page.
-1. Click the "Karakeep" addon.
+1. Click the "Karakeep" app.
 1. Click the "Install" button.
 1. (Optional) under `Configuration` set `NEXTAUTH_URL` as specified above
 1. Click the "Open Web UI" button.

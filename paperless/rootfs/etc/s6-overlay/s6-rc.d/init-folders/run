@@ -5,7 +5,7 @@ set +u
 
 declare -r log_prefix="[init-folders]"
 
-OPTIONS_SOURCE="${ADDON_DATA_FOLDER:-"/data"}/options.json"
+OPTIONS_SOURCE="${APP_DATA_FOLDER:-"/data"}/options.json"
 configured_allowed_hosts=$(jq -r '
 	(.PAPERLESS_ALLOWED_HOSTS // [])
 	| map(select(type == "string") | gsub("^\\s+|\\s+$"; "") | select(length > 0))

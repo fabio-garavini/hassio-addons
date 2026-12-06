@@ -18,7 +18,7 @@
 
 ## Office
 
-1. Install `Collabora CODE` addon and start it
+1. Install `Collabora CODE` app and start it
 1. Open Nextcloud and install the `Nextcloud Office` app
 1. Open `Administration settings` > `Office` and select `Use your own server`
 1. Insert your Collabora URL which is `https://<your-ha-ip>:9980`
@@ -27,11 +27,11 @@
 
 ## External Storage
 
-Any folder or network storage mounted under `/media` or `/share` is visible inside the add-on and can be accessed by mounting a local folder through the **External Storage app**
+Any folder or network storage mounted under `/media` or `/share` is visible inside the app and can be accessed by mounting a local folder through the **External Storage app**
 
 ## NAS storage
 
-If you want to store your data on a nas, you have to add a network storage for `Share` usage named `nextcloud` **before running Nextcloud for the first time** or you will need to manually move all the contents inside your `/share/nextcloud` folder to your nas before stating the add-on
+If you want to store your data on a nas, you have to add a network storage for `Share` usage named `nextcloud` **before running Nextcloud for the first time** or you will need to manually move all the contents inside your `/share/nextcloud` folder to your nas before stating the app
 
 ## Permissions
 

@@ -1,0 +1,54 @@
+name: App information
+description: Read metadata from an app's configuration files
+
+inputs:
+  app:
+    description: App directory
+    required: true
+
+outputs:
+  target:
+    description: App directory
+    value: ${{ steps.info.outputs.target }}
+  image:
+    description: Image from config.yaml
+    value: ${{ steps.info.outputs.image }}
+  version:
+    description: App version from config.yaml
+    value: ${{ steps.info.outputs.version }}
+  name:
+    description: App name from config.yaml
+    value: ${{ steps.info.outputs.name }}
+  description:
+    description: App description from config.yaml
+    value: ${{ steps.info.outputs.description }}
+  architectures:
+    description: Supported architectures from config.yaml as a JSON array
+    value: ${{ steps.info.outputs.architectures }}
+  has_dockerfile:
+    description: Whether the app directory contains a Dockerfile
+    value: ${{ steps.info.outputs.has_dockerfile }}
+
+runs:
+  using: composite
+  steps:
+    - name: Read app information
+      id: info
+      shell: bash
+      env:
+        APP: ${{ inputs.app }}
+      run: |
+        target="$APP"
+        config="${target}/config.yaml"
+        echo "target=${target}" >> "$GITHUB_OUTPUT"
+        if [[ -f "${target}/Dockerfile" ]]; then
+          echo "has_dockerfile=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "has_dockerfile=false" >> "$GITHUB_OUTPUT"
+        fi
+        for key in image version name description; do
+          value=$(yq --no-colors eval ".${key}" "$config")
+          echo "${key}=${value}" >> "$GITHUB_OUTPUT"
+        done
+        architectures=$(yq --no-colors eval -o=json '.arch' "$config" | jq -c '.')
+        echo "architectures=${architectures}" >> "$GITHUB_OUTPUT"

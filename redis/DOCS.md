@@ -14,9 +14,9 @@ To access Redis Insight you need to open the `8001` port
 
 ### `redis_config` (UI)
 
-A list of raw `redis.conf` lines, entered from the add-on Configuration tab.
+A list of raw `redis.conf` lines, entered from the app Configuration tab.
 Each entry is one directive, appended verbatim to `/etc/redis.conf` on startup.
-Any Redis directive works - nothing is curated or validated by the add-on.
+Any Redis directive works - nothing is curated or validated by the app.
 
 ```yaml
 redis_config:
@@ -29,12 +29,12 @@ redis_config:
 
 ### `/config/redis.conf` (file, optional)
 
-For larger configs, drop a `redis.conf` into the add-on's own config folder
+For larger configs, drop a `redis.conf` into the app's own config folder
 instead of typing many UI lines. With `map: app_config` that folder is:
 
 - inside the container: `/config/redis.conf`
 - on the Home Assistant host: `/app_configs/<slug>/redis.conf` (browse
-  `/app_configs/` with the File Editor, Studio Code Server or Samba add-on;
+  `/app_configs/` with the File Editor, Studio Code Server or Samba app;
   the `<slug>` folder is prefixed, e.g. `xxxxxxxx_redis`)
 
 The same folder also holds the Redis data files (`dump.rdb`), since the data

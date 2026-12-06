@@ -17,11 +17,11 @@ This monolithic package includes:
 
 ## 🛠 Installation Guide
 
-1. **Install the Add-on**:
-   - Navigate to **Home Assistant Supervisor** → **Add-on Store**
+1. **Install the App**:
+   - Navigate to **Home Assistant Supervisor** → **App Store**
    - Search for "n8n" → Click **Install**
 1. **Initial Setup**:
-   - Start the add-on
+   - Start the app
    - Click **OPEN WEB UI** and follow first-run wizard
 1. **Configure Libraries** (see Storage section below)
 
@@ -31,7 +31,7 @@ This monolithic package includes:
 
 The **Function**, **Function Item**, and **LangChain Code** nodes are deprecated. By default, n8n blocks adding or editing these nodes and may block imports or sub-workflows that contain them. Existing, unchanged workflows generally continue to run. Migrate affected workflows to supported nodes before making changes.
 
-If you need more time to migrate, you can temporarily disable this enforcement in the add-on configuration:
+If you need more time to migrate, you can temporarily disable this enforcement in the app configuration:
 
 ```yaml
 env_vars:

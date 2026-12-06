@@ -64,7 +64,7 @@ if [ ! -f "$CLOUDFLARED_CONFIG" ]; then
   fi
 fi
 
-# Load configuration from the addon config
+# Load configuration from the app config
 
 OPTIONS_SOURCE=/data/options.json
 

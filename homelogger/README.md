@@ -15,12 +15,12 @@
 - 🗂️ Organize by appliance or by space (room, kitchen, garden, ...)
 - ✅ Manage recurring and one-off tasks with due dates and estimated costs
 - 💰 Currency-aware cost formatting
-- 🗄️ SQLite database stored in the add-on config folder
+- 🗄️ SQLite database stored in the app config folder
 - 💾 One-click full backup and restore from the app settings page
 
 ## Installation
 
-To install the HomeLogger add-on, follow these steps:
+To install the HomeLogger app, follow these steps:
 
 1. Open the Home Assistant UI and navigate to the Apps page
 1. Click the "HomeLogger" app
@@ -29,7 +29,7 @@ To install the HomeLogger add-on, follow these steps:
 
 ## Ports
 
-The HomeLogger add-on exposes the following ports:
+The HomeLogger app exposes the following ports:
 
 - `8080/tcp`: The web UI port
 
@@ -41,7 +41,7 @@ The HomeLogger add-on exposes the following ports:
 | `DEMO_MODE` | `false` | Load sample data and reset the database every 10 minutes to explore the app. Warning: demo data replaces existing records |
 | `ssl` | `true` | Enable HTTPS. Uses `certfile` and `keyfile` from the `/ssl` folder if present, otherwise falls back to a self-signed certificate |
 
-Data (database and uploaded files) is stored in the add-on config folder and is included in Home Assistant backups.
+Data (database and uploaded files) is stored in the app config folder and is included in Home Assistant backups.
 
 <sub>[📖 Upstream documentation](https://github.com/FrancisLaboratories/homelogger#readme)</sub>
 
