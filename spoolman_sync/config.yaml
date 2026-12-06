@@ -1,5 +1,5 @@
 name: Spoolman Sync
-version: 2.2.0-ha8
+version: 2.3.1-ha9
 slug: spoolman_sync
 description: The easiest way to sync Bambu Lab AMS filament with Spoolman
 url: https://github.com/gibz104/SpoolmanSync
