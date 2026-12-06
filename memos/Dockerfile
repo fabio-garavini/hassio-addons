@@ -3,7 +3,7 @@ ARG BUILD_VERSION=26.11.3-ha7
 
 FROM ghcr.io/usememos/memos:${BUILD_VERSION%-ha*} AS memos
 
-FROM alpine:latest
+FROM alpine:3.22
 
 # Generic App variables
 ENV \
