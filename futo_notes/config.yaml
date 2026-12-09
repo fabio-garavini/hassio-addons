@@ -19,16 +19,12 @@ backup_exclude:
   - "**/logs"
 schema:
   FUTO_NOTES_PASSWORD: password
-  TRUST_PROXY: bool
-  AUTH_RATE_LIMIT: int(0,)?
-  AUTH_RATE_LIMIT_WINDOW_MS: int(1,)?
-  MAX_BLOB_BYTES: int(1,)?
-  BLOB_RETENTION_DAYS: int(1,)?
+  LOG_LEVEL: list(trace|debug|info|warn|error|fatal|panic|disabled|silent)?
   ssl: bool
   certfile: str?
   keyfile: str?
 options:
-  TRUST_PROXY: true
+  LOG_LEVEL: info
   ssl: true
   certfile: fullchain.pem
   keyfile: privkey.pem
