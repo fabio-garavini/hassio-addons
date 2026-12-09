@@ -81,8 +81,8 @@ RUN \
     "fi" \
     >> /usr/lib/bashio/bashio.sh
 
-# Meilisearch 1.58 requires GLIBC 2.38, but this Debian 12 image provides 2.36.
-# renovate: datasource=github-releases packageName=meilisearch/meilisearch
+#! Meilisearch 1.58 requires GLIBC 2.38, but this Debian 12 image provides 2.36.
+#! renovate: datasource=github-releases packageName=meilisearch/meilisearch
 ARG MEILI_VERSION="v1.57.0"
 
 # Install Meilisearch
