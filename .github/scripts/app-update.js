@@ -25,10 +25,38 @@ main(process.argv[2]).catch((err) => {
 });
 
 async function main(appSlug) {
-  if (!appSlug) {
-    throw new Error('Usage: node app-update.js <app-slug>');
+  const appSlugs = resolveAppSlugs(appSlug);
+  for (const slug of appSlugs) {
+    await updateApp(slug);
+  }
+}
+
+function resolveAppSlugs(appSlug) {
+  const dataFile = process.env.RENOVATE_POST_UPGRADE_COMMAND_DATA_FILE;
+  if (!dataFile) {
+    if (!appSlug) {
+      throw new Error('Usage: node app-update.js <app-slug>');
+    }
+    return [appSlug];
   }
 
+  const upgrades = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
+  if (!Array.isArray(upgrades)) {
+    throw new Error('Renovate post-upgrade data must be an array');
+  }
+
+  const appSlugs = [
+    ...new Set(
+      upgrades
+        .map((upgrade) => upgrade?.packageFileDir)
+        .filter((dir) => typeof dir === 'string' && dir.length > 0)
+    ),
+  ];
+  if (appSlugs.length === 0 && appSlug) appSlugs.push(appSlug);
+  return appSlugs;
+}
+
+async function updateApp(appSlug) {
   const ctx = loadContext(appSlug);
 
   const previousVersion = ctx.config.version;
