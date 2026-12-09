@@ -48,6 +48,7 @@
           "*/app_info.yaml",
           "*/Dockerfile"
         ],
+        "dataFileTemplate": "[{{#each upgrades}}{\"packageFileDir\":\"{{{packageFileDir}}}\"}{{#unless @last}},{{/unless}}{{/each}}]",
         "executionMode": "branch"
       },
       "maxMajorIncrement": 0
