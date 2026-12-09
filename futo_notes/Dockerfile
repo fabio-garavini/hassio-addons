@@ -41,7 +41,7 @@ ENV \
     POSTGRES_PASSWORD=futo_notes \
     POSTGRES_INITDB_ARGS="--data-checksum"
 
-ENV DATABASE_URL="postgresql:///${POSTGRES_DB:-futo_notes}?host=/var/run/postgresql&user=${POSTGRES_USER:-futo_notes}&password=${POSTGRES_PASSWORD}&options=-csearch_path=public"
+ENV DATABASE_URL="postgresql:///${POSTGRES_DB:-futo_notes}?host=/var/run/postgresql&user=${POSTGRES_USER:-futo_notes}&password=${POSTGRES_PASSWORD}&options=-csearch_path%3Dpublic"
 
 RUN \
     apt-get update; \
