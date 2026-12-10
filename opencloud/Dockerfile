@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-FROM docker.io/opencloudeu/opencloud-rolling:9.2.0
+FROM docker.io/opencloudeu/opencloud-rolling:9.3.0
 
 ENV \
     OC_CONFIG_DIR="/config" \
@@ -53,11 +53,11 @@ ARG APPS_UNZIP_VERSION="unzip-v2.2.3"
 # renovate: datasource=github-releases packageName=opencloud-eu/web-extensions versioning=regex:^json-viewer-v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
 ARG APPS_JSON_VERSION="json-viewer-v2.1.0"
 # renovate: datasource=github-releases packageName=opencloud-eu/web-extensions versioning=regex:^draw-io-v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
-ARG APPS_DRAW_IO_VERSION="draw-io-v2.2.1"
+ARG APPS_DRAW_IO_VERSION="draw-io-v2.3.0"
 # renovate: datasource=github-releases packageName=opencloud-eu/web-extensions versioning=regex:^progress-bars-v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
 ARG APPS_PROGRESS_BARS_VERSION="progress-bars-v2.1.0"
 # renovate: datasource=github-releases packageName=opencloud-eu/web-extensions versioning=regex:^maps-v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
-ARG APPS_MAPS_VERSION="maps-v3.1.1"
+ARG APPS_MAPS_VERSION="maps-v3.2.0"
 RUN \
     set -eux; \
     mkdir /apps; \
