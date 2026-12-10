@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-FROM ghcr.io/karakeep-app/karakeep:0.35.0
+FROM ghcr.io/karakeep-app/karakeep:0.36.0
 
 # Environment variables
 ENV \

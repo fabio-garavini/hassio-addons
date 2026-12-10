@@ -1,12 +1,12 @@
-# 0.35.0
+# 0.36.0
 
-Welcome to the `0.35.0` release of Karakeep!
+Welcome to the `0.36.0` release of Karakeep!
 
-Two important milestones happened since the last release: Karakeep crossed **30k stars on GitHub** 🎉, and we now own **[karakeep.com](https://karakeep.com)**! Thanks to everyone who's been using, sharing and supporting Karakeep to get us here ❤️. As such, I've come bearing gifts. If you're an OSS user, this release is a big release. If you're a cloud user, the coupon code `30KSTAR` gives you 25% off for three months of Karakeep cloud (for new subscriptions only).
+This is a quick one, three weeks after 0.35. The year recap is back with a new design, and the mobile app now keeps saving links and notes while your server is unreachable. Most of the remaining work went into the crawler and into performance. Parsing is faster, metadata is cleaner, pages in charsets other than UTF-8 no longer come out garbled, and the web app and workers use less memory and ship less JavaScript.
 
-The title of this release is security and polish. Unless you've been living under a rock, you'd have observed black October and all security incidents during it. As such, this release includes tons of security fixes/hardening. The release also includes a major redesign for the web app, the mobile app and the browser extension. Almost every screen got reworked, from the bookmark cards and the reader to the settings pages. The mobile app is now available in all the languages the web app supports. Under the hood, the reader view now uses **Defuddle** for much cleaner article extraction (same library backing obsidian's web clipper).
+With this release, I'm also **refreshing the contribution guidelines** ([CONTRIBUTING.md](https://github.com/karakeep-app/karakeep/blob/main/CONTRIBUTING.md)). The number of PRs, especially low-effort ones, has grown beyond what I can handle. With LLMs, code is cheap to write, and reviewing it has become my bottleneck, so many of these PRs add more burden than value. The new guidelines steer contributors towards detailed bug reports instead: once I can reproduce a bug, fixing it is usually the easy part. If you run Karakeep and hit a bug you care about, you can still open a PR to fix it. Unfortunately, I won't accept PRs from people who don't use Karakeep and are contributing just for the sake of it. I'm also adopting a [vouch](https://github.com/mitchellh/vouch)-based system: contributors who build a track record of good PRs get vouched for and can take on larger changes, including features.
 
-Thanks to everyone who contributed to this release: @Dragonk, @itz-puneet, @lightsabit, @TobiX, @ltek-dev1, @BrownieCoder, @monsterlag, @colinhacks, @dvdsosa, @wunsir, all the security researchers credited below, and everyone who triaged bugs or shared feedback.
+Thanks to everyone who contributed to this release: @SnigdhaDatta, @lelanophilus, @TommyDoesEverything, @sweepies, @anupamck, @rosalll, @rioncm, @Abdelrahman776, @kayaal34, @Maurokrekels, @Juupeee, @deepcfr, the security researchers credited below, and everyone who triaged bugs or shared feedback.
 
 *Note: the changes mentioned here for the extension and mobile releases will need to go through the different store (apple, google, mozilla) reviews. So it might take a couple of days until all of them are released.*
 
@@ -16,78 +16,74 @@ Thanks to everyone who contributed to this release: @Dragonk, @itz-puneet, @ligh
 
 # New Features 🚀
 
-- **A redesigned web app**: a new visual language, clearer wording, and a pass over most screens:
-  - A much better dark mode and improved wording all over the app.
-  - **Bookmark cards**: A new hover menu with proper tooltips, cards are now closer to the aspect ratio of opengraph images so expect better image previews. The bookmark options now open as a sheet on small screens.
-  - **Preview and reader** (#3333): a single top bar, a reorganized details panel, `j`/`k` to move between bookmarks without closing the preview, a reading progress bar and "Finish and archive" at the end of an article.
-  - **Settings** (#3326, #3327): Reorganized the setting pages and split them into sections.
-  - **Smart lists** (#3340): build them by picking tags, favourited, archived and age instead of writing a search query, with a live count of the bookmarks that match. The raw query is still there under "Advanced".
-  - **Highlights page** (#3341): highlights are grouped by article, clicking one takes you to that passage in the reader, and you can filter by colour.
-  - Notes now save as you type, so closing the preview or switching bookmarks no longer loses your edits (#3325).
-- **A redesigned mobile app**: swipe a card to archive or star it (with undo), a new reader toolbar, a highlight panel docked at the bottom, and rebuilt settings and sign-in screens. The app also now supports the iPhone Duo: when it's unfolded (and on iPads and other wide windows), it shows a sidebar like the web app's (#3363).
-- **The mobile app now speaks your language**: the mobile app now supports all the languages the web app supports, by @Dragonk (#3097).
-- **Better article content extraction** (#3309): the reader view now uses [Defuddle](https://github.com/kepano/defuddle), the library behind Obsidian's Web Clipper, for much cleaner article content.
-- **Browser extension makeover** (#3232, #3234): a cleaner popup, a sign-in flow that mirrors the mobile app, editable titles, and the new dark mode.
-- AI summaries now work for notes, PDFs and images by @dvdsosa (#3080).
+- **2026 Wrapped** (#3480): the year recap is back, now as a full-screen story of cards about your year in Karakeep. It shows up in the sidebar and under Settings → Stats once you've saved at least 20 bookmarks this year.
+- **Move to list** (#3444): bookmarks in a manual list get a "Move to list" option in their menu. Pick a list and the bookmark moves there.
+- **Offline saving on mobile** (#3445, #3478): links and notes saved while the server can't be reached stay on the device and get sent once it's back. Tap the offline banner to see what's waiting, and remove anything you no longer want.
+- **AI settings on mobile** (#3439): auto-tagging, auto-summarization, inference language, tag style, curated tags and tagging rules can now be changed from the app under Settings → Preferences.
+- **More bookmark actions on mobile** (#3435): Recrawl, Saved Copies (save a copy, a PDF or the video) and Remove from List, matching the web app.
+- Semantic search and client-side crawling in the browser extension are no longer marked as experimental (#3440).
 
 # UX Improvements ✨
 
-- Bookmark details now show the size of each attachment (#3367).
-- You can now hide the "new item" card from the bookmark grid (View options → Display options). With it hidden, a button in the header (or `Ctrl/⌘+E`) opens the editor instead, by @wunsir (#3356).
-- New accounts now open the bookmark preview when clicking a bookmark instead of the original link. Existing accounts keep their setting (#3322).
-- The browser's theme color now follows the theme you pick in the app by @itz-puneet (#3052).
-- Highlights are now found by their text and the text around it instead of raw character offsets, so re-crawls and reader changes no longer make them land on the wrong text (#3306).
+- The web app now remembers the sort order you picked for bookmarks, by @SnigdhaDatta (#3256).
+- Lists you unfold in the sidebar now stay unfolded after a refresh or a browser restart, by @deepcfr (#3191).
+- `#tag` and `tag:` searches (and smart lists) now ignore case, so `#ai` finds bookmarks tagged `AI` (#3436).
+- Mobile: the sidebar on iPads and other wide iOS windows can now be hidden with a button next to the logo, bringing back the tab bar (#3488).
+- The mobile app now explains how to add Karakeep to your phone's share sheet, with a dismissable tip on the home screen (#3429).
 
 # Fixes 🐛
 
-The last month was a crazy month in the security world. We run karakeep in prod, as such, its security is of at most priority. This release contains tons of security fixes and proactive hardening.
-
 - **Security fixes**:
-  - Fixed a path traversal in the avatar cleanup that let a logged-in user delete files outside of their asset directory, including other users' assets and the SQLite database. Reported by @the-arma-of-owl (High, GHSA-qh82-x2c9-f2x7, #3260).
-  - Webhook bearer tokens (and request bodies) are no longer sent along when a webhook endpoint redirects to a different origin. Reported by @struttonpigeon (GHSA-chpj-828m-9wj6, #3279).
-  - The docker images include the [November 2026 Node.js security release](https://nodejs.org/en/blog/vulnerability/november-2026-security-releases) (Node.js 24.22.3), which had seven high severity fixes (f7119ca0, 331727ad).
-  - Rate limits no longer trust client-supplied IPs: authenticated requests are now keyed by user (#3283), sign-in, sign-up and password reset no longer trust client-controlled headers for the client IP, and sign-in and password reset are now also limited per email. Reported by @chenshao1018 (GHSA-cv6g-rxx2-rxhr, #3286).
-  - Highlight notes are no longer visible to collaborators of shared lists. Reported by @axel-corsiez (GHSA-9x64-fcmc-xf8x, #3284).
-  - Merging lists now only copies the bookmarks you own, instead of also copying the ones added by collaborators. Reported by @ccsimplyspolit (GHSA-94f3-j5c2-m8pq, #3261).
-  - Collaborators of a shared list can no longer find out which bookmarks the owner favourited or archived by filtering on them. This also fixes the owner's archived bookmarks silently disappearing from the list for collaborators (#3285).
-  - Fixed an open redirect on `/signup`. Reported by @GrimTheRipper-SOSECURE (GHSA-xcgp-hwgr-q92j, #3277).
-  - The SSRF guard now checks the IPv4 address embedded in NAT64 and IPv4-translated IPv6 addresses. Reported by @tonghuaroot and @lazar1704 (GHSA-r2p4-9phf-453g, #3275).
-- **Locking down the docker images**:
-  - The web server and workers used to run as root with all of Docker's default capabilities. They now start with `no_new_privs` and drop almost all capabilities, with no changes needed to your compose file (#3276). Unfortunately, moving away from root altogether isn't a backward compatible change, but we support running as unprivileged user if you can do the migration for the data dir manually.
-  - The `karakeep-chrome` image now runs Chrome with `no_new_privs`, ships no setuid binaries, and can optionally run with Chrome's own sandbox (`KARAKEEP_CHROME_SANDBOX=true`, instructions [here](https://github.com/karakeep-app/karakeep/blob/main/docker/chrome/README.md#sandbox)) (#3280).
-  - Binaries downloaded during the image build (yt-dlp, s6-overlay, monolith) are now pinned and checksum-verified (#3273).
-- **Content Handling Sandboxing:** Karakeep by design processes untrusted content (e.g content extraction, OCR, etc). By default, those run in the worker process but they are as privileged as the worker. This release supports running the untrusted content handling in a remote stateless sandbox container (perhaps even outside your homelab network). This is fairly experimental and the protocol keeps changing. As such I'm not documenting it yet. If you care enough, point an agent to `SANDBOX_REMOTE_SERVER_ENABLED` and `SANDBOX_REMOTE_URL` they'll be able to set it up.
-- **Much faster smart lists** (d39c02b0): smart lists are now evaluated as a single SQL query instead of loading every matching bookmark into memory, which also fixes lists with more than ~32k bookmarks failing.
-- **Search**: words starting with `and`/`or` (e.g. `android`) no longer drop the filters after them (#3301), `before:` now includes the whole day (#3255), and `-age:` is now actually negated (#3254).
-- Large PDFs no longer freeze the workers: PDF text is now extracted with pdf.js in a separate process with a memory limit that gets killed when the job times out (#3368).
-- Image OCR and Ollama requests are now actually stopped when their job times out, instead of piling up next to the retry (#3372).
-- LLM OCR no longer fails on images without text, and plain photos get tags again (#3287).
-- The Chrome image now listens on IPv6 too, fixing `ECONNREFUSED` on dual-stack docker setups, by @TobiX (#3209).
-- TikTok bookmarks saved from share links no longer show "Video currently unavailable" by @ltek-dev1 (#3187).
-- Manual summaries no longer show up as failed by @BrownieCoder (#3299).
-- The highlight popover in the reader view no longer covers the selected text (#3307).
-- Exports no longer load the content of every bookmark making them much lighter on large libraries (#3364).
-- Mobile: links containing parentheses (e.g. Wikipedia links) shared from Android are no longer cut off at the `(` (#3361), sharing a link from iOS no longer sends the URL twice (f263c0ca), and the bookmark list no longer jumps to the top whenever it refreshes in the background (#3347).
-- Saving a PDF or an offline copy of a bookmark no longer re-crawls the whole bookmark (#3345).
+  - Crawled pages could start a shared worker to reach internal addresses, since shared workers bypassed the crawler's SSRF guard. The crawler now closes them before they run. Reported by @knight-fork-kgl (GHSA-5fpm-783v-mm82, #3490).
+  - RSS feed fetches and browserless crawls no longer buffer unbounded responses, which let a server exhaust the workers' memory. Both are now capped at `MAX_ASSET_SIZE_MB`. Reported by @setiabudhi21 (GHSA-27f4-j3r9-rx97, GHSA-jwrw-6pf3-jh68, 74c90de8).
+  - Text bookmarks are now capped at 100,000 characters and notes at 50,000. Before, a user could store multi-megabyte values that bloat the database. Imports truncate oversized items instead of failing. Reported by @setiabudhi21 (GHSA-436r-8p59-w4c3, b231f6bc).
+- **Non-UTF-8 pages**: pages served in charsets like Shift_JIS or ISO-8859-1 no longer lose their non-ASCII characters when autoconsent is enabled (the default), and their full-page archives are no longer garbled (#3442, #3443).
+- **Crawler and parser**:
+  - Metadata-only parses are ~40% faster, the screenshot and PDF are now stored while the page is being parsed, and Defuddle is upgraded to 0.19.13 (#3415, #3430, #3446).
+  - Better metadata and reader view extraction: cleaner Amazon authors and titles, logged-out Facebook and Threads posts, correct YouTube publish dates, and fewer login walls and challenge pages picked up as article content (#3430, #3431, #3433).
+  - Bot checks and login walls (Cloudflare, Reddit, Amazon, Google and others) are detected more reliably. When a crawl hits one, its title, text, screenshot and archive are no longer saved to the bookmark, and a recrawl no longer overwrites a good earlier capture (#3494).
+  - Autoconsent is upgraded to 18.18, which brings two months of new and fixed cookie banner rules (04dd6685).
+- **Performance and memory**:
+  - The stats page no longer takes seconds to load for users with lots of bookmarks. With 50k bookmarks, computing the stats went from ~1.5s to under 100ms (#3491).
+  - Loading bookmarks no longer reads each bookmark's content once per tag and asset. Loading 1000 bookmarks (e.g. during a backup) went from ~1.5s and ~700MB of extra memory to under 100ms and almost none (#3500).
+  - The bookmarks page ships ~25% less JavaScript, the full-page preview no longer loads its content twice, and semantic search waits for a pause in typing instead of running on every keystroke (#3498).
+  - The workers hold on to less memory: image processing no longer keeps a cache, the Docker image caps glibc's malloc arenas, and screenshots and PDFs from the sandbox are no longer copied in memory (#3497, #3499).
+  - Tracing, Prometheus metrics and event logs no longer cost anything when they're disabled (#3496).
+  - The browser extension's "already saved" check now uses an index instead of scanning every saved link (#3501).
+- Long unpunctuated text (e.g. Chinese or Thai) no longer blocks the workers and the web server for seconds while it's tokenized for AI prompts (#3418).
+- `$aiTags` in custom tagging prompts now lists only the tags that were never attached by a human. It used to list the same tags as `$userTags` (#3461).
+- Added `OPENAI_IMAGE_REASONING_EFFORT` for image tagging and LLM OCR, so reasoning models no longer spend the whole output budget thinking and return nothing, by @lelanophilus (#3425).
+- Deleting a user now also removes their data from the search index and the vector store (#3428).
+- Imports are now shared fairly between users, so one large import no longer holds up everyone else's. Picking the next batch is also much faster on large queues (#3448).
+- Bookmarks imported from Tab Session Manager no longer get dates tens of thousands of years in the future, by @Juupeee (#3493).
+- The web app and workers no longer crash on older x86 CPUs without SSE4.2 (x86-64-v2) when processing images (#3495).
+- Deleting a bookmark from the full-page preview now takes you back to the page you came from instead of the home page, by @Juupeee (#3458).
+- Mobile: changing the reader toolbar in settings no longer crashes the app (#3416).
+- Mobile: the text field on the "New bookmark" screen now fills the sheet, by @Maurokrekels (#3379).
+- Sidebar labels are no longer clipped in recent Chrome versions, by @TommyDoesEverything (#3398).
 
 # For Developers 🛠️
 
-- `@karakeep/sdk` 0.34.0 couldn't be loaded from Node (`exports is not defined in ES module scope`). This is fixed (#3370).
-- Added docs for Browserless' Playwright version compatibility by @monsterlag (#3214).
+- **Docker images**:
+  - Next.js is bumped to 16.4.6 for security fixes (337161a5), along with fixes for open dependabot alerts (#3414, c61d1660).
+  - The `karakeep-chrome` image moves to Chrome 158 and picks up Debian's fix for CVE-2026-134401 on arm64 (#3403, #3427).
+  - Published images now carry SBOM attestations, by @sweepies (#3412).
+  - Image layers are now laid out so that unchanged parts keep their layers between releases, so upgrades should download less (#3483).
+- Docs: end-user help pages are split out of the self-hosting docs (#3447), and there's a new troubleshooting section on reducing memory usage. Also, how to avoid exposing port 3000 behind a reverse proxy by @anupamck (#3392), fixed development compose commands by @rosalll (#3393), the S3 region requirement by @rioncm (#3457), `CRAWLER_IP_VALIDATION_DNS_RESOLVER_TIMEOUT_SEC` by @kayaal34 (#3464), and clearer demo credentials in the README by @Abdelrahman776 (#3365).
 
 # Screenshots 📸
 
-<img width="2964" height="1622" alt="Screenshot 2026-11-15 at 15 02 07@2x" src="https://github.com/user-attachments/assets/d06f46f6-ddf1-41e6-89f3-bca43566b967" />
+## 2026 Wrapped
 
+<img width="360" height="640" alt="2026 Wrapped" src="https://github.com/user-attachments/assets/df9d6e7a-f37a-436f-8a75-97974ea7a797" />
+
+## Waiting to Sync
+
+<img width="360" height="783" alt="Waiting to Sync" src="https://github.com/user-attachments/assets/e26f96fd-c87f-4dd6-8ee7-c9615b2c9586" />
 
 # Upgrading 📦
-
-**Things to know before upgrading:**
-
-- **Dropped privileges in the docker image.** This should be invisible to most people. If something stops working after the upgrade (e.g. permission errors on your data directory), check the logs for a `WARNING: couldn't ...` line and set `KARAKEEP_DISABLE_PRIVILEGE_DROP=true` to go back to the old behaviour (and please open an issue so we can fix it).
 
 To upgrade:
 
 - If you're using KARAKEEP_VERSION=release, run `docker compose pull && docker compose up -d`.
 - If you're pinning it to a specific version, upgrade the version and then run `docker compose pull && docker compose up -d`.
-
