@@ -32,7 +32,7 @@ runs:
         containers="$(docker compose -f "$COMPOSE_FILE" ps --all --format json)"
         mapfile -t healthcheck_containers < <(
           jq -r '
-            .[]
+            if type == "array" then .[] else . end
             | select(.State != "exited")
             | select((.Health // "") != "")
             | .ID
@@ -62,7 +62,7 @@ runs:
           failed="$(
             jq -r '
               [
-                .[]
+                if type == "array" then .[] else . end
                 | select(.State == "exited" and (.ExitCode // 0) != 0)
                 | "\(.Service): exited with code \(.ExitCode)"
               ]
@@ -78,7 +78,7 @@ runs:
           pending="$(
             jq -r '
               [
-                .[]
+                if type == "array" then .[] else . end
                 | select(.State != "exited")
                 | select((.Health // "") != "")
                 | select(.Health != "healthy")
