@@ -13,6 +13,9 @@ init: false
 map:
   - type: data
     read_only: false
+  - type: app_config
+    path: /app/data
+    read_only: false
   - type: ssl
     read_only: false
 schema:

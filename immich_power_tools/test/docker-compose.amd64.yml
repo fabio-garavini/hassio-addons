@@ -14,6 +14,7 @@ services:
       TZ: Etc/UTC
     volumes:
       - data:/data
+      - app-config:/app/data
       - ./options.json:/data/options.json:ro
       - ssl:/ssl
     healthcheck:
@@ -25,4 +26,5 @@ services:
 
 volumes:
   data:
+  app-config:
   ssl:
