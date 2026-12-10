@@ -54,11 +54,13 @@ ARG PGVECTOR_VERSION="v1.0.0"
 
 ADD https://github.com/pgvector/pgvector.git#${PGVECTOR_VERSION} /tmp/pgvector
 
+# Backport the upstream aarch64 build fix for pgvector 1.0.0.
 RUN apk add --no-cache --virtual .build-deps \
         build-base \
         linux-headers \
         postgresql${PG_MAJOR}-dev \
     && cd /tmp/pgvector \
+    && sed -i 's/#define HALF_MAX FLT16_MAX/#define HALF_MAX __FLT16_MAX__/' src/halfvec.h \
     && make clean \
     && make OPTFLAGS="" \
     && make install \
