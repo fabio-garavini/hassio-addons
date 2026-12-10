@@ -7,6 +7,16 @@ configuration:
     name: Public URL
     description: >-
       The public URL of your Grimoire instance, if exposed to the public internet
+  ALLOWED_HOSTS:
+    name: Allowed Hostnames
+    description: >-
+      Comma-separated additional hostnames accepted by Grimoire. IP addresses,
+      localhost, and Trusted Browser Origins are accepted automatically.
+  CORS_ORIGINS:
+    name: Trusted Browser Origins
+    description: >-
+      Comma-separated exact browser origins used to access Grimoire, such as
+      https://grimoire.example.com. Do not include paths or wildcards.
   ssl:
     name: SSL
     description: >-

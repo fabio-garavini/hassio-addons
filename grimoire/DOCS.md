@@ -18,6 +18,16 @@ Install the update normally. On the first startup, the app automatically imports
 
 The first startup can take longer for a large library. The original `db.sqlite` and `user-uploads` directory are preserved as a recovery copy. Legacy user accounts and passwords are not imported because Grimoire 1.x is single-user.
 
+## Remote access
+
+Localhost and IP addresses work by default. If you access Grimoire through a
+custom hostname or reverse proxy, set **Trusted Browser Origins** to the exact
+URL used in the browser, for example `https://grimoire.example.com`. Separate
+multiple origins with commas and do not include paths or wildcards.
+
+For non-browser clients that use another hostname, add that name to **Allowed
+Hostnames**. Restart the app after changing either setting.
+
 <!-- APP_AUTHOR_START -->
 <hr>
 <table>

@@ -20,6 +20,8 @@ map:
   - type: ssl
 backup: cold
 schema:
+  ALLOWED_HOSTS: str?
+  CORS_ORIGINS: str?
   ssl: bool
   certfile: str?
   keyfile: str?
