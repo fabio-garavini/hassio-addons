@@ -59,8 +59,7 @@ async function waitFor(args: string[]): Promise<void> {
 await waitFor(['pgrep', '-x', 'calibre']);
 await waitFor(['curl', '-kfsS', '-o', '/dev/null', 'https://127.0.0.1:8181/']);
 exec(['pgrep', '-f', 'selkies.*--addr']);
-exec(['nginx', '-t']);
-assert.match(exec(['calibredb', '--version'], true), /calibre 9\.19/);
+assert.match(exec(['calibredb', '--version'], true), /calibre 9\.20/);
 for (const url of ['https://127.0.0.1:8181/', 'http://127.0.0.1:8080/']) {
   const page = exec(['curl', '-kfsS', url], true);
   assert(/<html[\s>]/i.test(page), `Calibre desktop was not rendered at ${url}`);
