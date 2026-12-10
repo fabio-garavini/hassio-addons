@@ -1,7 +1,7 @@
 name: karakeep-aarch64
 services:
   karakeep-aarch64:
-    image: fabioogaravini/hassio-karakeep:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-karakeep:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

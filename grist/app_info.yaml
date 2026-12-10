@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 5
-  image: fabioogaravini/hassio-grist
+  image: ghcr.io/fabio-garavini/hassio-grist
 build:
   image: gristlabs/grist-oss
   version_template: "{{major}}.{{minor}}.{{patch}}"

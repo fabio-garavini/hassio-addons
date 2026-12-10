@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-beta.{{beta}}-ha{{app_build}}"
   build: 1
-  image: fabioogaravini/hassio-monica
+  image: ghcr.io/fabio-garavini/hassio-monica
 build:
   image: library/monica
   version_template: "{{major}}.{{minor}}.{{patch}}-beta.{{beta}}-apache"

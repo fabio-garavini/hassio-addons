@@ -1,7 +1,7 @@
 name: llamacpp-amd64
 services:
   llamacpp-amd64:
-    image: fabioogaravini/hassio-llamacpp:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-llamacpp:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

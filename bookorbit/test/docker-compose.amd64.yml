@@ -1,7 +1,7 @@
 name: bookorbit-amd64
 services:
   bookorbit-amd64:
-    image: fabioogaravini/hassio-bookorbit:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-bookorbit:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

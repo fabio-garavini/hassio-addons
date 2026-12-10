@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 12
-  image: fabioogaravini/hassio-karakeep
+  image: ghcr.io/fabio-garavini/hassio-karakeep
 build:
   image: ghcr.io/karakeep-app/karakeep
   version_template: "{{major}}.{{minor}}.{{patch}}"

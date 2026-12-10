@@ -10,7 +10,7 @@ services:
       - ./options.json:/seed/options.json:ro
 
   habitsync-aarch64:
-    image: fabioogaravini/hassio-habitsync:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-habitsync:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

@@ -25,4 +25,4 @@ options:
 schema:
   redis_config:
     - str
-image: fabioogaravini/hassio-redis-stack
+image: ghcr.io/fabio-garavini/hassio-redis-stack

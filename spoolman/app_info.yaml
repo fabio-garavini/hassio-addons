@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 3
-  image: fabioogaravini/hassio-spoolman
+  image: ghcr.io/fabio-garavini/hassio-spoolman
 build:
   image: ghcr.io/donkie/spoolman
   version_template: "{{major}}.{{minor}}.{{patch}}"

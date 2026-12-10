@@ -1,7 +1,7 @@
 name: immich_power_tools-amd64
 services:
   immich_power_tools-amd64:
-    image: fabioogaravini/hassio-immich-power-tools:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-immich-power-tools:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

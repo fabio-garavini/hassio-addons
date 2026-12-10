@@ -1,7 +1,7 @@
 name: owncloud-aarch64
 services:
   owncloud-aarch64:
-    image: fabioogaravini/hassio-owncloud:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-owncloud:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

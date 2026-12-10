@@ -17,6 +17,7 @@
  *   5. An optional build.source_version_arg names another Dockerfile ARG that
  *      must equal source.current_version
  *   6. Every app has an enabled TypeScript test suite for its supported CI architectures
+ *   7. App images use GHCR consistently in config.yaml, app_info.yaml, and test Compose files
  *
  * CHANGELOG.md is deliberately not verified: its content is a fetched
  * release body, only the "# <version>" fallback header is generated.
@@ -277,6 +278,27 @@ function checkTestCoverage(app, info, config) {
   ok(`${app}: TypeScript initial/restart tests are present and enabled`);
 }
 
+function checkRegistry(app, info, config) {
+  const expectedImage = info.config?.image;
+  if (!expectedImage?.startsWith('ghcr.io/')) {
+    fail(`${app}: app_info.yaml config.image must use GHCR`);
+    return;
+  }
+  if (config.image !== expectedImage) {
+    fail(`${app}: config.yaml image "${config.image}" != app_info.yaml config.image "${expectedImage}"`);
+    return;
+  }
+  for (const arch of config.arch ?? []) {
+    if (arch !== 'amd64' && arch !== 'aarch64') continue;
+    const composeFile = path.join(app, 'test', `docker-compose.${arch}.yml`);
+    if (fs.existsSync(composeFile) && !fs.readFileSync(composeFile, 'utf8').includes(`image: ${expectedImage}:`)) {
+      fail(`${app}: ${composeFile} does not use the GHCR app image "${expectedImage}"`);
+      return;
+    }
+  }
+  ok(`${app}: app image uses GHCR consistently`);
+}
+
 function checkApp(app) {
   let info;
   let config;
@@ -289,6 +311,7 @@ function checkApp(app) {
   }
 
   checkTestCoverage(app, info, config);
+  checkRegistry(app, info, config);
 
   const sourceRegex = checkSourceTemplate(app, info);
   if (!sourceRegex) return;

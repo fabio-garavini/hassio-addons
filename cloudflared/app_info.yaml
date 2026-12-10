@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 14
-  image: fabioogaravini/hassio-cloudflared
+  image: ghcr.io/fabio-garavini/hassio-cloudflared
 build:
   image: alpine
   version_template: latest

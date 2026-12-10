@@ -54,4 +54,4 @@ ports:
   8080/tcp: null
 ports_description:
   8080/tcp: Web UI (not required for Ingress)
-image: fabioogaravini/hassio-foldergram
+image: ghcr.io/fabio-garavini/hassio-foldergram

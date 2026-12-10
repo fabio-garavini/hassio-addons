@@ -49,4 +49,4 @@ ports:
   8080/tcp: null
 ports_description:
   8080/tcp: Web UI and API (not required for Ingress)
-image: fabioogaravini/hassio-hotpot
+image: ghcr.io/fabio-garavini/hassio-hotpot

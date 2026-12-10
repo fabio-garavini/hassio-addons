@@ -1,7 +1,7 @@
 name: immich-noml-aarch64
 services:
   immich-noml-aarch64:
-    image: fabioogaravini/hassio-immich-noml:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-immich-noml:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

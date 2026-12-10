@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 27
-  image: fabioogaravini/hassio-gitlab
+  image: ghcr.io/fabio-garavini/hassio-gitlab
 build:
   image: docker.io/library/ubuntu
 changelog:

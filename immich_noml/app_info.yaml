@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 12
-  image: fabioogaravini/hassio-immich-noml
+  image: ghcr.io/fabio-garavini/hassio-immich-noml
 build:
   image: ghcr.io/imagegenius/immich
   version_template: "{{major}}.{{minor}}.{{patch}}-noml"

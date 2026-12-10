@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 1
-  image: fabioogaravini/hassio-habitsync
+  image: ghcr.io/fabio-garavini/hassio-habitsync
 build:
   image: ghcr.io/jofoerster/habitsync
   version_template: "{{major}}.{{minor}}.{{patch}}"

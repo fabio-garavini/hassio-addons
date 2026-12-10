@@ -1,7 +1,7 @@
 name: foldergram-amd64
 services:
   foldergram-amd64:
-    image: fabioogaravini/hassio-foldergram:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-foldergram:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

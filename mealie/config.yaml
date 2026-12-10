@@ -40,4 +40,4 @@ ports:
   9000/tcp: 9000
 ports_description:
   9000/tcp: Web UI
-image: fabioogaravini/hassio-mealie
+image: ghcr.io/fabio-garavini/hassio-mealie

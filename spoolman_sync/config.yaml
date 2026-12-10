@@ -26,4 +26,4 @@ ports:
   8080/tcp: 7913
 ports_description:
   8080/tcp: Web UI
-image: fabioogaravini/hassio-spoolman-sync
+image: ghcr.io/fabio-garavini/hassio-spoolman-sync

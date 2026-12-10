@@ -29,4 +29,4 @@ ports:
   8080/tcp: 7912
 ports_description:
   8080/tcp: Web UI
-image: fabioogaravini/hassio-spoolman
+image: ghcr.io/fabio-garavini/hassio-spoolman

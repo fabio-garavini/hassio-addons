@@ -185,4 +185,4 @@ ports_description:
   3003/tcp: Machine Learning
   5432/tcp: Postgresql DB
   6379/tcp: Redis DB
-image: fabioogaravini/hassio-immich-cuda
+image: ghcr.io/fabio-garavini/hassio-immich-cuda

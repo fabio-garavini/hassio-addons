@@ -1,7 +1,7 @@
 name: redis-amd64
 services:
   redis-amd64:
-    image: fabioogaravini/hassio-redis-stack:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-redis-stack:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

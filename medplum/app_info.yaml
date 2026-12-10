@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 1
-  image: fabioogaravini/hassio-medplum
+  image: ghcr.io/fabio-garavini/hassio-medplum
 build:
   image: node
   version_template: 24.22.1-trixie-slim

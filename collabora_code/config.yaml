@@ -11,4 +11,4 @@ ports:
   9980/tcp: 9980
 ports_description:
   9980/tcp: HTTP
-image: collabora/code
+image: ghcr.io/fabio-garavini/hassio-collabora-code

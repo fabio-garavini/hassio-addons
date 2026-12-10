@@ -1,7 +1,7 @@
 name: luanti-aarch64
 services:
   luanti-aarch64:
-    image: fabioogaravini/hassio-luanti:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-luanti:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

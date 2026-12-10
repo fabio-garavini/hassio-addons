@@ -1,7 +1,12 @@
 name: collabora-code-aarch64
 services:
   collabora-code-aarch64:
-    image: collabora/code:${UPSTREAM_VERSION:-26.04.3.2.1}
+    image: ghcr.io/fabio-garavini/hassio-collabora-code:${VERSION:-latest}-aarch64
+    build:
+      context: ..
+      args:
+        BUILD_ARCH: aarch64
+        BUILD_VERSION: ${VERSION:-latest}
     container_name: collabora-code-aarch64
     ports:
       - 9980:9980

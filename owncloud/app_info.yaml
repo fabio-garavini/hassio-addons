@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 3
-  image: fabioogaravini/hassio-owncloud
+  image: ghcr.io/fabio-garavini/hassio-owncloud
 build:
   image: docker.io/owncloud/server
   version_template: "{{major}}.{{minor}}.{{patch}}"

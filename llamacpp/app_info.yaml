@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 1
-  image: fabioogaravini/hassio-llamacpp
+  image: ghcr.io/fabio-garavini/hassio-llamacpp
 build:
   image: ghcr.io/ggml-org/llama.cpp
   version_template: server-v{{major}}.{{minor}}.{{patch}}-b{{build}}-{{revision}}

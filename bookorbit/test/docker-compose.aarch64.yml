@@ -1,7 +1,7 @@
 name: bookorbit-aarch64
 services:
   bookorbit-aarch64:
-    image: fabioogaravini/hassio-bookorbit:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-bookorbit:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

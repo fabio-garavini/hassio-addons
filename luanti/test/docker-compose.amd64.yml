@@ -1,7 +1,7 @@
 name: luanti-amd64
 services:
   luanti-amd64:
-    image: fabioogaravini/hassio-luanti:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-luanti:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 20
-  image: fabioogaravini/hassio-nextcloud
+  image: ghcr.io/fabio-garavini/hassio-nextcloud
 build:
   image: ghcr.io/linuxserver/nextcloud
   version_template: "{{major}}.{{minor}}.{{patch}}-ls{{build}}"

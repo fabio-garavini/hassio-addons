@@ -29,4 +29,4 @@ ports:
   8080/tcp: 3005
 ports_description:
   8080/tcp: Web UI
-image: fabioogaravini/hassio-homelogger
+image: ghcr.io/fabio-garavini/hassio-homelogger

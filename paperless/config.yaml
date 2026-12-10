@@ -172,4 +172,4 @@ ports:
   8080/tcp: 8010
 ports_description:
   8080/tcp: Web UI
-image: fabioogaravini/hassio-paperless
+image: ghcr.io/fabio-garavini/hassio-paperless

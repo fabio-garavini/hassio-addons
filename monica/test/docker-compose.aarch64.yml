@@ -1,7 +1,7 @@
 name: monica-aarch64
 services:
   monica-aarch64:
-    image: fabioogaravini/hassio-monica:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-monica:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

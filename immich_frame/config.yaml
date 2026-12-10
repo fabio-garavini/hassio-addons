@@ -120,4 +120,4 @@ ports:
   8080/tcp: 8089
 ports_description:
   8080/tcp: Web UI
-image: fabioogaravini/hassio-immich-frame
+image: ghcr.io/fabio-garavini/hassio-immich-frame

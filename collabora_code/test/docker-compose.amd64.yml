@@ -1,7 +1,12 @@
 name: collabora-code-amd64
 services:
   collabora-code-amd64:
-    image: collabora/code:${UPSTREAM_VERSION:-26.04.3.2.1}
+    image: ghcr.io/fabio-garavini/hassio-collabora-code:${VERSION:-latest}-amd64
+    build:
+      context: ..
+      args:
+        BUILD_ARCH: amd64
+        BUILD_VERSION: ${VERSION:-latest}
     container_name: collabora-code-amd64
     ports:
       - 9980:9980

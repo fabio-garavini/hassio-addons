@@ -1,7 +1,7 @@
 name: homelogger-amd64
 services:
   homelogger-amd64:
-    image: fabioogaravini/hassio-homelogger:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-homelogger:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

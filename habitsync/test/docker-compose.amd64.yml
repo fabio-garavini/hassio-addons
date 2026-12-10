@@ -10,7 +10,7 @@ services:
       - ./options.json:/seed/options.json:ro
 
   habitsync-amd64:
-    image: fabioogaravini/hassio-habitsync:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-habitsync:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

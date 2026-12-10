@@ -34,4 +34,4 @@ ports:
   8080/tcp: 13378
 ports_description:
   8080/tcp: Web UI
-image: fabioogaravini/hassio-audiobookshelf
+image: ghcr.io/fabio-garavini/hassio-audiobookshelf

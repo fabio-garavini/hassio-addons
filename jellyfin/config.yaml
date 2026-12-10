@@ -48,4 +48,4 @@ ports_description:
   8080/tcp: Jellyfin (Not required for Ingress)
   7359/udp: Client Discovery
   1900/udp: DLNA (optional)
-image: fabioogaravini/hassio-jellyfin
+image: ghcr.io/fabio-garavini/hassio-jellyfin

@@ -1,7 +1,7 @@
 name: grimoire-amd64
 services:
   grimoire-amd64:
-    image: fabioogaravini/hassio-grimoire:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-grimoire:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

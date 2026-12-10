@@ -1,7 +1,7 @@
 name: prometheus-amd64
 services:
   prometheus-amd64:
-    image: fabioogaravini/hassio-prometheus:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-prometheus:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

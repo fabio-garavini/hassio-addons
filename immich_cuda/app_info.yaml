@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 13
-  image: fabioogaravini/hassio-immich-cuda
+  image: ghcr.io/fabio-garavini/hassio-immich-cuda
 build:
   image: ghcr.io/imagegenius/immich
   version_template: "{{major}}.{{minor}}.{{patch}}-cuda"

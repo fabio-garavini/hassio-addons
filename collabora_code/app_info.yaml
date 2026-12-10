@@ -6,7 +6,10 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch1}}.{{patch2}}.{{patch3}}"
   build: 0
+  image: ghcr.io/fabio-garavini/hassio-collabora-code
+build:
   image: collabora/code
+  version_template: "{{major}}.{{minor}}.{{patch1}}.{{patch2}}.{{patch3}}"
 changelog:
   source: none
   version_template: "{{major}}.{{minor}}.{{patch1}}.{{patch2}}.{{patch3}}"

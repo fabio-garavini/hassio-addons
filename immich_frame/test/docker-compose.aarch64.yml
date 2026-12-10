@@ -1,7 +1,7 @@
 name: immich_frame-aarch64
 services:
   immich_frame-aarch64:
-    image: fabioogaravini/hassio-immich-frame:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-immich-frame:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:
@@ -29,7 +29,7 @@ services:
       start_period: 10s
 
   immich:
-    image: fabioogaravini/hassio-immich:latest-aarch64
+    image: ghcr.io/fabio-garavini/hassio-immich:latest-aarch64
     container_name: immich-aarch64
     ports:
       - 2283:8080

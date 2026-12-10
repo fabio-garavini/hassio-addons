@@ -51,4 +51,4 @@ ports:
   8080/tcp: 3013
 ports_description:
   8080/tcp: Web UI
-image: fabioogaravini/hassio-bookorbit
+image: ghcr.io/fabio-garavini/hassio-bookorbit

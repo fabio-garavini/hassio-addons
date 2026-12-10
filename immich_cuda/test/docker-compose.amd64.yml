@@ -1,7 +1,7 @@
 name: immich-cuda-amd64
 services:
   immich-cuda-amd64:
-    image: fabioogaravini/hassio-immich-cuda:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-immich-cuda:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

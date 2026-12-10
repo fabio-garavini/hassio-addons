@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 16
-  image: fabioogaravini/hassio-bookorbit
+  image: ghcr.io/fabio-garavini/hassio-bookorbit
 build:
   image: ghcr.io/bookorbit/bookorbit
   version_template: "{{major}}.{{minor}}.{{patch}}"

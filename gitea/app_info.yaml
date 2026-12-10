@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 5
-  image: fabioogaravini/hassio-gitea
+  image: ghcr.io/fabio-garavini/hassio-gitea
 build:
   image: gitea/gitea
   version_template: "{{major}}.{{minor}}.{{patch}}"

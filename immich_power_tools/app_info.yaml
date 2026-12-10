@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 4
-  image: fabioogaravini/hassio-immich-power-tools
+  image: ghcr.io/fabio-garavini/hassio-immich-power-tools
 build:
   image: alpine
   version_template: latest

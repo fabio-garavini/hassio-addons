@@ -1,7 +1,7 @@
 name: n8n-amd64
 services:
   n8n-amd64:
-    image: fabioogaravini/hassio-n8n:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-n8n:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

@@ -48,4 +48,4 @@ schema:
 options:
   PUID: 0
   PGID: 0
-image: fabioogaravini/hassio-syncthing
+image: ghcr.io/fabio-garavini/hassio-syncthing

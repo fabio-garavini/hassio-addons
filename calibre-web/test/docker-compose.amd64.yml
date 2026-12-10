@@ -1,7 +1,7 @@
 name: calibre-web-amd64
 services:
   calibre-web-amd64:
-    image: fabioogaravini/hassio-calibre-web:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-calibre-web:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

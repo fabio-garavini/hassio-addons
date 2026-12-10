@@ -1,7 +1,7 @@
 name: mealie-aarch64
 services:
   mealie-aarch64:
-    image: fabioogaravini/hassio-mealie:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-mealie:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

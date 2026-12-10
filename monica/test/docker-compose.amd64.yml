@@ -1,7 +1,7 @@
 name: monica-amd64
 services:
   monica-amd64:
-    image: fabioogaravini/hassio-monica:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-monica:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

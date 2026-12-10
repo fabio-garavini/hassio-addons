@@ -1,7 +1,7 @@
 name: nocodb-aarch64
 services:
   nocodb-aarch64:
-    image: fabioogaravini/hassio-nocodb:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-nocodb:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

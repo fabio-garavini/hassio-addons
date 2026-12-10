@@ -1,7 +1,7 @@
 name: immich_frame-amd64
 services:
   immich_frame-amd64:
-    image: fabioogaravini/hassio-immich-frame:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-immich-frame:${VERSION:-latest}-amd64
     build:
       context: ..
       args:
@@ -29,7 +29,7 @@ services:
       start_period: 10s
 
   immich:
-    image: fabioogaravini/hassio-immich:latest-amd64
+    image: ghcr.io/fabio-garavini/hassio-immich:latest-amd64
     container_name: immich-amd64
     ports:
       - 2283:8080

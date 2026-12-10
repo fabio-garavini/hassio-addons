@@ -1,7 +1,7 @@
 name: opencloud-amd64
 services:
   opencloud-amd64:
-    image: fabioogaravini/hassio-opencloud:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-opencloud:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

@@ -1,7 +1,12 @@
 name: openspeedtest-aarch64
 services:
   openspeedtest-aarch64:
-    image: openspeedtest/latest:${UPSTREAM_VERSION:-v2.0.9}
+    image: ghcr.io/fabio-garavini/hassio-openspeedtest:${VERSION:-latest}-aarch64
+    build:
+      context: ..
+      args:
+        BUILD_ARCH: aarch64
+        BUILD_VERSION: ${VERSION:-latest}
     container_name: openspeedtest-aarch64
     ports:
       - 3000:3000

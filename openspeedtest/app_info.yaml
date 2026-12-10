@@ -6,7 +6,10 @@ source:
 config:
   version_template: v{{major}}.{{minor}}.{{patch}}
   build: 2
+  image: ghcr.io/fabio-garavini/hassio-openspeedtest
+build:
   image: openspeedtest/latest
+  version_template: v{{major}}.{{minor}}.{{patch}}
 changelog:
   source: none
   version_template: "{{major}}.{{minor}}.{{patch}}"

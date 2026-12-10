@@ -127,4 +127,4 @@ ports:
   8080/tcp: null
 ports_description:
   8080/tcp: Web UI and OpenAI-compatible API (not required for Ingress)
-image: fabioogaravini/hassio-llamacpp
+image: ghcr.io/fabio-garavini/hassio-llamacpp

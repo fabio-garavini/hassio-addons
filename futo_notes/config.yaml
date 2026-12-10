@@ -32,4 +32,4 @@ ports:
   8080/tcp: 3005
 ports_description:
   8080/tcp: FUTO Notes sync server
-image: fabioogaravini/hassio-futo_notes
+image: ghcr.io/fabio-garavini/hassio-futo_notes

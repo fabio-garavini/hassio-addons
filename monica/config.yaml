@@ -22,4 +22,4 @@ ports:
   80/tcp: 8080
 ports_description:
   80/tcp: Monica
-image: fabioogaravini/hassio-monica
+image: ghcr.io/fabio-garavini/hassio-monica

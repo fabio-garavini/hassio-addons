@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 13
-  image: fabioogaravini/hassio-opencloud
+  image: ghcr.io/fabio-garavini/hassio-opencloud
 build:
   image: docker.io/opencloudeu/opencloud-rolling
   version_template: "{{major}}.{{minor}}.{{patch}}"

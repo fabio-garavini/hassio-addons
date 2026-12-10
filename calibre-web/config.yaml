@@ -38,4 +38,4 @@ ports:
   8080/tcp: null
 ports_description:
   8080/tcp: Web UI (not needed for Ingress)
-image: fabioogaravini/hassio-calibre-web
+image: ghcr.io/fabio-garavini/hassio-calibre-web

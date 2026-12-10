@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 7
-  image: fabioogaravini/hassio-memos
+  image: ghcr.io/fabio-garavini/hassio-memos
 build:
   image: alpine
   version_template: "3.22"

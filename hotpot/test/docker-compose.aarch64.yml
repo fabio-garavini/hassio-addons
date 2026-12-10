@@ -13,7 +13,7 @@ services:
     command: ["-c", "cp /seed/options.json /data/options.json && cp -R /seed/share/. /share/ && if [ ! -f /config/hotpot.sqlite3 ]; then hotpot --db /data/hotpot.sqlite3 import /share/hotpot; fi"]
 
   hotpot-aarch64:
-    image: fabioogaravini/hassio-hotpot:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-hotpot:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

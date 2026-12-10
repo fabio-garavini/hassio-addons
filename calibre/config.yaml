@@ -154,4 +154,4 @@ ports:
 ports_description:
   8181/tcp: Calibre Administration
   8081/tcp: Calibre web server
-image: fabioogaravini/hassio-calibre
+image: ghcr.io/fabio-garavini/hassio-calibre

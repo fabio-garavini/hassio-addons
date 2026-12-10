@@ -6,7 +6,7 @@ source:
 config:
   version_template: pg16-0.4.3-ha{{app_build}}
   build: 1
-  image: fabioogaravini/hassio-postgres-16-pgvectors
+  image: ghcr.io/fabio-garavini/hassio-postgres-16-pgvectors
 build:
   image: ghcr.io/immich-app/postgres
   version_template: 16-vectorchord0.4.3-pgvectors0.3.0

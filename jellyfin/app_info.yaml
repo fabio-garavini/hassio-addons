@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch|0}}-ha{{app_build}}"
   build: 6
-  image: fabioogaravini/hassio-jellyfin
+  image: ghcr.io/fabio-garavini/hassio-jellyfin
 build:
   image: jellyfin/jellyfin
   version_template: "{{major}}.{{minor}}{{rest|}}"

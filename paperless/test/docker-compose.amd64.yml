@@ -1,7 +1,7 @@
 name: paperless-amd64
 services:
   paperless-amd64:
-    image: fabioogaravini/hassio-paperless:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-paperless:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 11
-  image: fabioogaravini/hassio-syncthing
+  image: ghcr.io/fabio-garavini/hassio-syncthing
 build:
   image: ghcr.io/linuxserver/syncthing
   version_template: v{{major}}.{{minor}}.{{patch}}-ls{{build}}

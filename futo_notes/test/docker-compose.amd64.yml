@@ -1,7 +1,7 @@
 name: futo-notes-amd64
 services:
   futo-notes-amd64:
-    image: fabioogaravini/hassio-futo_notes:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-futo_notes:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

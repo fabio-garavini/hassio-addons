@@ -93,4 +93,4 @@ ports:
   8080/tcp: 8081
 ports_description:
   8080/tcp: Web UI (not needed for Ingress)
-image: fabioogaravini/hassio-nocodb
+image: ghcr.io/fabio-garavini/hassio-nocodb

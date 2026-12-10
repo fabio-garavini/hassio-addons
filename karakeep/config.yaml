@@ -128,4 +128,4 @@ ports:
   8080/tcp: 3011
 ports_description:
   8080/tcp: Web UI
-image: fabioogaravini/hassio-karakeep
+image: ghcr.io/fabio-garavini/hassio-karakeep

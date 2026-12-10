@@ -1,7 +1,7 @@
 name: nextcloud-amd64
 services:
   nextcloud-amd64:
-    image: fabioogaravini/hassio-nextcloud:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-nextcloud:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

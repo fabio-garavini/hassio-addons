@@ -51,4 +51,4 @@ ports:
   8080/tcp: 8088
 ports_description:
   8080/tcp: Web UI
-image: fabioogaravini/hassio-immich-power-tools
+image: ghcr.io/fabio-garavini/hassio-immich-power-tools

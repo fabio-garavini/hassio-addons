@@ -7,7 +7,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 4
-  image: fabioogaravini/hassio-futo_notes
+  image: ghcr.io/fabio-garavini/hassio-futo_notes
 build:
   image: debian
   version_template: bookworm-slim

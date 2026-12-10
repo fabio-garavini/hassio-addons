@@ -1,7 +1,7 @@
 name: spoolman-sync-amd64
 services:
   spoolman-sync-amd64:
-    image: fabioogaravini/hassio-spoolman-sync:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-spoolman-sync:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

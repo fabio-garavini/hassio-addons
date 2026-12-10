@@ -1,7 +1,7 @@
 name: grist-amd64
 services:
   grist-amd64:
-    image: fabioogaravini/hassio-grist:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-grist:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

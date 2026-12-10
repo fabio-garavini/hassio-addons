@@ -1,7 +1,7 @@
 name: audiobookshelf-amd64
 services:
   audiobookshelf-amd64:
-    image: fabioogaravini/hassio-audiobookshelf:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-audiobookshelf:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

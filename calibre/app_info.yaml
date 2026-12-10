@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 19
-  image: fabioogaravini/hassio-calibre
+  image: ghcr.io/fabio-garavini/hassio-calibre
 build:
   image: lscr.io/linuxserver/calibre
   version_template: v{{major}}.{{minor}}.{{patch}}-ls{{build}}

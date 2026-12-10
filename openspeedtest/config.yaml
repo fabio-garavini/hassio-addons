@@ -17,4 +17,4 @@ ports:
   3000/tcp: null
 ports_description:
   3000/tcp: HTTP (Not required for Ingress)
-image: openspeedtest/latest
+image: ghcr.io/fabio-garavini/hassio-openspeedtest

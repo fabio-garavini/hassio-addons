@@ -1,7 +1,7 @@
 name: memos-amd64
 services:
   memos-amd64:
-    image: fabioogaravini/hassio-memos:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-memos:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

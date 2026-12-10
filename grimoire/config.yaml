@@ -31,4 +31,4 @@ ports:
   8080/tcp: 3210
 ports_description:
   8080/tcp: Grimoire
-image: fabioogaravini/hassio-grimoire
+image: ghcr.io/fabio-garavini/hassio-grimoire

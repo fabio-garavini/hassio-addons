@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 6
-  image: fabioogaravini/hassio-hotpot
+  image: ghcr.io/fabio-garavini/hassio-hotpot
 build:
   image: ghcr.io/erik/hotpot
   version_template: v{{major}}.{{minor}}.{{patch}}

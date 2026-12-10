@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 50
-  image: fabioogaravini/hassio-n8n
+  image: ghcr.io/fabio-garavini/hassio-n8n
 build:
   image: ghcr.io/n8n-io/n8n
   version_template: "{{major}}.{{minor}}.{{patch}}"

@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 4
-  image: fabioogaravini/hassio-foldergram
+  image: ghcr.io/fabio-garavini/hassio-foldergram
 build:
   image: ghcr.io/foldergram/foldergram
   version_template: "{{major}}.{{minor}}.{{patch}}"

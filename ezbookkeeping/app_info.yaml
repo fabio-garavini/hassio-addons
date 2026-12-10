@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 6
-  image: fabioogaravini/hassio-ezbookkeeping
+  image: ghcr.io/fabio-garavini/hassio-ezbookkeeping
 build:
   image: mayswind/ezbookkeeping
   version_template: "{{major}}.{{minor}}.{{patch}}"

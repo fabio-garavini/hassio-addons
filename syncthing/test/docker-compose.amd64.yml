@@ -1,7 +1,7 @@
 name: syncthing-amd64
 services:
   syncthing-amd64:
-    image: fabioogaravini/hassio-syncthing:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-syncthing:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

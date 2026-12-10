@@ -1,7 +1,7 @@
 name: jellyfin-amd64
 services:
   jellyfin-amd64:
-    image: fabioogaravini/hassio-jellyfin:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-jellyfin:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

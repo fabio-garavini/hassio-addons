@@ -167,4 +167,4 @@ ports:
   8080/tcp: 9200
 ports_description:
   8080/tcp: OpenCloud UI
-image: fabioogaravini/hassio-opencloud
+image: ghcr.io/fabio-garavini/hassio-opencloud

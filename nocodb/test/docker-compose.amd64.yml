@@ -1,7 +1,7 @@
 name: nocodb-amd64
 services:
   nocodb-amd64:
-    image: fabioogaravini/hassio-nocodb:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-nocodb:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

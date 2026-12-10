@@ -1,7 +1,7 @@
 name: pocketbase-amd64
 services:
   pocketbase-amd64:
-    image: fabioogaravini/hassio-pocketbase:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-pocketbase:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

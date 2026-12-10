@@ -1,7 +1,7 @@
 name: immich_power_tools-aarch64
 services:
   immich_power_tools-aarch64:
-    image: fabioogaravini/hassio-immich-power-tools:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-immich-power-tools:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

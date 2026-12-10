@@ -1,7 +1,7 @@
 name: cloudflared-aarch64
 services:
   cloudflared-aarch64:
-    image: fabioogaravini/hassio-cloudflared:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-cloudflared:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

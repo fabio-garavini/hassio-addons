@@ -1,7 +1,7 @@
 name: immich-openvino-amd64
 services:
   immich-openvino-amd64:
-    image: fabioogaravini/hassio-immich-openvino:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-immich-openvino:${VERSION:-latest}-amd64
     build:
       context: ..
       args:

@@ -1,7 +1,7 @@
 name: medplum-aarch64
 services:
   medplum-aarch64:
-    image: fabioogaravini/hassio-medplum:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-medplum:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

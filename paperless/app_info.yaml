@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 12
-  image: fabioogaravini/hassio-paperless
+  image: ghcr.io/fabio-garavini/hassio-paperless
 build:
   image: ghcr.io/paperless-ngx/paperless-ngx
   version_template: "{{major}}.{{minor}}.{{patch}}"

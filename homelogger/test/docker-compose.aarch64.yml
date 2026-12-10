@@ -1,7 +1,7 @@
 name: homelogger-aarch64
 services:
   homelogger-aarch64:
-    image: fabioogaravini/hassio-homelogger:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-homelogger:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

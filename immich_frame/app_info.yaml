@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}.{{build}}-ha{{app_build}}"
   build: 4
-  image: fabioogaravini/hassio-immich-frame
+  image: ghcr.io/fabio-garavini/hassio-immich-frame
 build:
   image: ghcr.io/immichframe/immichframe
   version_template: v{{major}}.{{minor}}.{{patch}}.{{build}}

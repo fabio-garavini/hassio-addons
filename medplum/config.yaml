@@ -50,4 +50,4 @@ ports:
 ports_description:
   8080/tcp: Optional direct web app access
   8103/tcp: Optional direct API access
-image: fabioogaravini/hassio-medplum
+image: ghcr.io/fabio-garavini/hassio-medplum

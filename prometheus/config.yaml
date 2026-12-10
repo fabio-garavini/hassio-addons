@@ -20,4 +20,4 @@ ports:
   9090/tcp: 9090
 ports_description:
   9090/tcp: Metrics
-image: fabioogaravini/hassio-prometheus
+image: ghcr.io/fabio-garavini/hassio-prometheus

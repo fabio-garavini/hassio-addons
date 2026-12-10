@@ -1,7 +1,7 @@
 name: pocketbase-aarch64
 services:
   pocketbase-aarch64:
-    image: fabioogaravini/hassio-pocketbase:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-pocketbase:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

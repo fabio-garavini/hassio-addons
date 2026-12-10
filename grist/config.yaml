@@ -38,4 +38,4 @@ ports:
   8080/tcp: 8484
 ports_description:
   8080/tcp: Grist
-image: fabioogaravini/hassio-grist
+image: ghcr.io/fabio-garavini/hassio-grist

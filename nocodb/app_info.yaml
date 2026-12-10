@@ -6,7 +6,7 @@ source:
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
   build: 7
-  image: fabioogaravini/hassio-nocodb
+  image: ghcr.io/fabio-garavini/hassio-nocodb
 build:
   image: docker.io/nocodb/nocodb
   version_template: "{{major}}.{{minor}}.{{patch}}"

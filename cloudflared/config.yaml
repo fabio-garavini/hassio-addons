@@ -32,4 +32,4 @@ options:
     connectTimeout: 30s
     disableChunkedEncoding: false
   ingress: []
-image: fabioogaravini/hassio-cloudflared
+image: ghcr.io/fabio-garavini/hassio-cloudflared

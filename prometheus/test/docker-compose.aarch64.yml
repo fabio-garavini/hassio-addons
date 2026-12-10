@@ -1,7 +1,7 @@
 name: prometheus-aarch64
 services:
   prometheus-aarch64:
-    image: fabioogaravini/hassio-prometheus:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-prometheus:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:

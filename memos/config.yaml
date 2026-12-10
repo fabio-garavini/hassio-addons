@@ -30,4 +30,4 @@ ports:
   5230/tcp: 5230
 ports_description:
   5230/tcp: Web UI
-image: fabioogaravini/hassio-memos
+image: ghcr.io/fabio-garavini/hassio-memos

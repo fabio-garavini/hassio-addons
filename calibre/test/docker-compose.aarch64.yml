@@ -1,7 +1,7 @@
 name: calibre-aarch64
 services:
   calibre-aarch64:
-    image: fabioogaravini/hassio-calibre:${VERSION:-latest}-aarch64
+    image: ghcr.io/fabio-garavini/hassio-calibre:${VERSION:-latest}-aarch64
     build:
       context: ..
       args:
