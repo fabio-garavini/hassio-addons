@@ -62,7 +62,13 @@ function authenticated(path: string): string {
 
 exec(['nginx', '-t']);
 exec(['pgrep', '-f', 'python3 /app/calibre-web/cps.py']);
-assert.match(exec(['calibredb', '--version'], true), /calibre 9\.20/);
+const expectedCalibreVersion = /^ARG MOD_VERSION="v(\d+\.\d+\.\d+)"$/m.exec(
+  fs.readFileSync(new URL('../Dockerfile', import.meta.url), 'utf8'),
+)?.[1];
+assert(expectedCalibreVersion, 'Could not read the expected Calibre version from the Dockerfile');
+const reportedCalibreVersion = expectedCalibreVersion.split('.').slice(0, 2).join('.');
+const calibreVersion = exec(['calibredb', '--version'], true);
+assert(calibreVersion.includes(`calibre ${reportedCalibreVersion}`), `Expected Calibre ${reportedCalibreVersion}, got: ${calibreVersion}`);
 assert.strictEqual(exec([
   'sqlite3', '/config/app.db',
   "SELECT config_reverse_proxy_login_header_name || '|' || config_allow_reverse_proxy_header_login FROM settings",
