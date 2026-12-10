@@ -19,7 +19,7 @@ services:
       - ssl:/ssl
       - share:/share
     healthcheck:
-      test: ["CMD-SHELL", "curl -sk https://127.0.0.1:8080/api/health | jq -e '.status == \"ok\"'"]
+      test: ["CMD-SHELL", "curl -skf https://127.0.0.1:8080/api/health | jq -e '.status == \"ok\"' >/dev/null && curl -fsS http://127.0.0.1:7700/health | jq -e '.status == \"available\"' >/dev/null && curl -fsS http://127.0.0.1:9222/json/version | jq -e '.webSocketDebuggerUrl != null' >/dev/null"]
       interval: 10s
       timeout: 5s
       retries: 5

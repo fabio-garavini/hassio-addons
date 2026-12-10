@@ -51,10 +51,32 @@ function jsonExec<T>(args: string[]): T {
   return JSON.parse(exec(args, { capture: true })) as T;
 }
 
+async function jsonExecWhenReady<T>(args: string[]): Promise<T> {
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const result = spawnSync('docker', ['compose', '-f', composeFile, 'exec', '-T', service, ...args], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+    if (result.error) throw result.error;
+    if (result.status === 0) {
+      try {
+        return JSON.parse(String(result.stdout)) as T;
+      } catch {
+        // The service may still be replacing its response during startup.
+      }
+    }
+    await sleep(1000);
+  }
+  return jsonExec<T>(args);
+}
+
 console.log(exec(['/bin/meilisearch', '--version'], { capture: true }));
 console.log(exec(['chromium', '--version'], { capture: true }));
 assert.strictEqual(jsonExec<{ status: string }>(['curl', '-fsS', 'http://127.0.0.1:7700/health']).status, 'available');
-assert(jsonExec<{ webSocketDebuggerUrl?: string }>(['curl', '-fsS', 'http://127.0.0.1:9222/json/version']).webSocketDebuggerUrl);
+const browserVersion = await jsonExecWhenReady<{ webSocketDebuggerUrl?: string }>([
+  'curl', '-fsS', '--max-time', '2', 'http://127.0.0.1:9222/json/version',
+]);
+assert(browserVersion.webSocketDebuggerUrl);
 assert.strictEqual(jsonExec<{ status: string }>(['curl', '-fsS', 'http://127.0.0.1:3000/api/health']).status, 'ok');
 assert.strictEqual(jsonExec<{ status: string }>(['curl', '-kfsS', 'https://127.0.0.1:8080/api/health']).status, 'ok');
 

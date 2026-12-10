@@ -11,6 +11,13 @@ CHROME_PROFILE_DIR="/data/chrome/profiles"
 mkdir -p "$CHROME_CACHE_DIR" "$CHROME_PROFILE_DIR"
 chown -R chrome:chrome "$CHROME_CACHE_DIR" "$CHROME_PROFILE_DIR"
 
+# Chromium leaves these files behind after an unclean shutdown or container
+# recreation. Only remove them once no process can still be using the profile.
+if ! pgrep -x chromium > /dev/null; then
+  rm -f "$CHROME_PROFILE_DIR/SingletonLock" \
+    "$CHROME_PROFILE_DIR/SingletonSocket" \
+    "$CHROME_PROFILE_DIR/SingletonCookie"
+fi
 
 cd /usr/src/chrome
 
