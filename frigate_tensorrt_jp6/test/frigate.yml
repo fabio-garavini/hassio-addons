@@ -9,7 +9,7 @@ detectors:
 model:
   path: /cpu_model.tflite
 # Use the bundled generic FFmpeg for CPU-only CI. The default Jetson build
-# requires host libraries injected by NVIDIA's container runtime on real hardware.
+# requires host libraries injected by NVIDIA's container runtime on Jetson hardware.
 ffmpeg:
   path: "8.0"
 cameras: {}

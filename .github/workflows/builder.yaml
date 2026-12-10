@@ -1,7 +1,7 @@
 name: Builder
 
 env:
-  MONITORED_FILES: apparmor.txt config.yaml Dockerfile rootfs app_info.yaml
+  MONITORED_FILES: apparmor.txt config.yaml Dockerfile rootfs app_info.yaml test
 
 on:
   pull_request:
