@@ -20,11 +20,11 @@ services:
       - share:/share
       - media:/media
     healthcheck:
-      test: ["CMD-SHELL", "curl -sk https://127.0.0.1:5678/healthz | jq -e '.status == \"ok\"'"]
-      interval: 10s
+      test: ["CMD-SHELL", "set -o pipefail; curl -skf https://127.0.0.1:5678/healthz | jq -e '.status == \"ok\"' >/dev/null && nc -z 127.0.0.1 5679 && curl -fsS http://127.0.0.1:5680/healthz | jq -e '.status == \"ok\"' >/dev/null"]
+      interval: 5s
       timeout: 5s
-      retries: 5
-      start_period: 10s
+      retries: 12
+      start_period: 30s
 
 volumes:
   data:

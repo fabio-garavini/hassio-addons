@@ -1,0 +1,12 @@
+#!/bin/bash
+set -e
+
+for argument in "$@"; do
+  if [[ "$argument" == "run" ]]; then
+    echo "External tunnel connection skipped by the offline test wrapper"
+    printf '%s\n' "${TUNNEL_NAME:-missing}" >> /data/ci-tunnel-runs
+    exec sleep infinity
+  fi
+done
+
+exec /usr/bin/cloudflared "$@"

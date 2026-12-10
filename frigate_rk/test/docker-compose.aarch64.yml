@@ -1,0 +1,33 @@
+name: frigate-rk-aarch64
+services:
+  config-seed:
+    image: alpine:3.23
+    command: ["sh", "-c", "if [ ! -f /config/frigate.yml ]; then cp /fixture/frigate.yml /config/frigate.yml; fi"]
+    volumes:
+      - config:/config
+      - ./frigate.yml:/fixture/frigate.yml:ro
+  frigate-rk-aarch64:
+    image: ghcr.io/blakeblackshear/frigate:${UPSTREAM_VERSION:-0.18.4-rk}
+    container_name: frigate-rk-aarch64
+    depends_on:
+      config-seed:
+        condition: service_completed_successfully
+    ports:
+      - 5000:5000
+    environment:
+      CONFIG_FILE: /config/frigate.yml
+      TZ: Etc/UTC
+    shm_size: 256mb
+    volumes:
+      - config:/config
+      - media:/media/frigate
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:5000/api/', timeout=5).read().decode())\""]
+      interval: 10s
+      timeout: 8s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  config:
+  media:

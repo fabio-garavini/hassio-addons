@@ -87,8 +87,6 @@ jobs:
           all_changed="${{ steps.changed_files.outputs.all }}"
 
           for app in ${{ steps.apps.outputs.addons }}; do
-            [[ -f "$app/Dockerfile" ]] || continue
-
             app_changed=false
             if [[ "$all_changed" =~ $app ]]; then
               for file in ${{ env.MONITORED_FILES }}; do

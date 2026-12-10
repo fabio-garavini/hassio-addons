@@ -1,0 +1,30 @@
+name: prometheus-aarch64
+services:
+  prometheus-aarch64:
+    image: fabioogaravini/hassio-prometheus:${VERSION:-latest}-aarch64
+    build:
+      context: ..
+      args:
+        BUILD_ARCH: aarch64
+        BUILD_VERSION: ${VERSION:-latest}
+    container_name: prometheus-aarch64
+    ports:
+      - 9090:9090
+    environment:
+      TZ: Etc/UTC
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --web.enable-admin-api
+    volumes:
+      - data:/prometheus
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:9090/-/ready | grep -q 'Prometheus Server is Ready'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  data:

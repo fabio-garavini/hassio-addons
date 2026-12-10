@@ -20,7 +20,7 @@ services:
       - share:/share
       - ssl:/ssl
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/health && curl -fsS http://127.0.0.1:8080/models && curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8099 | grep -qx 403"]
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/health && curl -fsS -H 'Authorization: Bearer ci-llama-key' http://127.0.0.1:8080/models && curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8099 | grep -qx 403"]
       interval: 10s
       timeout: 5s
       retries: 6

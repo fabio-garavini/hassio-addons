@@ -10,15 +10,20 @@ services:
     container_name: cloudflared-amd64
     environment:
       TZ: Etc/UTC
+      PATH: /tmp:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     volumes:
       - data:/data
       - ./options.json:/data/options.json:ro
       - config:/config
+      - ./cert.pem:/config/cert.pem:ro
+      - ./tunnel.json:/config/tunnel.json:ro
+      - ./cloudflared:/tmp/cloudflared:ro
     healthcheck:
-      test: ["CMD-SHELL", "cloudflared --version"]
+      test: ["CMD-SHELL", "test -s /config/config.yml && test -s /data/ci-tunnel-runs && cloudflared --version >/dev/null"]
       interval: 5s
       timeout: 3s
-      retries: 3
+      retries: 6
+      start_period: 5s
 
 volumes:
   data:

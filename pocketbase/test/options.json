@@ -1,3 +1,5 @@
 {
+  "ADMIN_EMAIL": "ci@pocketbase.test",
+  "ADMIN_PASSWORD": "ci-password-123",
   "ENCRYPTION_KEY": "xogmwSqmcMauBi8wootWVdBz4PCMEjC8"
 }
