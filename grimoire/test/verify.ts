@@ -48,8 +48,12 @@ function api<T>(path: string, method = 'GET', body?: unknown): T {
 }
 
 const health = api<{ status: string; version: string }>('/health');
+const expectedVersion = fs.readFileSync(new URL('../Dockerfile', import.meta.url), 'utf8').match(
+  /ARG GRIMOIRE_VERSION="v([^"]+)"/,
+)?.[1];
+assert(expectedVersion, 'GRIMOIRE_VERSION is missing from the Dockerfile');
 assert.strictEqual(health.status, 'ok');
-assert.strictEqual(health.version, '1.4.0');
+assert.strictEqual(health.version, expectedVersion);
 const directHealth = JSON.parse(exec(['curl', '-fsS', 'http://127.0.0.1:3210/health'], true)) as { status: string };
 assert.strictEqual(directHealth.status, 'ok');
 exec(['test', '-s', '/config/db.sqlite']);
