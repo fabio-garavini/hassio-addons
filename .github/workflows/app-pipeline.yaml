@@ -282,13 +282,11 @@ jobs:
           docker compose -f "docker-compose.${{ matrix.arch }}.yml" ps --status running --services | grep -qx "$service"
 
       - name: 🩺 Healthcheck
-        uses: jaracogmbh/docker-compose-health-check-action@v1.0.0
+        uses: ./.github/actions/compose-health-check
         if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
         with:
           max-retries: ${{ steps.tests.outputs.max_retries }}
           retry-interval: ${{ steps.tests.outputs.retry_interval }}
-          skip-exited: true
-          skip-no-healthcheck: true
           compose-file: "${{ steps.info.outputs.target }}/test/docker-compose.${{ matrix.arch }}.yml"
 
       - name: 🔍 Recheck primary service is running
@@ -317,7 +315,7 @@ jobs:
           cd "${{ steps.info.outputs.target }}/test"
           docker compose -f "docker-compose.${{ matrix.arch }}.yml" logs
 
-      - name: 🔁 Recreate Docker Compose services
+      - name: 🔁 Restart Docker Compose services
         if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
         run: |
           cd "${{ steps.info.outputs.target }}/test"
@@ -331,13 +329,11 @@ jobs:
           docker compose -f "docker-compose.${{ matrix.arch }}.yml" ps --status running --services | grep -qx "$service"
 
       - name: 🩺 Healthcheck
-        uses: jaracogmbh/docker-compose-health-check-action@v1.0.0
+        uses: ./.github/actions/compose-health-check
         if: steps.check.outputs.build_arch == 'true' && steps.tests.outputs.test == 'true'
         with:
           max-retries: ${{ steps.tests.outputs.max_retries }}
           retry-interval: ${{ steps.tests.outputs.retry_interval }}
-          skip-exited: true
-          skip-no-healthcheck: true
           compose-file: "${{ steps.info.outputs.target }}/test/docker-compose.${{ matrix.arch }}.yml"
 
       - name: 🔍 Recheck primary service is running

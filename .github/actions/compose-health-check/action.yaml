@@ -1,0 +1,103 @@
+name: Docker Compose health check
+description: Wait quietly for Docker Compose services to become healthy
+
+inputs:
+  max-retries:
+    description: Maximum number of health check attempts after the startup grace period
+    required: false
+    default: "10"
+  retry-interval:
+    description: Interval between attempts in seconds
+    required: false
+    default: "20"
+  compose-file:
+    description: Path to the Docker Compose file
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Wait for healthy services
+      shell: bash
+      env:
+        COMPOSE_FILE: ${{ inputs.compose-file }}
+        MAX_RETRIES: ${{ inputs.max-retries }}
+        RETRY_INTERVAL: ${{ inputs.retry-interval }}
+      run: |
+        if ((MAX_RETRIES < 1 || RETRY_INTERVAL < 1)); then
+          echo "::error::max-retries and retry-interval must be positive integers"
+          exit 1
+        fi
+
+        containers="$(docker compose -f "$COMPOSE_FILE" ps --all --format json)"
+        mapfile -t healthcheck_containers < <(
+          jq -r '
+            .[]
+            | select(.State != "exited")
+            | select((.Health // "") != "")
+            | .ID
+          ' <<< "$containers"
+        )
+
+        max_start_period=0
+        if ((${#healthcheck_containers[@]} > 0)); then
+          start_periods="$(
+            docker inspect --format '{{.Config.Healthcheck.StartPeriod}}' \
+              "${healthcheck_containers[@]}"
+          )"
+          while read -r start_period_ns; do
+            start_period=$((start_period_ns / 1000000000))
+            if ((start_period > max_start_period)); then
+              max_start_period=$start_period
+            fi
+          done <<< "$start_periods"
+        fi
+
+        startup_attempts=$(((max_start_period + RETRY_INTERVAL - 1) / RETRY_INTERVAL))
+        max_attempts=$((MAX_RETRIES + startup_attempts))
+        echo "Waiting for services with healthchecks to become healthy"
+
+        for ((attempt = 1; attempt <= max_attempts; attempt++)); do
+          containers="$(docker compose -f "$COMPOSE_FILE" ps --all --format json)"
+          failed="$(
+            jq -r '
+              [
+                .[]
+                | select(.State == "exited" and (.ExitCode // 0) != 0)
+                | "\(.Service): exited with code \(.ExitCode)"
+              ]
+              | join(", ")
+            ' <<< "$containers"
+          )"
+          if [[ -n "$failed" ]]; then
+            echo "::error::One or more containers exited unsuccessfully: $failed"
+            docker compose -f "$COMPOSE_FILE" ps --all
+            exit 1
+          fi
+
+          pending="$(
+            jq -r '
+              [
+                .[]
+                | select(.State != "exited")
+                | select((.Health // "") != "")
+                | select(.Health != "healthy")
+                | "\(.Service): \(.State)/\(.Health)"
+              ]
+              | join(", ")
+            ' <<< "$containers"
+          )"
+
+          if [[ -z "$pending" ]]; then
+            echo "All services with healthchecks are healthy"
+            exit 0
+          fi
+
+          if ((attempt < max_attempts)); then
+            sleep "$RETRY_INTERVAL"
+          fi
+        done
+
+        echo "::error::Services did not become healthy after $max_attempts attempts: $pending"
+        docker compose -f "$COMPOSE_FILE" ps --all
+        exit 1
