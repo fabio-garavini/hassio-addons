@@ -69,6 +69,11 @@ assert.strictEqual(
   '3',
   'Bundled pgvector is not operational',
 );
+assert.strictEqual(
+  exec(['psql', '-h', '/var/run/postgresql', '-U', 'bookorbit', '-d', 'bookorbit', '-tAc', "SELECT extversion FROM pg_extension WHERE extname = 'vector'"], true),
+  '1.0.0',
+  'The pgvector extension was not updated to 1.0.0',
+);
 
 const username = 'ci-admin';
 const password = 'Ci-test-password-123';

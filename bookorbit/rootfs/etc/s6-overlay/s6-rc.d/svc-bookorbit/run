@@ -11,6 +11,11 @@ log() {
   echo "BookOrbit startup: $*" >&2
 }
 
+if psql -h /var/run/postgresql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc "SELECT 1 FROM pg_extension WHERE extname = 'vector'" | grep -q '^1$'; then
+  log "updating the pgvector extension"
+  psql -h /var/run/postgresql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -c 'ALTER EXTENSION vector UPDATE;'
+fi
+
 ensure_dir() {
   dir="$1"
   if ! mkdir -p "$dir"; then
