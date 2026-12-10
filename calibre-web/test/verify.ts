@@ -62,7 +62,7 @@ function authenticated(path: string): string {
 
 exec(['nginx', '-t']);
 exec(['pgrep', '-f', 'python3 /app/calibre-web/cps.py']);
-assert.match(exec(['calibredb', '--version'], true), /calibre 9\.19/);
+assert.match(exec(['calibredb', '--version'], true), /calibre 9\.20/);
 assert.strictEqual(exec([
   'sqlite3', '/config/app.db',
   "SELECT config_reverse_proxy_login_header_name || '|' || config_allow_reverse_proxy_header_login FROM settings",
