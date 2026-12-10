@@ -59,7 +59,13 @@ async function waitFor(args: string[]): Promise<void> {
 await waitFor(['pgrep', '-x', 'calibre']);
 await waitFor(['curl', '-kfsS', '-o', '/dev/null', 'https://127.0.0.1:8181/']);
 exec(['pgrep', '-f', 'selkies.*--addr']);
-assert.match(exec(['calibredb', '--version'], true), /calibre 9\.20/);
+const expectedCalibreVersion = /^  current_version: v(\d+\.\d+\.\d+)-ls\d+$/m.exec(
+  fs.readFileSync(new URL('../app_info.yaml', import.meta.url), 'utf8'),
+)?.[1];
+assert(expectedCalibreVersion, 'Could not read the expected Calibre version from app_info.yaml');
+const reportedCalibreVersion = expectedCalibreVersion.split('.').slice(0, 2).join('.');
+const calibreVersion = exec(['calibredb', '--version'], true);
+assert(calibreVersion.includes(`calibre ${reportedCalibreVersion}`), `Expected Calibre ${reportedCalibreVersion}, got: ${calibreVersion}`);
 for (const url of ['https://127.0.0.1:8181/', 'http://127.0.0.1:8080/']) {
   const page = exec(['curl', '-kfsS', url], true);
   assert(/<html[\s>]/i.test(page), `Calibre desktop was not rendered at ${url}`);
