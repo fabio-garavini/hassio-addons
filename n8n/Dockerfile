@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-ARG BUILD_VERSION=3.5.5-ha49
+ARG BUILD_VERSION=3.5.5-ha50
 
 FROM ghcr.io/n8n-io/runners:${BUILD_VERSION%-ha*} AS runner
 
