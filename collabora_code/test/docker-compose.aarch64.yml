@@ -1,0 +1,12 @@
+name: collabora-code-aarch64
+services:
+  collabora-code-aarch64:
+    image: collabora/code:${UPSTREAM_VERSION:-26.04.3.2.1}
+    container_name: collabora-code-aarch64
+    ports:
+      - 9980:9980
+    environment:
+      domain: nextcloud\\.example\\.com
+      extra_params: --o:ssl.enable=true --o:ssl.termination=false --o:logging.level=warning --o:net.proto=IPv4
+    cap_add:
+      - MKNOD

@@ -1,0 +1,14 @@
+{
+  "name": "redis-app-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsx verify.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}

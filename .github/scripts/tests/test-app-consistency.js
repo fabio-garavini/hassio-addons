@@ -16,6 +16,7 @@
  *      ARG BUILD_VERSION declarations are legitimate and skipped)
  *   5. An optional build.source_version_arg names another Dockerfile ARG that
  *      must equal source.current_version
+ *   6. Every app has an enabled TypeScript test suite for its supported CI architectures
  *
  * CHANGELOG.md is deliberately not verified: its content is a fetched
  * release body, only the "# <version>" fallback header is generated.
@@ -252,6 +253,30 @@ function checkDockerfile(app, info, config, build) {
   }
 }
 
+function checkTestCoverage(app, info, config) {
+  const requiredFiles = ['verify.ts', 'package.json', 'package-lock.json', 'tsconfig.json'];
+  for (const arch of config.arch ?? []) {
+    if (arch === 'amd64' || arch === 'aarch64') {
+      requiredFiles.push(`docker-compose.${arch}.yml`);
+    }
+  }
+  const missing = requiredFiles.filter((file) => !fs.existsSync(path.join(app, 'test', file)));
+  if (missing.length > 0) {
+    fail(`${app}: missing app test files: ${missing.join(', ')}`);
+    return;
+  }
+  if (info.test?.enable !== true) {
+    fail(`${app}: app tests are not enabled`);
+    return;
+  }
+  const verify = fs.readFileSync(path.join(app, 'test', 'verify.ts'), 'utf8');
+  if (!/\binitial\b/.test(verify) || !/\brestart\b/.test(verify)) {
+    fail(`${app}: verify.ts does not implement initial and restart phases`);
+    return;
+  }
+  ok(`${app}: TypeScript initial/restart tests are present and enabled`);
+}
+
 function checkApp(app) {
   let info;
   let config;
@@ -262,6 +287,8 @@ function checkApp(app) {
     fail(`${app}: failed to parse YAML: ${e.message}`);
     return;
   }
+
+  checkTestCoverage(app, info, config);
 
   const sourceRegex = checkSourceTemplate(app, info);
   if (!sourceRegex) return;

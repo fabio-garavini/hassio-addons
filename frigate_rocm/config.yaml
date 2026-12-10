@@ -56,7 +56,6 @@ services:
   - mqtt:want
 arch:
   - amd64
-  - aarch64
 map:
   - type: media
     read_only: false

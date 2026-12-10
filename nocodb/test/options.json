@@ -2,6 +2,10 @@
   "ssl": true,
   "certfile": "fullchain.pem",
   "keyfile": "privkey.pem",
+  "Admin": {
+    "NC_ADMIN_EMAIL": "ci@example.invalid",
+    "NC_ADMIN_PASSWORD": "Ci-test-password-123!"
+  },
   "Storage": {
     "NC_SECURE_ATTACHMENTS": false
   },

@@ -10,3 +10,5 @@ config:
 changelog:
   source: none
   version_template: "{{major}}.{{minor}}.{{patch1}}.{{patch2}}.{{patch3}}"
+test:
+  enable: true

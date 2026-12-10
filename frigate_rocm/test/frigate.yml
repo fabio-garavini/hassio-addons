@@ -1,0 +1,16 @@
+mqtt:
+  enabled: false
+auth:
+  enabled: false
+detectors:
+  cpu:
+    type: cpu
+    num_threads: 1
+model:
+  path: /cpu_model.tflite
+cameras: {}
+telemetry:
+  version_check: false
+ui:
+  timezone: Europe/London
+version: 0.18-0

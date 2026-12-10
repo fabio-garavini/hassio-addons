@@ -1,1 +1,21 @@
-{}
+{
+  "TUNNEL_NAME": "ci-tunnel",
+  "token": "",
+  "warp-routing": true,
+  "network_routings": [],
+  "originRequest": {
+    "noTLSVerify": true,
+    "connectTimeout": "5s",
+    "disableChunkedEncoding": true
+  },
+  "ingress": [
+    {
+      "hostname": "app.example.test",
+      "path": "^/api/",
+      "service": "http://127.0.0.1:18080"
+    },
+    {
+      "service": "http_status:503"
+    }
+  ]
+}

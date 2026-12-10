@@ -2,8 +2,16 @@
   "ssl": true,
   "certfile": "fullchain.pem",
   "keyfile": "privkey.pem",
+  "OWNCLOUD_VOLUME_FILES": "/share/owncloud",
   "OWNCLOUD_ADMIN_USERNAME": "admin",
   "OWNCLOUD_ADMIN_PASSWORD": "admin123",
+  "OWNCLOUD_TRUSTED_PROXIES": "127.0.0.1",
+  "OWNCLOUD_UPDATE_CHECKER": false,
   "storage_mounts": [],
-  "evn_vars": []
+  "env_vars": [
+    {
+      "key": "OWNCLOUD_DB_PREFIX",
+      "value": "oc_"
+    }
+  ]
 }

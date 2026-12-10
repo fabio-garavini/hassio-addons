@@ -1,5 +1,14 @@
 name: habitsync-aarch64
 services:
+  seed:
+    image: ghcr.io/jofoerster/habitsync:0.19.3
+    restart: "no"
+    entrypoint: ["/bin/sh"]
+    command: ["-c", "cp /seed/options.json /data/options.json"]
+    volumes:
+      - data:/data
+      - ./options.json:/seed/options.json:ro
+
   habitsync-aarch64:
     image: fabioogaravini/hassio-habitsync:${VERSION:-latest}-aarch64
     build:
@@ -8,13 +17,15 @@ services:
         BUILD_ARCH: aarch64
         BUILD_VERSION: ${VERSION:-latest}
     container_name: habitsync-aarch64
+    depends_on:
+      seed:
+        condition: service_completed_successfully
     ports:
       - 6842:8080
     environment:
       TZ: Etc/UTC
     volumes:
       - data:/data
-      - ./options.json:/data/options.json:ro
       - ssl:/ssl
     healthcheck:
       test: ["CMD", "curl", "-kf", "https://127.0.0.1:8080"]

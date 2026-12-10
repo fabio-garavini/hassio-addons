@@ -12,6 +12,7 @@ services:
       - 8080:8080
     environment:
       TZ: Etc/UTC
+      GRIST_BOOT_KEY: ci-test-boot-key
     volumes:
       - data:/data
       - ./options.json:/data/options.json:ro

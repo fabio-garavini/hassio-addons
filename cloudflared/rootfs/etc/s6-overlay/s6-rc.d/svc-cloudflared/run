@@ -68,16 +68,22 @@ fi
 
 OPTIONS_SOURCE=/data/options.json
 
+# Since cloudflared 2023.9.0, adding a private network route automatically
+# enables WARP routing. The legacy warp-routing.enabled field is unsupported.
 yq eval -i "
-  .warp-routing.enabled = load(\"$OPTIONS_SOURCE\").warp-routing |
+  del(.\"warp-routing\".enabled) |
+  del(.\"warp-routing\" | select(length == 0)) |
   .originRequest = load(\"$OPTIONS_SOURCE\").originRequest |
   .ingress = load(\"$OPTIONS_SOURCE\").ingress
 " "$CLOUDFLARED_CONFIG"
 
-# Add network routings
-jq -r '.network_routings[]' "$OPTIONS_SOURCE" | while read -r network_routing; do
-  echo "Adding route for: $network_routing"
-  cloudflared --no-autoupdate tunnel --config "$CLOUDFLARED_CONFIG" --origincert "$CLOUDFLARE_CREDENTIALS" --credentials-file "$TUNNEL_CONFIG" route ip add "$network_routing" "$TUNNEL_NAME" || true
-done
+# Add network routings. Current cloudflared versions enable WARP routing
+# automatically for these routes, so only create them when WARP is enabled.
+if jq -e '."warp-routing" == true' "$OPTIONS_SOURCE" > /dev/null; then
+  jq -r '.network_routings[]' "$OPTIONS_SOURCE" | while read -r network_routing; do
+    echo "Adding route for: $network_routing"
+    cloudflared --no-autoupdate tunnel --config "$CLOUDFLARED_CONFIG" --origincert "$CLOUDFLARE_CREDENTIALS" --credentials-file "$TUNNEL_CONFIG" route ip add "$network_routing" "$TUNNEL_NAME" || true
+  done
+fi
 
 cloudflared --no-autoupdate tunnel --config "$CLOUDFLARED_CONFIG" --origincert "$CLOUDFLARE_CREDENTIALS" --credentials-file "$TUNNEL_CONFIG" run

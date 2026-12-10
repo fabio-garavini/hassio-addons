@@ -2,8 +2,12 @@
   "ssl": false,
   "certfile": "fullchain.pem",
   "keyfile": "privkey.pem",
+  "LLAMA_API_KEY": "ci-llama-key",
   "LLAMA_ARG_MODELS_DIR": "/data/models",
+  "LLAMA_ARG_MODELS_MAX": 2,
   "LLAMA_ARG_MODELS_AUTOLOAD": true,
   "LLAMA_ARG_EMBEDDINGS": true,
+  "LLAMA_ARG_OFFLINE": true,
+  "LLAMA_ARG_UI_CONFIG": "{\"ciSetting\":\"persisted\"}",
   "env_vars": []
 }
