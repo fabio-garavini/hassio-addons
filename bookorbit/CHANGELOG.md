@@ -1,5 +1,9 @@
 ## Highlights
 
+- **Join the BookOrbit community on Reddit**: r/BookOrbit is now open. Ask for help, show a setup or a library, and trade ideas with other BookOrbit users. Join at https://www.reddit.com/r/BookOrbit/ <!-- icon: MessagesSquare -->
+
+<hr>
+
 - **Share story guides across copies and servers**: Reuse a guide across matching copies, even in different formats. Export and import `.storyguide` files across servers, one at a time or in batches. Importing uses no AI, and guides wait for missing books. Connect GitHub to publish from the book page. Download and share public guides on https://guides.bookorbit.app <!-- icon: BookCopy -->
 
 <img width="600" alt="Browse recently published story guides on Guide Hub" src="https://github.com/user-attachments/assets/0ac3c002-2616-4c37-ab15-20ce86f51966" />
