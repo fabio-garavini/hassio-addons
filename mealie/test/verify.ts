@@ -51,8 +51,12 @@ function api<T>(path: string, method = 'GET', body?: unknown, token?: string): T
   return JSON.parse(exec(args, true)) as T;
 }
 
+const appInfo = fs.readFileSync(new URL('../app_info.yaml', import.meta.url), 'utf8');
+const expectedVersion = /^  current_version:\s*(\S+)\s*$/m.exec(appInfo)?.[1];
+assert(expectedVersion, 'Mealie source.current_version is missing from app_info.yaml');
+
 const about = api<{ version: string; production: boolean; allowSignup: boolean }>('/app/about');
-assert.strictEqual(about.version, 'v3.31.0');
+assert.strictEqual(about.version, expectedVersion);
 assert.strictEqual(about.production, true);
 assert.strictEqual(about.allowSignup, false);
 const auth = JSON.parse(exec([
