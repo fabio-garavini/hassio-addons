@@ -1,18 +1,30 @@
+## Security
+
+v2.2.0 contains a fix for a security issue. In earlier versions of
+Syncthing a trusted peer device could craft requests to receive block data
+recently sent to a different peer and folder, thereby bypassing folder
+separation.
+
+This release is also available as:
+
+* APT repository: https://apt.syncthing.net/
+
+* Docker image: `docker.io/syncthing/syncthing:2.2.0` or `ghcr.io/syncthing/syncthing:2.2.0`
+  (`{docker,ghcr}.io/syncthing/syncthing:2` to follow just the major version)
+
 ## What's Changed
-
-Built with Go 1.27.3.
-
 ### Fixes
-* fix: handle missing max-sequence file entries by @calmh in https://github.com/syncthing/syncthing/pull/10912
-* fix(sqlite): avoid early garbage collection of deleted recv-enc files by @calmh in https://github.com/syncthing/syncthing/pull/10916
-* fix(sqlite): do not generate unbounded prepared statements (ref #10913) by @calmh in https://github.com/syncthing/syncthing/pull/10915
-* fix(discover): skip unnecessary identical global announce updates; obey retry-after by @calmh in https://github.com/syncthing/syncthing/pull/10918
-* fix(protocol): convert panics on bad data to protocol errors by @calmh in https://github.com/syncthing/syncthing/pull/10923
-* fix(model): verify local change before applying metadata shortcut (fixes #10924) by @calmh in https://github.com/syncthing/syncthing/pull/10925
-* fix(model): ensure parent ownership is copied properly (fixes #8399) by @calmh in https://github.com/syncthing/syncthing/pull/10926
-* fix(model): properly compare blocks when reconciling receive-only (fixes #10928) by @calmh in https://github.com/syncthing/syncthing/pull/10929
+* fix: invalid files on remote devices are not "available" (fixes #10943) by @calmh in https://github.com/syncthing/syncthing/pull/10944
+### Features
+* feat(api): magic token authentication from `syncthing browse` by @tbodt in https://github.com/syncthing/syncthing/pull/10810
+* feat: add max size config to trashcan and simple versioner (fixes #9581) by @calmh in https://github.com/syncthing/syncthing/pull/10930
 ### Other
-* build(deps): update dependencies by @calmh in https://github.com/syncthing/syncthing/pull/10917
-* chore(protocol): add protovalidate validation of incoming messages, reasonable limits by @calmh in https://github.com/syncthing/syncthing/pull/10838
+* refactor(discover): simplify cache handling by moving to the cachedFinder by @calmh in https://github.com/syncthing/syncthing/pull/10956
+* chore(gui): remove empty translation files by @acolomb in https://github.com/syncthing/syncthing/pull/10959
+* build: add hash references to actions where it was missing by @calmh in https://github.com/syncthing/syncthing/pull/10962
+* build(deps): bump the dependencies group with 11 updates by @dependabot[bot] in https://github.com/syncthing/syncthing/pull/10963
+* build(deps): bump the actions group across 1 directory with 15 updates by @dependabot[bot] in https://github.com/syncthing/syncthing/pull/10964
+* build(deps): bump the dependencies group with 2 updates by @dependabot[bot] in https://github.com/syncthing/syncthing/pull/10973
+* build(deps): bump actions/setup-go from 7.0.0 to 7.1.0 in the actions group by @dependabot[bot] in https://github.com/syncthing/syncthing/pull/10974
 
-**Full Changelog**: https://github.com/syncthing/syncthing/compare/v2.1.6...v2.1.7
+**Full Changelog**: https://github.com/syncthing/syncthing/compare/v2.1.7...v2.2.0

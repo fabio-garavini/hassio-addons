@@ -1,5 +1,5 @@
 
-FROM ghcr.io/linuxserver/syncthing:v2.1.7-ls239
+FROM ghcr.io/linuxserver/syncthing:v2.2.0-ls240
 
 COPY .common/addon-config /
 
