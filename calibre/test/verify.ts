@@ -47,7 +47,8 @@ function exec(args: string[], capture = false): string {
 }
 
 async function waitFor(args: string[]): Promise<void> {
-  for (let attempt = 0; attempt < 60; attempt++) {
+  // Calibre can take several minutes to start with an existing configuration.
+  for (let attempt = 0; attempt < 180; attempt++) {
     const result = spawnSync('docker', ['compose', '-f', composeFile, 'exec', '-T', service, ...args], { stdio: 'ignore' });
     if (result.error) throw result.error;
     if (result.status === 0) return;
