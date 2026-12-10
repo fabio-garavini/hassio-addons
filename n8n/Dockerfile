@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-ARG BUILD_VERSION=3.5.5-ha48
+ARG BUILD_VERSION=3.5.5-ha49
 
 FROM ghcr.io/n8n-io/runners:${BUILD_VERSION%-ha*} AS runner
 
@@ -13,8 +13,6 @@ ENV \
     N8N_EDITION="community" \
     N8N_USER_FOLDER="/config" \
     DB_SQLITE_POOL_SIZE=2 \
-    #Migrate `~/.n8n/binaryData` to `~/.n8n/storage`. Will become the default in v3
-    N8N_MIGRATE_FS_STORAGE_PATH=true \  
     N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true \
     N8N_BLOCK_ENV_ACCESS_IN_NODE=false \
     N8N_DIAGNOSTICS_ENABLED=false \
