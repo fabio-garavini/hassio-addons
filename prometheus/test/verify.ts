@@ -74,12 +74,16 @@ function oneSample(data: QueryData): QuerySample {
   return data.result[0];
 }
 
-assert(exec(['prometheus', '--version'], true).includes('version 3.16.0'));
-assert(exec(['promtool', '--version'], true).includes('version 3.16.0'));
+const appInfo = fs.readFileSync(new URL('../app_info.yaml', import.meta.url), 'utf8');
+const expectedVersion = /^  current_version:\s*v?(\S+)\s*$/m.exec(appInfo)?.[1];
+assert(expectedVersion, 'Prometheus source.current_version is missing from app_info.yaml');
+
+assert(exec(['prometheus', '--version'], true).includes(`version ${expectedVersion}`));
+assert(exec(['promtool', '--version'], true).includes(`version ${expectedVersion}`));
 exec(['promtool', 'check', 'config', '/etc/prometheus/prometheus.yml']);
 assert(exec(['wget', '-q', '-O', '-', 'http://127.0.0.1:9090/-/ready'], true).includes('Prometheus Server is Ready'));
 const build = api<{ version: string }>('/api/v1/status/buildinfo');
-assert.strictEqual(build.version, '3.16.0');
+assert.strictEqual(build.version, expectedVersion);
 const runtimeConfig = api<{ yaml: string }>('/api/v1/status/config');
 assert(runtimeConfig.yaml.includes('job_name: prometheus'));
 assert(runtimeConfig.yaml.includes('scrape_interval: 1s'));
