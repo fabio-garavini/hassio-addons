@@ -41,6 +41,7 @@ Follow these steps to install Paperless-ngx in Home Assistant:
 | `Paperless URL`               | No       | -       | Full URL (e.g., `http://paperless.example.com:8000`). Required for reverse proxies. |
 | `Allowed hosts`               | No       | `[]`    | Additional hostnames or IP addresses allowed to access Paperless. The app and `Paperless URL` hostnames are allowed automatically. |
 | `Secret key`        | No       | Auto-generated | Secret key for session security. **Change this if exposed to the internet!** Generate via `openssl rand -hex 32`. |
+| `Secure cookies`    | No       | `false` | Only send session, CSRF, and language cookies over HTTPS. Enable this only when all browser access uses HTTPS. You may need to log in again after changing it. |
 | `Consumer file polling`    | No      | -       | If paperless won't find documents added to your consume folder, it might not be able to automatically detect filesystem changes. In that case, specify a polling interval in seconds here, which will then cause paperless to periodically check your consumption directory for changes.                                          |
 
 ---
