@@ -1,5 +1,5 @@
 name: Grimoire
-version: 1.6.0-ha12
+version: 1.6.1-ha13
 breaking_versions:
   - 1.6.0-ha12
 slug: grimoire
