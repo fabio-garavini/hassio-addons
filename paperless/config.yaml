@@ -1,5 +1,5 @@
 name: Paperless
-version: 3.5.1-ha12
+version: 3.6.0-ha13
 slug: paperless
 description: Document management system that transforms your physical documents
   into a searchable online archive
@@ -134,6 +134,7 @@ schema:
   PAPERLESS_OCR_LANGUAGE: str?
   PAPERLESS_OCR_LANGUAGES: str?
   PAPERLESS_SECRET_KEY: password
+  PAPERLESS_COOKIE_SECURE: bool?
   PAPERLESS_CONSUMER_POLLING: int(0,)?
   PAPERLESS_TRUSTED_PROXIES: str?
   PAPERLESS_CONSUMPTION_DIR: str
