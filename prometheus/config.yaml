@@ -1,5 +1,7 @@
 name: Prometheus
-version: 3.16.0-ha3
+version: 3.17.0-ha4
+breaking_versions:
+  - 3.17.0-ha4
 slug: prometheus
 description: Prometheus monitoring system
 url: https://prometheus.io
