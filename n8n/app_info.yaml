@@ -5,7 +5,7 @@ source:
   version_template: regex:^n8n(?:@|%40)(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
-  build: 52
+  build: 53
   image: ghcr.io/fabio-garavini/hassio-n8n
 build:
   image: ghcr.io/n8n-io/n8n
