@@ -1,3 +1,9 @@
+# 1.7.23-ha6
+
+- Generate and persist a unique boot key and session secret for each installation.
+- Add an optional boot-key override for unattended setup.
+- Add first-run documentation and configuration translations.
+
 ## What's Changed
 
 ### New features

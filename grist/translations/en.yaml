@@ -1,0 +1,36 @@
+configuration:
+  ssl:
+    name: SSL
+    description: Serve the Web UI over HTTPS.
+  certfile:
+    name: SSL Certificate File
+    description: Certificate file in `/ssl/`, used before the automatically generated self-signed certificate.
+  keyfile:
+    name: SSL Private Key File
+    description: Private key file in `/ssl/`, used with the configured certificate.
+  GRIST_BOOT_KEY:
+    name: Boot Key
+    description: Setup key for the first-run administrator gate. Leave unset to generate and persist a unique key automatically.
+  GRIST_SESSION_SECRET:
+    name: Session Secret
+    description: Secret used to sign user sessions. A unique value is generated automatically when set to `invent-a-secret-here`.
+  GRIST_DEFAULT_EMAIL:
+    name: Administrator Email
+    description: Email address for the initial administrator account.
+  APP_HOME_URL:
+    name: Home URL
+    description: Public base URL for the Grist application.
+  APP_DOC_URL:
+    name: Document URL
+    description: Public URL used for document links and sharing.
+  GRIST_SINGLE_ORG:
+    name: Single Organization Domain
+    description: Restrict this installation to one organization domain.
+  GRIST_ANON_PLAYGROUND:
+    name: Anonymous Playground
+    description: Allow visitors to try documents without signing in.
+  GRIST_FORCE_LOGIN:
+    name: Require Login
+    description: Require visitors to sign in before accessing documents.
+network:
+  8080/tcp: Web UI
