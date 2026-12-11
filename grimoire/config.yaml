@@ -1,5 +1,7 @@
 name: Grimoire
 version: 1.6.0-ha12
+breaking_versions:
+  - 1.6.0-ha12
 slug: grimoire
 description: Bookmark manager for the wizards 🧙
 url: https://github.com/goniszewski/grimoire
