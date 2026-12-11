@@ -3,7 +3,7 @@
   "ssl": true,
   "certfile": "fullchain.pem",
   "keyfile": "privkey.pem",
-  "DB_STORAGE_TYPE": "SSD",
+  "DB_STORAGE_TYPE": "HDD",
   "MACHINE_LEARNING_MODEL_TTL": 300,
   "MACHINE_LEARNING_WORKER_TIMEOUT": 300,
   "IMMICH_TRUSTED_PROXIES": "172.30.32.0/23",
@@ -12,5 +12,6 @@
   "PUID": 0,
   "PGID": 0,
   "APPLY_PERMISSIONS": false,
-  "restore_backup": false
+  "restore_backup": false,
+  "env_vars": []
 }

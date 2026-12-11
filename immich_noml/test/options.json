@@ -3,14 +3,13 @@
   "ssl": true,
   "certfile": "fullchain.pem",
   "keyfile": "privkey.pem",
-  "DB_STORAGE_TYPE": "SSD",
-  "MACHINE_LEARNING_MODEL_TTL": 300,
-  "MACHINE_LEARNING_WORKER_TIMEOUT": 300,
+  "DB_STORAGE_TYPE": "HDD",
   "IMMICH_TRUSTED_PROXIES": "172.30.32.0/23",
   "storage_mounts": [],
   "IMMICH_MEDIA_LOCATION": "/media/immich",
   "PUID": 0,
   "PGID": 0,
   "APPLY_PERMISSIONS": false,
-  "restore_backup": false
+  "restore_backup": false,
+  "env_vars": []
 }

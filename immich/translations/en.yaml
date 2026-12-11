@@ -28,7 +28,7 @@ configuration:
   DB_STORAGE_TYPE:
     name: Storage Type
     description: >-
-      Type of storage used by Home Assistant.
+      Storage type used for the PostgreSQL database (SSD or HDD).
   MACHINE_LEARNING_WORKERS:
     name: Machine Learning Workers
     description: >-
@@ -94,19 +94,43 @@ configuration:
   IMMICH_MEDIA_LOCATION:
     name: Media Location
     description: >-
-      Location of the Immich Media folder must be a path under '/media/' or `/share/` (default `/media/immich`). READ THE DOCUMENTATION before messing with your media library
+      Media folder under `/media/`, `/share/`, `/mnt/`, or `/config/library` (default `/media/immich`). Read the documentation before changing an existing library.
   IMMICH_PROCESS_INVALID_IMAGES:
-    name: Thumbnail processes invalid images
+    name: Process Invalid Images
     description: >-
       When true, generate thumbnails for invalid images
   storage_mounts:
     name: Storage Mounts
     description: >-
-      List of local, smb and nfs storgae to be mounted inside the app. Checkout the documentation
+      Local, SMB, or NFS storage mounted inside the app. See the documentation.
+    fields:
+      path:
+        name: Mount Path
+      type:
+        name: Storage Type
+      mount:
+        name: Mount Command
+      options:
+        name: Mount Options
+      auto_format:
+        name: Auto Format
+      erase:
+        name: Erase Disk
+      username:
+        name: Username
+      password:
+        name: Password
   clean_redis:
     name: Clean Redis cache
     description: >-
-      This will always start Redis with a clean new db.Use only if you are facing problems that needs cleaning Redis
+      Start Redis with an empty database. Use only when cache corruption requires it.
+  env_vars:
+    name: Advanced Environment Variables
+    fields:
+      key:
+        name: Variable Name
+      value:
+        name: Value
   APPLY_PERMISSIONS:
     name: Apply permissions
     description: >-
@@ -121,7 +145,7 @@ configuration:
       Enable this only for manually restoring a backup dump from Immich! After the restore this must be kept to false
       Only works if also Restore backup is enabled
 network:
-  8080/tcp: Immich
+  8080/tcp: Web UI and API
   3003/tcp: Machine Learning
-  5432/tcp: PostgreSQL DB
-  6379/tcp: Redis DB
+  5432/tcp: Database
+  6379/tcp: Redis
