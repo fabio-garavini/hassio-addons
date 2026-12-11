@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-ARG BUILD_VERSION=3.5.6-ha52
+ARG BUILD_VERSION=3.5.6-ha53
 
 FROM ghcr.io/n8n-io/runners:${BUILD_VERSION%-ha*} AS runner
 
@@ -29,7 +29,7 @@ ENV \
 USER root
 
 # renovate: datasource=repology depName=alpine_3_22/apk-tools-static versioning=loose
-ARG APK_TOOLS_VERSION=2.14.13-r0
+ARG APK_TOOLS_VERSION=2.14.14-r0
 ARG ALPINE_VERSION=v3.22
 
 # hadolint global ignore=DL4001

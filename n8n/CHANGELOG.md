@@ -3,6 +3,7 @@
 
 ## App packaging changes
 
+- Updated `apk-tools-static` to 2.14.14-r0.
 - Updated the task runner launcher to 1.6.2, which uses Go 1.27.5.
 
 ## [3.5.6](https://github.com/n8n-io/n8n/compare/n8n@3.5.5...n8n@3.5.6) (2026-12-10)
