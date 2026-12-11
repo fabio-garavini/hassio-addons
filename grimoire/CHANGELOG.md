@@ -1,21 +1,40 @@
+## Before you upgrade
+
+- The one-command installer now requires `gpg` and a signed release. On macOS, install it first with `brew install gnupg`.
+- Installed daemons no longer trust the dev-server origins (`localhost:8080`, `localhost:5173`). If you rely on one, add it to `CORS_ORIGINS`.
+- If several devices share a backup folder, upgrade all of them. An older version still prunes the whole folder.
+- Backup schedules that run more often than hourly, or never, are replaced by a daily run at 03:00 and reported as an error.
+- API clients: date-time filters must include `Z` or a UTC offset. Date-only values still work.
+
 ## Added
 
-- Save pages from your phone’s Share menu. Use the Apple Shortcut on iPhone or iPad, or install the Grimoire web app on Android and choose **Save bookmark** after reviewing the shared link. Setup is under **Settings → Save from your phone**.
+- Requesty is available as an AI provider under **Settings → AI**.
+- Backup snapshots show which device made them, in Settings and in `grimoire backup list`.
 
 ## Changed
 
-- Suspected duplicate bookmarks now go to the Review Queue. Each suggestion shows which URL Grimoire will keep and which it will move to Trash. If you have used embeddings, you can review past automatic removals in the Timeline and restore bookmarks that are still in Trash.
-- Filtering by a category now includes its subcategories in the library, search, export, the API, and MCP.
-- The library’s initial download is smaller. Screens such as Settings and the Review Queue load when you open them. Bookmark favicons use local media or a generated letter icon instead of contacting external sites.
+- Scheduled-backup retention only deletes scheduled snapshots made by this device. Manual snapshots, encrypted packages and other devices' snapshots are kept.
+- Restoring a backup keeps this device's backup destination, schedule and S3 settings.
+- `<DATA_DIR>/.env` is now read at startup, and `config.json` stores only the settings you changed.
+- Encrypted packages and S3 uploads leave out media above 512 MiB and say so. The database is always included.
 
 ## Fixed
 
-- The command palette shows the results returned by the daemon. Keyword search prioritizes titles and highlights matches in summaries, tags, or page content when those fields contain the match.
-- The MCP `list_bookmarks` category filter accepts category IDs.
-- The native installer works with macOS’s built-in Bash 3.2. The installer and CLI updater can verify signed downloads using Grimoire’s published signing key without changing your personal GnuPG keyring. If the `v1.4.0` CLI cannot verify the upgrade, use the updated `install.sh --upgrade` or import the official `grimoire-release-key.asc` before retrying.
-- Saved webpage titles and authors preserve apostrophes and decode HTML entities. Pages with a supported declared encoding are decoded before Grimoire extracts their text.
-- Android share capture preserves punctuation in the shared URL.
+- Backups, restores and upgrades fail more safely: a failed S3 upload is reported, backups can't overlap, restore no longer permanently deletes newer media, and a failed upgrade restores the previous install.
+- Migrating from v0.5 no longer restores trashed bookmarks on a second run, and keeps original update times.
+- Saving and processing pages no longer hangs on stalled servers, and retries no longer overwrite stored summaries or descriptions.
+- Many fixes to errors, keyboard access and dialogs across the library, Trash, Archive, tags, import and Settings.
+
+## Performance
+
+- Search-index updates are much faster on large libraries, and old finished jobs are pruned.
+- Large imports, large page conversion and the initial page load are faster.
 
 ## Security
 
-- The daemon rejects requests addressed to unknown hostnames to protect the local library against DNS rebinding. If you use a custom hostname, such as a Tailscale Serve address, add it to `ALLOWED_HOSTS` or configure its exact browser origin in `CORS_ORIGINS`.
+- App Lock now protects every page.
+- Restoring a backup no longer revives revoked or rotated integration tokens.
+- URL query strings and fragments are removed from logs, and CSV export no longer allows formula injection.
+- The OpenAI key saved in Settings is never sent to another embedding host.
+
+See [CHANGELOG.md](https://github.com/goniszewski/grimoire/blob/v1.6.0/CHANGELOG.md) for the full list.
