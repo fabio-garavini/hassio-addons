@@ -3,6 +3,22 @@
 
 set -e
 
+if [ -z "${GRIST_BOOT_KEY:-}" ]; then
+  if [ ! -s /persist/boot_key ]; then
+    openssl rand -hex 32 > /persist/boot_key
+    chmod 600 /persist/boot_key
+  fi
+  export GRIST_BOOT_KEY="$(cat /persist/boot_key)"
+fi
+
+if [ -z "${GRIST_SESSION_SECRET:-}" ] || [ "${GRIST_SESSION_SECRET}" = "invent-a-secret-here" ]; then
+  if [ ! -s /persist/session_secret ]; then
+    openssl rand -hex 32 > /persist/session_secret
+    chmod 600 /persist/session_secret
+  fi
+  export GRIST_SESSION_SECRET="$(cat /persist/session_secret)"
+fi
+
 cd /grist || exit 1
 
 exec ./sandbox/docker_entrypoint.sh node ./sandbox/supervisor.mjs

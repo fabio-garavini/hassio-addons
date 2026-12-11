@@ -1,5 +1,5 @@
 name: Grist
-version: 1.7.23-ha5
+version: 1.7.23-ha6
 slug: grist
 description: A modern, open-source spreadsheet software that goes beyond the grid
 url: https://www.getgrist.com
@@ -21,6 +21,7 @@ schema:
   ssl: bool
   certfile: str?
   keyfile: str?
+  GRIST_BOOT_KEY: password?
   GRIST_SESSION_SECRET: str
   GRIST_DEFAULT_EMAIL: str
   APP_HOME_URL: str?
