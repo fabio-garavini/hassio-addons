@@ -70,6 +70,10 @@ configuration:
     name: Secret key
     description: >-
       Paperless uses this to make session tokens. If you expose paperless on the internet, you need to change this, since the default secret is well known
+  PAPERLESS_COOKIE_SECURE:
+    name: Secure cookies
+    description: >-
+      Only send session, CSRF, and language cookies over HTTPS. Enable this when Paperless is accessed exclusively over HTTPS. You may need to log in again after changing it.
   PAPERLESS_CONSUMER_POLLING:
     name: Consumer file polling
     description: >-

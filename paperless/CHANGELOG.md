@@ -2,6 +2,7 @@
 
 ### Features / Enhancements
 
+- Home Assistant app: added the optional **Secure cookies** setting for HTTPS-only access. It remains disabled by default for compatibility with HTTP and reverse-proxy setups.
 - Feature: Croatian translation @ivanzeljko ([#14963](https://github.com/paperless-ngx/paperless-ngx/pull/14963))
 - Enhancement: updated private tags UX @shamoon ([#14870](https://github.com/paperless-ngx/paperless-ngx/pull/14870))
 - Feature: add PAPERLESS\_COOKIE\_SECURE to mark session, CSRF and language cookies Secure @stumpylog ([#14886](https://github.com/paperless-ngx/paperless-ngx/pull/14886))
