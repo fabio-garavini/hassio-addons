@@ -1,4 +1,4 @@
-FROM prom/prometheus:v3.16.0
+FROM prom/prometheus:v3.17.0
 
 # hadolint ignore=DL3002,DL3066
 USER root
