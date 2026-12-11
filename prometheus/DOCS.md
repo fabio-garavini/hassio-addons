@@ -16,6 +16,19 @@
 
 You can find more information on the [prometheus docs](https://prometheus.io/docs/prometheus/latest/configuration/configuration)
 
+## Upgrading to Prometheus 3.17.0
+
+Upgrade promptly to receive the Go, dependency, and UI security fixes. Review your Prometheus configuration before installing this version:
+
+- Kubernetes service discovery again populates `__meta_kubernetes_service_loadbalancer_ip` only from `spec.loadBalancerIP`. Use the new `__meta_kubernetes_service_loadbalancer_ips` label for the addresses from `status.loadBalancer.ingress`. The old label is deprecated and will be removed in Prometheus 4.0.
+- Replace the deprecated `otlp-deltatocumulative` feature flag with `otlp-native-delta-ingestion`.
+- Remove empty data label selectors from the experimental PromQL `info` function. Use `info(v)` instead of `info(v, {})`.
+- Static `replacement` values for `target_label: __type__` must now contain a known OpenMetrics metric type.
+- Alerting rules and groups can no longer set the reserved `__type__` and `__unit__` schema labels. Prometheus removes them from `Alert.Labels`, `ALERTS`, and `ALERTS_FOR_STATE`.
+- If you enable `metadata-relabeling`, review existing `metric_relabel_configs` that use `__type__`, `__unit__`, or `__help__` as temporary labels. Those labels now expose and modify metric metadata.
+
+See the [Prometheus 3.17.0 release notes](https://github.com/prometheus/prometheus/releases/tag/v3.17.0) for the complete list of changes.
+
 <!-- APP_AUTHOR_START -->
 <hr>
 <table>
