@@ -1,11 +1,11 @@
 source:
   type: docker
   repo: ghcr.io/mealie-recipes/mealie
-  current_version: v3.32.0
+  current_version: v3.33.0
   version_template: regex:^v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
-  build: 7
+  build: 8
   image: ghcr.io/fabio-garavini/hassio-mealie
 build:
   image: ghcr.io/mealie-recipes/mealie
