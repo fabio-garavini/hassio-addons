@@ -36,11 +36,11 @@ services:
       retries: 10
 
   immich_frame-amd64:
-    image: ghcr.io/fabio-garavini/hassio-immich-frame:${VERSION:-latest}-amd64
+    image: ghcr.io/fabio-garavini/hassio-immich-frame:${VERSION:-latest}-${BUILD_ARCH:-amd64}
     build:
       context: ..
       args:
-        BUILD_ARCH: amd64
+        BUILD_ARCH: ${BUILD_ARCH:-amd64}
         BUILD_VERSION: ${VERSION:-latest}
     container_name: immich_frame-generation
     depends_on:

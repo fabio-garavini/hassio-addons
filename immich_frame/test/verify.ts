@@ -64,6 +64,7 @@ function requiredEnv(name: string): string {
 
 const composeFile = requiredEnv('APP_COMPOSE_FILE');
 const service = requiredEnv('APP_SERVICE');
+process.env.BUILD_ARCH = service.endsWith('-aarch64') ? 'aarch64' : 'amd64';
 const stateDir = requiredEnv('TEST_STATE_DIR');
 fs.mkdirSync(stateDir, { recursive: true });
 const immichApiKey = 'hkQkAy8A1RV8jt9bfZUMdVRHyyYC0NnlzyFwamH4kPo';
