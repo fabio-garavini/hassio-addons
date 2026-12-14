@@ -1,4 +1,6 @@
 {
+  "IMMICHFRAME_ADMIN_PASSWORD": "ci-admin-password",
+  "IMMICHFRAME_CONFIG_SOURCE": "database",
   "ssl": false,
   "certfile": "fullchain.pem",
   "keyfile": "privkey.pem",

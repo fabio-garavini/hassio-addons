@@ -15,7 +15,6 @@ services:
       - 8080:8080
     environment:
       TZ: Etc/UTC
-      IMMICHFRAME_ADMIN_PASSWORD: ci-admin-password
     volumes:
       - data:/data
       - app-config:/app/config

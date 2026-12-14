@@ -1,0 +1,11 @@
+configuration:
+  IMMICHFRAME_ADMIN_PASSWORD:
+    name: Admin Password
+    description: >-
+      Password for the `/admin` interface. Leave empty to generate a random password and save it here automatically. Changing it requires a restart and overrides the password stored in ImmichFrame's database.
+  IMMICHFRAME_CONFIG_SOURCE:
+    name: Configuration Source
+    description: >-
+      Use `database` to manage settings in the admin UI. Use `file` to apply these Home Assistant options on every restart and disable the admin UI.
+network:
+  8080/tcp: Web UI

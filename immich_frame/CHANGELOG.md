@@ -1,3 +1,11 @@
+# 1.0.40.0-ha5
+
+## App configuration
+
+- Added **Admin Password** support through `IMMICHFRAME_ADMIN_PASSWORD`. When left empty, a random password is generated and saved in the app configuration so `/admin` is accessible on existing installations.
+- Added **Configuration Source** with `database` and `file` modes. Database mode enables the admin UI. File mode applies Home Assistant options on restart.
+- Filtered Home Assistant-only options out of `Settings.json` and added upgrade documentation.
+
 # 📦 ImmichFrame Release v1.0.40.0 – November 16, 2026
 
 <!-- Release notes generated using configuration in .github/release.yml at v1.0.40.0 -->

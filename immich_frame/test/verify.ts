@@ -105,6 +105,11 @@ exec(['test', '-s', '/app/ImmichFrame.Core.dll']);
 exec(['test', '-s', '/app/ImmichFrame.WebApi.dll']);
 assert(!exec(['ldd', '/app/libe_sqlite3.so'], { capture: true }).includes('not found'));
 exec(['test', '-s', '/app/config/immichframe.db']);
+exec(['bash', '-c', 'pid="$(pgrep -x dotnet)"; tr "\\0" "\\n" < "/proc/${pid}/environ" | grep -Fxq "IMMICHFRAME_ADMIN_PASSWORD=ci-admin-password" && tr "\\0" "\\n" < "/proc/${pid}/environ" | grep -Fxq "IMMICHFRAME_CONFIG_SOURCE=database"']);
+const settingsKeys = JSON.parse(exec(['jq', '-c', 'keys', '/app/config/Settings.json'], { capture: true })) as string[];
+for (const key of ['IMMICHFRAME_ADMIN_PASSWORD', 'IMMICHFRAME_CONFIG_SOURCE', 'ssl', 'certfile', 'keyfile']) {
+  assert(!settingsKeys.includes(key), `${key} leaked into ImmichFrame's Settings.json`);
+}
 exec(['nginx', '-t']);
 assert.strictEqual(exec(['curl', '-fsS', 'http://127.0.0.1:80/api/Config/Version'], { capture: true }), '1.0.40.0');
 assert.strictEqual(frameApi<{ state: string }>('/api/Admin/Status').state, 'login');

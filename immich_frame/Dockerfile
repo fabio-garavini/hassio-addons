@@ -2,7 +2,7 @@
 
 FROM ghcr.io/immichframe/immichframe:v1.0.40.0
 
-ARG BUILD_VERSION=1.0.40.0-ha4
+ARG BUILD_VERSION=1.0.40.0-ha5
 
 # Container Environment variables
 ENV \

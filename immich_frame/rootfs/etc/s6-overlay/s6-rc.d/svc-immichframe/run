@@ -1,4 +1,4 @@
-#!/command/with-contenv bash
+#!/command/with-contenv bashio
 # shellcheck shell=bash
 
 set -e
@@ -6,9 +6,22 @@ set -e
 OPTIONS_SOURCE=/data/options.json
 SETTINGS="/app/config/Settings.json"
 
+admin_password="$(jq -r '.IMMICHFRAME_ADMIN_PASSWORD // empty' "${OPTIONS_SOURCE}")"
+if [[ -z "${admin_password}" ]]; then
+    admin_password="$(openssl rand -hex 24)"
+    if ! bashio::app.option 'IMMICHFRAME_ADMIN_PASSWORD' "${admin_password}"; then
+        bashio::log.error '[svc-immichframe] Could not save the generated admin password in the app configuration'
+        exit 1
+    fi
+    bashio::log.warning '[svc-immichframe] Generated an admin password. You can view or replace it in the app Configuration tab.'
+fi
+export IMMICHFRAME_ADMIN_PASSWORD="${admin_password}"
+export IMMICHFRAME_CONFIG_SOURCE="$(jq -r '.IMMICHFRAME_CONFIG_SOURCE // "database"' "${OPTIONS_SOURCE}")"
+
 [[ ! -d "/app/config" ]] && mkdir -p /app/config
 
-jq -s '.[0] * .[1]' /defaults/Settings.json "$OPTIONS_SOURCE" > "$SETTINGS"
+jq -s '.[0] * (.[1] | del(.IMMICHFRAME_ADMIN_PASSWORD, .IMMICHFRAME_CONFIG_SOURCE, .ssl, .certfile, .keyfile))' \
+    /defaults/Settings.json "${OPTIONS_SOURCE}" > "${SETTINGS}"
 
 cd /app || exit 1
 
