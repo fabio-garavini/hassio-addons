@@ -7,5 +7,110 @@ configuration:
     name: Configuration Source
     description: >-
       Use `database` to manage settings in the admin UI. Use `file` to apply these Home Assistant options on every restart and disable the admin UI.
+  ssl:
+    name: SSL
+    description: Enable HTTPS for the direct Web UI.
+  certfile:
+    name: SSL Certificate File
+    description: Certificate file in `/ssl` used for HTTPS.
+  keyfile:
+    name: SSL Private Key File
+    description: Private key file in `/ssl` used for HTTPS.
+  General:
+    name: General
+    fields:
+      AuthenticationSecret:
+        name: Client Authentication Secret
+      DownloadImages:
+        name: Download Images
+      RenewImagesDuration:
+        name: Image Cache Renewal Days
+      Webcalendars:
+        name: Webcalendars
+      RefreshAlbumPeopleInterval:
+        name: Album and People Refresh Interval
+      PhotoDateFormat:
+        name: Photo Date Format
+      ImageLocationFormat:
+        name: Image Location Format
+      WeatherApiKey:
+        name: OpenWeatherMap API Key
+      UnitSystem:
+        name: Unit System
+      WeatherLatLong:
+        name: Weather Coordinates
+      Language:
+        name: Language
+      Webhook:
+        name: Webhook URL
+      Interval:
+        name: Image Interval
+      TransitionDuration:
+        name: Transition Duration
+      ShowClock:
+        name: Show Clock
+      ClockFormat:
+        name: Clock Format
+      ClockDateFormat:
+        name: Clock Date Format
+      ShowProgressBar:
+        name: Show Progress Bar
+      ShowPhotoDate:
+        name: Show Photo Date
+      ShowImageDesc:
+        name: Show Image Description
+      ShowPeopleDesc:
+        name: Show People Description
+      ShowAlbumName:
+        name: Show Album Name
+      ShowImageLocation:
+        name: Show Image Location
+      PrimaryColor:
+        name: Primary Color
+      SecondaryColor:
+        name: Secondary Color
+      Style:
+        name: Background Style
+      BaseFontSize:
+        name: Base Font Size
+      ShowWeatherDescription:
+        name: Show Weather Description
+      WeatherIconUrl:
+        name: Weather Icon URL
+      ImageZoom:
+        name: Image Zoom
+      ImagePan:
+        name: Image Pan
+      ImageFill:
+        name: Image Fill
+      Layout:
+        name: Layout
+  Accounts:
+    name: Immich Accounts
+    fields:
+      ImmichServerUrl:
+        name: Immich Server URL
+      ApiKey:
+        name: Immich API Key
+      ImagesFromDate:
+        name: Images From Date
+      ShowMemories:
+        name: Show Memories
+      ShowFavorites:
+        name: Show Favorites
+      ShowArchived:
+        name: Show Archived Images
+      ImagesFromDays:
+        name: Images From Days
+      ImagesUntilDate:
+        name: Images Until Date
+      Rating:
+        name: Minimum Rating
+      Albums:
+        name: Included Albums
+      ExcludedAlbums:
+        name: Excluded Albums
+      People:
+        name: Included People
 network:
   8080/tcp: Web UI

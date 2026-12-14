@@ -25,8 +25,56 @@ The admin UI exposes Immich API keys to authenticated administrators. Use HTTPS 
 
 | Configuration field | Default value | Description |
 | --- | --- | --- |
-| Configuration Source | `database` | Manage settings in the admin UI. Home Assistant options are imported only on the first startup. |
 | Admin Password | Randomly generated | Password for `/admin`. Restart after changing it. |
+| Configuration Source | `database` | Manage settings in the admin UI. Home Assistant options are imported only on the first startup. |
+| SSL | `false` | Serve the direct Web UI over HTTP. Enable this for HTTPS. |
+| SSL Certificate File | `fullchain.pem` | Certificate file in `/ssl` used when SSL is enabled. |
+| SSL Private Key File | `privkey.pem` | Private key file in `/ssl` used when SSL is enabled. |
+| Client Authentication Secret | None | Bearer token required on every client when set. |
+| Download Images | `false` | Cache images on the server instead of reading them only on demand. |
+| Image Cache Renewal Days | `30` | Number of days before downloaded images are refreshed. |
+| Webcalendars | `[]` | List of calendar URLs in iCalendar format. |
+| Album and People Refresh Interval | `12` | Hours between album and people refreshes. |
+| Photo Date Format | `MM/dd/yyyy` | Format used for photo dates. |
+| Image Location Format | `City,State,Country` | Fields used for image location captions. |
+| OpenWeatherMap API Key | `""` | API key used for weather information. |
+| Unit System | `metric` | Units used for weather information. |
+| Weather Coordinates | `40.730610,-73.935242` | Latitude and longitude used for weather information. |
+| Language | `en` | Language used for weather descriptions. |
+| Webhook URL | None | URL that receives event notifications. |
+| Image Interval | `45` | Seconds each image is displayed. |
+| Transition Duration | `2` | Seconds used for image transitions. |
+| Show Clock | `true` | Display the current time. |
+| Clock Format | `hh:mm` | Format used for the clock. |
+| Clock Date Format | `eee, MMM d` | Format used for the clock date. |
+| Show Progress Bar | `true` | Display slideshow progress. |
+| Show Photo Date | `true` | Display the photo date. |
+| Show Image Description | `true` | Display the image description. |
+| Show People Description | `true` | Display people assigned to the image. |
+| Show Album Name | `true` | Display the album name. |
+| Show Image Location | `true` | Display the image location. |
+| Primary Color | `#f5deb3` | Primary color used by the interface. |
+| Secondary Color | `#000000` | Secondary color used by solid and transition styles. |
+| Background Style | `none` | Background style for the clock and metadata. |
+| Base Font Size | `17px` | Base font size for the interface. |
+| Show Weather Description | `true` | Display the current weather description. |
+| Weather Icon URL | `https://openweathermap.org/img/wn/{IconId}.png` | URL template used for weather icons. |
+| Image Zoom | `true` | Gently zoom images during the slideshow. |
+| Image Pan | `false` | Pan randomly across images. |
+| Image Fill | `false` | Crop images to fill the display while preserving aspect ratio. |
+| Layout | `splitview` | Show two portrait images next to each other when possible. |
+| Immich Server URL | `http://3b88f413-immich:2283` | Immich server used by the default account. |
+| Immich API Key | None | API key used to read Immich content. Set this for your server. |
+| Images From Date | None | Show only images created after this date. |
+| Show Memories | `false` | Include Immich memories. |
+| Show Favorites | `false` | Include favorite images. |
+| Show Archived Images | `false` | Include archived images. |
+| Images From Days | None | Show images from this many recent days. |
+| Images Until Date | None | Show only images created before this date. |
+| Minimum Rating | None | Minimum star rating required for images. |
+| Included Albums | `[]` | Album UUIDs included in the slideshow. |
+| Excluded Albums | `[]` | Album UUIDs excluded from the slideshow. |
+| Included People | `[]` | People UUIDs included in the slideshow. |
 
 ### Database
 

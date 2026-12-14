@@ -1,0 +1,4 @@
+FROM alpine:3.22
+
+COPY options.json /fixtures/immich-frame-options.json
+COPY immich-options.json /fixtures/immich-options.json

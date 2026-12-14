@@ -1,4 +1,4 @@
-# 1.0.40.0-ha5
+# 1.0.40.0-ha6
 
 ## App configuration
 
