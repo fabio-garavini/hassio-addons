@@ -1,0 +1,68 @@
+name: immich_frame-generation
+services:
+  seed:
+    build:
+      context: .
+      dockerfile: Dockerfile.seed
+    command:
+      - /bin/sh
+      - -c
+      - if [ ! -f /frame-data/options.json ]; then cp /fixtures/immich-frame-options.json /frame-data/options.json; fi && cp /fixtures/immich-options.json /immich-data/options.json
+    volumes:
+      - data:/frame-data
+      - immich-data:/immich-data
+
+  mock-supervisor:
+    build:
+      context: .
+      dockerfile: Dockerfile.seed
+    networks:
+      default:
+        aliases:
+          - supervisor
+    command:
+      - /bin/sh
+      - -c
+      - if [ ! -f /frame-data/.mock-initialized ]; then sed -i '/"IMMICHFRAME_ADMIN_PASSWORD"/d' /frame-data/options.json && touch /frame-data/.mock-initialized; fi && while true; do nc -l -p 80 -e /usr/local/bin/mock-supervisor.sh; done
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    volumes:
+      - data:/frame-data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/health || exit 1"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  immich_frame-amd64:
+    image: ghcr.io/fabio-garavini/hassio-immich-frame:${VERSION:-latest}-amd64
+    build:
+      context: ..
+      args:
+        BUILD_ARCH: amd64
+        BUILD_VERSION: ${VERSION:-latest}
+    container_name: immich_frame-generation
+    depends_on:
+      mock-supervisor:
+        condition: service_healthy
+    ports:
+      - 18080:8080
+    environment:
+      TZ: Etc/UTC
+    volumes:
+      - data:/data
+      - app-config:/app/config
+      - ssl:/ssl
+    healthcheck:
+      test: ["CMD-SHELL", "curl -kf http://localhost:8080 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  data:
+  app-config:
+  immich-data:
+  ssl:

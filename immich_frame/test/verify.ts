@@ -82,6 +82,72 @@ function exec(args: string[], { capture = false, target = service }: ExecOptions
   return compose(['exec', '-T', target, ...args], capture);
 }
 
+function composeFor(file: string, args: string[], capture = false): string {
+  const result = spawnSync('docker', ['compose', '-f', file, ...args], {
+    encoding: 'utf8',
+    stdio: capture ? ['ignore', 'pipe', 'inherit'] : 'inherit',
+  });
+  if (result.error) throw result.error;
+  assert.strictEqual(result.status, 0, `docker compose -f ${file} ${args.join(' ')} failed`);
+  return capture ? String(result.stdout).trim() : '';
+}
+
+function execFor(file: string, args: string[], { capture = false, target = service }: ExecOptions = {}): string {
+  return composeFor(file, ['exec', '-T', target, ...args], capture);
+}
+
+function startMode(file: string, withMockSupervisor = false): void {
+  composeFor(file, ['build', ...(withMockSupervisor ? ['seed', 'mock-supervisor'] : ['seed'])]);
+  composeFor(file, ['up', '-d', '--no-build', '--wait', '--wait-timeout', '240']);
+}
+
+async function verifyGeneratedPassword(): Promise<void> {
+  const file = fileURLToPath(new URL('docker-compose.generation.yml', import.meta.url));
+  try {
+    startMode(file, true);
+    const readPassword = () => execFor(file, [
+      'sed', '-n', 's/.*"IMMICHFRAME_ADMIN_PASSWORD"[[:space:]]*:[[:space:]]*"\\([0-9a-f]*\\)".*/\\1/p',
+      '/frame-data/options.json',
+    ], { capture: true, target: 'mock-supervisor' });
+    const generatedPassword = readPassword();
+    assert.match(generatedPassword, /^[0-9a-f]{48}$/, 'The generated admin password was not persisted');
+    assert.strictEqual((JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Admin/Status'], { capture: true })) as { state: string }).state, 'login');
+    assert(!composeFor(file, ['logs'], true).includes(generatedPassword), 'The generated admin password leaked into logs');
+
+    composeFor(file, ['restart']);
+    startMode(file, true);
+    assert.strictEqual(readPassword(), generatedPassword, 'The generated admin password changed after restart');
+    assert.strictEqual((JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Admin/Status'], { capture: true })) as { state: string }).state, 'login');
+    assert(!composeFor(file, ['logs'], true).includes(generatedPassword), 'The generated admin password leaked into restart logs');
+  } finally {
+    composeFor(file, ['down', '-v']);
+  }
+}
+
+async function verifyFileMode(): Promise<void> {
+  const file = fileURLToPath(new URL('docker-compose.file.yml', import.meta.url));
+  try {
+    startMode(file);
+    assert.strictEqual((JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Admin/Status'], { capture: true })) as { state: string }).state, 'file');
+    execFor(file, ['test', '!', '-f', '/app/config/immichframe.db']);
+    const original = JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Config'], { capture: true })) as ClientConfig;
+    assert.strictEqual(original.interval, 45);
+
+    composeFor(file, [
+      'run', '--rm', '--no-deps', 'seed', '/bin/sh', '-c',
+      'sed -i \'s/"Interval": 45/"Interval": 47/\' /frame-data/options.json',
+    ]);
+    composeFor(file, ['restart']);
+    startMode(file);
+    const updated = JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Config'], { capture: true })) as ClientConfig;
+    assert.strictEqual(updated.interval, 47, 'File-mode options did not apply after restart');
+    assert.strictEqual(execFor(file, ['jq', '-r', '.General.Interval', '/app/config/Settings.json'], { capture: true }), '47');
+    execFor(file, ['test', '!', '-f', '/app/config/immichframe.db']);
+  } finally {
+    composeFor(file, ['down', '-v']);
+  }
+}
+
 function frameApi<T>(path: string, { method = 'GET', body, admin = false }: ApiOptions = {}): T {
   const args = ['curl', '-fsS', '-X', method];
   if (admin) args.push('-H', 'Authorization: Bearer ci-admin-password');
@@ -194,5 +260,10 @@ assert(assets.some((asset) => asset.id === state.assetId), 'ImmichFrame did not 
 const assetInfo = frameApi<Asset>(`/api/Asset/${state.assetId}/AssetInfo`);
 assert.strictEqual(assetInfo.id, state.assetId);
 assert.strictEqual(assetInfo.originalFileName, 'immich-frame-ci.png');
+
+if (phase === 'initial') {
+  await verifyGeneratedPassword();
+  await verifyFileMode();
+}
 
 console.log(`Immich Frame ${phase} checks passed`);

@@ -90,11 +90,17 @@ Select `file` to keep managing settings through the Home Assistant Configuration
 
 In this mode ImmichFrame disables `/admin`, does not create a settings database, and treats the file as the only source of truth. An existing database is preserved but ignored. Invalid or unknown settings can prevent startup.
 
-See the [upstream configuration reference](https://immichframe.online/docs/getting-started/configuration) for all available slideshow and account options.
+See the [upstream configuration reference](https://github.com/immichFrame/ImmichFrame/blob/main/docs/docs/getting-started/configuration.md) for all available slideshow and account options.
 
 ## Storage and backups
 
-The app configuration directory is `/app/config`. It contains `Settings.json` and, in database mode, `immichframe.db`. It is included in Home Assistant app backups. Keep a backup before changing configuration modes or upgrading.
+The app configuration directory is `/app/config`. It contains `Settings.json` and, in database mode, `immichframe.db`. You can access these files through the app-specific configuration folder under `app_configs` with Samba, SSH, or a file editor. In file mode, you can edit `Settings.json` there and restart the app. In database mode, manage settings through `/admin` instead.
+
+The directory is included in Home Assistant app backups. Keep a backup before changing configuration modes or upgrading.
+
+## Test configuration
+
+The test fixture intentionally uses the dummy password `ci-admin-password` instead of triggering generation. Other tests mock the Supervisor API to verify generated-password persistence and log redaction, and select `file` to verify option changes after restart.
 
 <!-- APP_AUTHOR_START -->
 <hr>
