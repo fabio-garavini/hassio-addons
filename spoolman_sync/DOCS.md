@@ -32,6 +32,14 @@ which by default should be:
 http://3b88f413-spoolman-sync:3000
 ```
 
+## Upgrading to 2.3.4
+
+No configuration migration is required. This release improves printer discovery, Home Assistant state lookups, RFID assignments, filament estimates, and Ingress behavior.
+
+If you configure or rotate a Home Assistant webhook token, restart Spoolman Sync before relying on token enforcement. Existing tray automations continue to work until the app restarts.
+
+For supported official Bambu RFID spools, you can open the tray dialog and select **Use AMS est.** to copy the printer's remaining-weight estimate. This requires printer firmware that reports `remaining_weight_g`.
+
 <!-- APP_AUTHOR_START -->
 <hr>
 <table>

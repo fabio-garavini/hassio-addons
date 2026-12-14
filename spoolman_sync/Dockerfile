@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-FROM ghcr.io/gibz104/spoolmansync:2.3.1
+FROM ghcr.io/gibz104/spoolmansync:2.3.4
 
 ENV HA_MODE="external"
 
