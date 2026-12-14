@@ -1,4 +1,24 @@
 name: immich_frame-generation
+x-frame-common: &frame-common
+  container_name: immich_frame-generation
+  depends_on:
+    mock-supervisor:
+      condition: service_healthy
+  ports:
+    - 18080:8080
+  environment:
+    TZ: Etc/UTC
+  volumes:
+    - data:/data
+    - app-config:/app/config
+    - ssl:/ssl
+  healthcheck:
+    test: ["CMD-SHELL", "curl -kf http://localhost:8080 || exit 1"]
+    interval: 10s
+    timeout: 5s
+    retries: 5
+    start_period: 10s
+
 services:
   seed:
     build:
@@ -36,30 +56,26 @@ services:
       retries: 10
 
   immich_frame-amd64:
-    image: ghcr.io/fabio-garavini/hassio-immich-frame:${VERSION:-latest}-${BUILD_ARCH:-amd64}
+    <<: *frame-common
+    profiles:
+      - amd64
+    image: ghcr.io/fabio-garavini/hassio-immich-frame:${VERSION:-latest}-amd64
     build:
       context: ..
       args:
-        BUILD_ARCH: ${BUILD_ARCH:-amd64}
+        BUILD_ARCH: amd64
         BUILD_VERSION: ${VERSION:-latest}
-    container_name: immich_frame-generation
-    depends_on:
-      mock-supervisor:
-        condition: service_healthy
-    ports:
-      - 18080:8080
-    environment:
-      TZ: Etc/UTC
-    volumes:
-      - data:/data
-      - app-config:/app/config
-      - ssl:/ssl
-    healthcheck:
-      test: ["CMD-SHELL", "curl -kf http://localhost:8080 || exit 1"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 10s
+
+  immich_frame-aarch64:
+    <<: *frame-common
+    profiles:
+      - aarch64
+    image: ghcr.io/fabio-garavini/hassio-immich-frame:${VERSION:-latest}-aarch64
+    build:
+      context: ..
+      args:
+        BUILD_ARCH: aarch64
+        BUILD_VERSION: ${VERSION:-latest}
 
 volumes:
   data:

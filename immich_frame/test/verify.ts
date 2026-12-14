@@ -98,8 +98,9 @@ function execFor(file: string, args: string[], { capture = false, target = servi
 }
 
 function startMode(file: string, withMockSupervisor = false): void {
-  composeFor(file, ['build', ...(withMockSupervisor ? ['seed', 'mock-supervisor'] : ['seed'])]);
-  composeFor(file, ['up', '-d', '--no-build', '--wait', '--wait-timeout', '240']);
+  const profile = process.env.BUILD_ARCH ?? 'amd64';
+  composeFor(file, ['--profile', profile, 'build', ...(withMockSupervisor ? ['seed', 'mock-supervisor'] : ['seed'])]);
+  composeFor(file, ['--profile', profile, 'up', '-d', '--no-build', '--wait', '--wait-timeout', '240']);
 }
 
 async function verifyGeneratedPassword(): Promise<void> {
@@ -115,13 +116,13 @@ async function verifyGeneratedPassword(): Promise<void> {
     assert.strictEqual((JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Admin/Status'], { capture: true })) as { state: string }).state, 'login');
     assert(!composeFor(file, ['logs'], true).includes(generatedPassword), 'The generated admin password leaked into logs');
 
-    composeFor(file, ['restart']);
+    composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'restart']);
     startMode(file, true);
     assert.strictEqual(readPassword(), generatedPassword, 'The generated admin password changed after restart');
     assert.strictEqual((JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Admin/Status'], { capture: true })) as { state: string }).state, 'login');
     assert(!composeFor(file, ['logs'], true).includes(generatedPassword), 'The generated admin password leaked into restart logs');
   } finally {
-    composeFor(file, ['down', '-v']);
+    composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'down', '-v']);
   }
 }
 
@@ -138,14 +139,14 @@ async function verifyFileMode(): Promise<void> {
       'run', '--rm', '--no-deps', 'seed', '/bin/sh', '-c',
       'sed -i \'s/"Interval": 45/"Interval": 47/\' /frame-data/options.json',
     ]);
-    composeFor(file, ['restart']);
+    composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'restart']);
     startMode(file);
     const updated = JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Config'], { capture: true })) as ClientConfig;
     assert.strictEqual(updated.interval, 47, 'File-mode options did not apply after restart');
     assert.strictEqual(execFor(file, ['jq', '-r', '.General.Interval', '/app/config/Settings.json'], { capture: true }), '47');
     execFor(file, ['test', '!', '-f', '/app/config/immichframe.db']);
   } finally {
-    composeFor(file, ['down', '-v']);
+    composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'down', '-v']);
   }
 }
 
