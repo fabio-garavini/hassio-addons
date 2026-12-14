@@ -61,9 +61,13 @@ exec(['nginx', '-t']);
 exec(['pgrep', '-f', 'node index.js']);
 assert(/ffmpeg version/.test(exec(['ffmpeg', '-version'], true)));
 assert(/ffprobe version/.test(exec(['ffprobe', '-version'], true)));
+const appInfo = fs.readFileSync(new URL('../app_info.yaml', import.meta.url), 'utf8');
+const expectedVersion = /^  current_version:\s*(\S+)\s*$/m.exec(appInfo)?.[1];
+assert(expectedVersion, 'Audiobookshelf source.current_version is missing from app_info.yaml');
+
 const status = api<{ app: string; serverVersion: string; isInit: boolean }>('/status');
 assert.strictEqual(status.app, 'audiobookshelf');
-assert.strictEqual(status.serverVersion, '2.38.0');
+assert.strictEqual(status.serverVersion, expectedVersion);
 assert.deepStrictEqual(
   JSON.parse(exec(['curl', '-fsS', 'http://127.0.0.1/ping'], true)),
   { success: true },
