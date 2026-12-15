@@ -4,5 +4,3 @@ FROM alpine:${ALPINE_VERSION}
 
 COPY options.json /fixtures/immich-frame-options.json
 COPY immich-options.json /fixtures/immich-options.json
-COPY mock-supervisor.sh /usr/local/bin/mock-supervisor.sh
-RUN chmod +x /usr/local/bin/mock-supervisor.sh

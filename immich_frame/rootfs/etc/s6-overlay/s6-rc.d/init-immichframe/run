@@ -5,24 +5,19 @@ set -e
 
 OPTIONS_SOURCE=/data/options.json
 SETTINGS="/app/config/Settings.json"
+PASSWORD_FILE="${APP_DATA_DIR:-/data}/immichframe_admin_password"
 
-if [[ -z "${IMMICHFRAME_ADMIN_PASSWORD:-}" ]]; then
-    admin_password="$(openssl rand -hex 24)"
-    updated_options="$(mktemp)"
-    jq --arg password "${admin_password}" '.IMMICHFRAME_ADMIN_PASSWORD = $password' "${OPTIONS_SOURCE}" > "${updated_options}"
-    if ! curl -fsS -o /dev/null -X POST \
-        -H "Authorization: Bearer ${SUPERVISOR_TOKEN:-}" \
-        -H 'Content-Type: application/json' \
-        --data-binary "@${updated_options}" \
-        http://supervisor/addons/self/options; then
-        bashio::log.error '[init-immichframe] Could not save the generated admin password in the app configuration'
-        rm -f "${updated_options}"
-        exit 1
+if [[ -n "${IMMICHFRAME_ADMIN_PASSWORD:-}" ]]; then
+    rm -f "${PASSWORD_FILE}"
+else
+    if [[ ! -s "${PASSWORD_FILE}" ]]; then
+        umask 077
+        openssl rand -hex 24 > "${PASSWORD_FILE}"
     fi
-    cat "${updated_options}" > "${OPTIONS_SOURCE}"
-    rm -f "${updated_options}"
+    chmod 600 "${PASSWORD_FILE}"
+    admin_password="$(cat "${PASSWORD_FILE}")"
     printf '%s' "${admin_password}" > /var/run/s6/container_environment/IMMICHFRAME_ADMIN_PASSWORD
-    bashio::log.warning '[init-immichframe] Generated an admin password. You can view or replace it in the app Configuration tab.'
+    bashio::log.warning "[init-immichframe] Generated admin password: ${admin_password}. Change it in the app Configuration tab."
 fi
 
 [[ ! -d "/app/config" ]] && mkdir -p /app/config

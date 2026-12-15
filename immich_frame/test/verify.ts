@@ -86,41 +86,50 @@ function exec(args: string[], { capture = false, target = service }: ExecOptions
 function composeFor(file: string, args: string[], capture = false): string {
   const result = spawnSync('docker', ['compose', '-f', file, ...args], {
     encoding: 'utf8',
-    stdio: capture ? ['ignore', 'pipe', 'inherit'] : 'inherit',
+    stdio: capture ? ['ignore', 'pipe', 'pipe'] : 'inherit',
   });
   if (result.error) throw result.error;
   assert.strictEqual(result.status, 0, `docker compose -f ${file} ${args.join(' ')} failed`);
-  return capture ? String(result.stdout).trim() : '';
+  return capture ? `${String(result.stdout)}${String(result.stderr)}`.trim() : '';
 }
 
 function execFor(file: string, args: string[], { capture = false, target = service }: ExecOptions = {}): string {
   return composeFor(file, ['exec', '-T', target, ...args], capture);
 }
 
-function startMode(file: string, withMockSupervisor = false): void {
+function startMode(file: string): void {
   const profile = process.env.BUILD_ARCH ?? 'amd64';
-  composeFor(file, ['--profile', profile, 'build', ...(withMockSupervisor ? ['seed', 'mock-supervisor'] : ['seed'])]);
+  composeFor(file, ['--profile', profile, 'build', 'seed']);
   composeFor(file, ['--profile', profile, 'up', '-d', '--no-build', '--wait', '--wait-timeout', '240']);
 }
 
 async function verifyGeneratedPassword(): Promise<void> {
   const file = fileURLToPath(new URL('docker-compose.generation.yml', import.meta.url));
   try {
-    startMode(file, true);
-    const readPassword = () => execFor(file, [
-      'sed', '-n', 's/.*"IMMICHFRAME_ADMIN_PASSWORD"[[:space:]]*:[[:space:]]*"\\([0-9a-f]*\\)".*/\\1/p',
-      '/frame-data/options.json',
-    ], { capture: true, target: 'mock-supervisor' });
+    startMode(file);
+    const readPassword = () => execFor(file, ['cat', '/data/immichframe_admin_password'], { capture: true });
     const generatedPassword = readPassword();
     assert.match(generatedPassword, /^[0-9a-f]{48}$/, 'The generated admin password was not persisted');
     assert.strictEqual((JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Admin/Status'], { capture: true })) as { state: string }).state, 'login');
-    assert(!composeFor(file, ['logs'], true).includes(generatedPassword), 'The generated admin password leaked into logs');
+    assert(composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'logs'], true).includes(generatedPassword), 'The generated admin password was not printed in the boot logs');
 
     composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'restart']);
-    startMode(file, true);
+    startMode(file);
     assert.strictEqual(readPassword(), generatedPassword, 'The generated admin password changed after restart');
     assert.strictEqual((JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Admin/Status'], { capture: true })) as { state: string }).state, 'login');
-    assert(!composeFor(file, ['logs'], true).includes(generatedPassword), 'The generated admin password leaked into restart logs');
+    assert(composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'logs'], true).includes(generatedPassword), 'The generated admin password was not printed in the restart logs');
+
+    composeFor(file, [
+      'run', '--rm', '--no-deps', 'seed', '/bin/sh', '-c',
+      'cp /fixtures/immich-frame-options.json /frame-data/options.json',
+    ]);
+    composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'restart']);
+    startMode(file);
+    execFor(file, ['test', '!', '-e', '/data/immichframe_admin_password']);
+    const settings = JSON.parse(execFor(file, [
+      'curl', '-fsS', '-H', 'Authorization: Bearer ci-admin-password', 'http://127.0.0.1:80/api/Admin/Settings',
+    ], { capture: true })) as RawSettings;
+    assert.strictEqual(settings.Accounts.length, 1, 'The configured admin password did not override the generated password');
   } finally {
     composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'down', '-v']);
   }

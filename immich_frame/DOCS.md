@@ -5,7 +5,7 @@ ImmichFrame displays photos from your Immich server as a slideshow in a browser 
 ## Quick start
 
 1. Install and start the app.
-2. Open **Configuration** and review the **Admin Password**. If it was empty, the app generated a random password and saved it there.
+2. Check the app logs for the generated **Admin Password** if you did not set one yourself.
 3. Open the Web UI. The default Immich account points to the Immich app installed from this repository.
 4. Open `/admin` on the same address and log in with the admin password to change the account and slideshow settings.
 
@@ -13,9 +13,9 @@ For example, the admin interface is available at `http://homeassistant.local:808
 
 ## Admin password
 
-The **Admin Password** option maps to ImmichFrame's `IMMICHFRAME_ADMIN_PASSWORD` environment variable. The app generates and saves a random password when this option is empty, so existing installations can access `/admin` without editing the Dockerfile.
+The **Admin Password** option maps to ImmichFrame's `IMMICHFRAME_ADMIN_PASSWORD` environment variable. When this option is empty, the app generates a random password and stores it as `$APP_DATA_DIR/immichframe_admin_password`. It prints that password in the logs on every boot with a warning to change it.
 
-Restart the app after changing this option. The environment value overrides a password stored in ImmichFrame's database and can also recover access after an incorrect password change in the admin UI.
+Set an admin password in the Configuration tab to replace the generated value. The app uses your configured password and removes the generated password file. Restart the app after changing this option. The environment value overrides a password stored in ImmichFrame's database and can also recover access after an incorrect password change in the admin UI.
 
 The admin UI exposes Immich API keys to authenticated administrators. Use HTTPS when the app is reachable outside your trusted network.
 
@@ -100,7 +100,7 @@ The directory is included in Home Assistant app backups. Keep a backup before ch
 
 ## Test configuration
 
-The test fixture intentionally uses the dummy password `ci-admin-password` instead of triggering generation. Other tests mock the Supervisor API to verify generated-password persistence and log redaction, and select `file` to verify option changes after restart.
+The test fixture intentionally uses the dummy password `ci-admin-password` instead of triggering generation. Other tests verify generated-password file persistence, password output in boot logs, configured-password override and file removal, and option changes after restart in `file` mode.
 
 <!-- APP_AUTHOR_START -->
 <hr>

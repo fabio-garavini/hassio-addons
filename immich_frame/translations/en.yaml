@@ -2,7 +2,7 @@ configuration:
   IMMICHFRAME_ADMIN_PASSWORD:
     name: Admin Password
     description: >-
-      Password for the `/admin` interface. Leave empty to generate a random password and save it here automatically. Changing it requires a restart and overrides the password stored in ImmichFrame's database.
+      Password for the `/admin` interface. Leave empty to generate a random password and print it in the logs. Setting a password removes the generated password file and takes effect after a restart.
   IMMICHFRAME_CONFIG_SOURCE:
     name: Configuration Source
     description: >-
