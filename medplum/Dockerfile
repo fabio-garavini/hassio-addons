@@ -1,5 +1,5 @@
 # check=skip=SecretsUsedInArgOrEnv
-ARG MEDPLUM_VERSION=5.2.19
+ARG MEDPLUM_VERSION=5.2.20
 
 FROM medplum/medplum-server:${MEDPLUM_VERSION} AS medplum-server
 FROM medplum/medplum-app:${MEDPLUM_VERSION} AS medplum-app
