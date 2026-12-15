@@ -1,5 +1,5 @@
 
-FROM ghcr.io/linuxserver/luanti:5.18.1-ls56
+FROM ghcr.io/linuxserver/luanti:5.18.1-ls57
 
 COPY .common/addon-config /
 
