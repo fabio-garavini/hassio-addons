@@ -23,8 +23,8 @@ replaceRequired(
   'originalUrl.pathname !== (req.get("X-Forwarded-Prefix") ?? "") + req.baseUrl + req.path'
 );
 replaceRequired(
-  'ctx ??= unauthenticatedCtx;\n  requestContextStore.run(ctx, () => next());',
-  'ctx ??= unauthenticatedCtx;\n  ctx.request = req;\n  requestContextStore.run(ctx, () => next());'
+  'setResponseRequestContext(res, ctx);\n  requestContextStore.run(ctx, () => next(err));',
+  'setResponseRequestContext(res, ctx);\n  ctx.request = req;\n  requestContextStore.run(ctx, () => next(err));'
 );
 replaceRequired(
   'async function generatePresignedUrl(binary, opts) {\n  const config = getConfig();\n  const storageBaseUrl = config.storageBaseUrl;',
