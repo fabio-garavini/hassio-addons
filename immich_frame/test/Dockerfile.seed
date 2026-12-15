@@ -1,0 +1,6 @@
+# renovate: datasource=docker packageName=alpine
+ARG ALPINE_VERSION=3.22
+FROM alpine:${ALPINE_VERSION}
+
+COPY options.json /fixtures/immich-frame-options.json
+COPY immich-options.json /fixtures/immich-options.json

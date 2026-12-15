@@ -1,0 +1,139 @@
+configuration:
+  IMMICHFRAME_ADMIN_PASSWORD:
+    name: Admin Password
+    description: >-
+      Password for the `/admin` interface. Leave empty to generate a random password and print it in the logs. Setting a password removes the generated password file and takes effect after a restart.
+  IMMICHFRAME_CONFIG_SOURCE:
+    name: Configuration Source
+    description: >-
+      The default is `file`, which applies these Home Assistant options on every restart and disables the admin UI. Select `database` to enable the admin UI and manage settings there.
+  env_vars:
+    name: Additional Environment Variables
+    description: >-
+      Custom environment variables passed to ImmichFrame as `KEY=value` entries. Values are loaded by `init-addon-config` and are not included in `Settings.json`.
+    fields:
+      key:
+        name: Environment Variable Name
+      value:
+        name: Environment Variable Value
+  ssl:
+    name: SSL
+    description: Enable HTTPS for the direct Web UI.
+  certfile:
+    name: SSL Certificate File
+    description: Certificate file in `/ssl` used for HTTPS.
+  keyfile:
+    name: SSL Private Key File
+    description: Private key file in `/ssl` used for HTTPS.
+  General:
+    name: General
+    fields:
+      AuthenticationSecret:
+        name: Client Authentication Secret
+      DownloadImages:
+        name: Download Images
+      RenewImagesDuration:
+        name: Image Cache Renewal Days
+      Webcalendars:
+        name: Webcalendars
+      RefreshAlbumPeopleInterval:
+        name: Album and People Refresh Interval
+      PhotoDateFormat:
+        name: Photo Date Format
+      ImageLocationFormat:
+        name: Image Location Format
+      WeatherApiKey:
+        name: OpenWeatherMap API Key
+      UnitSystem:
+        name: Unit System
+      WeatherLatLong:
+        name: Weather Coordinates
+      Language:
+        name: Language
+      Webhook:
+        name: Webhook URL
+      Interval:
+        name: Image Interval
+      TransitionDuration:
+        name: Transition Duration
+      ShowClock:
+        name: Show Clock
+      ClockFormat:
+        name: Clock Format
+      ClockDateFormat:
+        name: Clock Date Format
+      ShowProgressBar:
+        name: Show Progress Bar
+      ShowPhotoDate:
+        name: Show Photo Date
+      ShowImageDesc:
+        name: Show Image Description
+      ShowPeopleDesc:
+        name: Show People Description
+      ShowTagsDesc:
+        name: Show Tags Description
+      ShowAlbumName:
+        name: Show Album Name
+      ShowImageLocation:
+        name: Show Image Location
+      PrimaryColor:
+        name: Primary Color
+      SecondaryColor:
+        name: Secondary Color
+      Style:
+        name: Background Style
+      BaseFontSize:
+        name: Base Font Size
+      ShowWeatherDescription:
+        name: Show Weather Description
+      WeatherIconUrl:
+        name: Weather Icon URL
+      ImageZoom:
+        name: Image Zoom
+      ImagePan:
+        name: Image Pan
+      ImageFill:
+        name: Image Fill
+      PlayAudio:
+        name: Play Audio
+      Layout:
+        name: Layout
+  Accounts:
+    name: Immich Accounts
+    fields:
+      ImmichServerUrl:
+        name: Immich Server URL
+      ApiKey:
+        name: Immich API Key
+      ApiKeyFile:
+        name: Immich API Key File
+      ImagesFromDate:
+        name: Images From Date
+      ShowMemories:
+        name: Show Memories
+      ShowOnThisDayMemories:
+        name: Show On This Day Memories
+      ShowBirthdayMemories:
+        name: Show Birthday Memories
+      ShowFavorites:
+        name: Show Favorites
+      ShowArchived:
+        name: Show Archived Images
+      ShowVideos:
+        name: Show Videos
+      ImagesFromDays:
+        name: Images From Days
+      ImagesUntilDate:
+        name: Images Until Date
+      Rating:
+        name: Minimum Rating
+      Albums:
+        name: Included Albums
+      ExcludedAlbums:
+        name: Excluded Albums
+      People:
+        name: Included People
+      Tags:
+        name: Included Tags
+network:
+  8080/tcp: Web UI

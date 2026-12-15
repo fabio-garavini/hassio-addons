@@ -64,6 +64,7 @@ function requiredEnv(name: string): string {
 
 const composeFile = requiredEnv('APP_COMPOSE_FILE');
 const service = requiredEnv('APP_SERVICE');
+process.env.BUILD_ARCH = service.endsWith('-aarch64') ? 'aarch64' : 'amd64';
 const stateDir = requiredEnv('TEST_STATE_DIR');
 fs.mkdirSync(stateDir, { recursive: true });
 const immichApiKey = 'hkQkAy8A1RV8jt9bfZUMdVRHyyYC0NnlzyFwamH4kPo';
@@ -80,6 +81,82 @@ function compose(args: string[], capture = false): string {
 
 function exec(args: string[], { capture = false, target = service }: ExecOptions = {}): string {
   return compose(['exec', '-T', target, ...args], capture);
+}
+
+function composeFor(file: string, args: string[], capture = false): string {
+  const result = spawnSync('docker', ['compose', '-f', file, ...args], {
+    encoding: 'utf8',
+    stdio: capture ? ['ignore', 'pipe', 'pipe'] : 'inherit',
+  });
+  if (result.error) throw result.error;
+  assert.strictEqual(result.status, 0, `docker compose -f ${file} ${args.join(' ')} failed`);
+  return capture ? `${String(result.stdout)}${String(result.stderr)}`.trim() : '';
+}
+
+function execFor(file: string, args: string[], { capture = false, target = service }: ExecOptions = {}): string {
+  return composeFor(file, ['exec', '-T', target, ...args], capture);
+}
+
+function startMode(file: string): void {
+  const profile = process.env.BUILD_ARCH ?? 'amd64';
+  composeFor(file, ['--profile', profile, 'build', 'seed']);
+  composeFor(file, ['--profile', profile, 'up', '-d', '--no-build', '--wait', '--wait-timeout', '240']);
+}
+
+async function verifyGeneratedPassword(): Promise<void> {
+  const file = fileURLToPath(new URL('docker-compose.generation.yml', import.meta.url));
+  try {
+    startMode(file);
+    const readPassword = () => execFor(file, ['cat', '/data/immichframe_admin_password'], { capture: true });
+    const generatedPassword = readPassword();
+    assert.match(generatedPassword, /^[0-9a-f]{48}$/, 'The generated admin password was not persisted');
+    assert.strictEqual((JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Admin/Status'], { capture: true })) as { state: string }).state, 'login');
+    assert(composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'logs'], true).includes(generatedPassword), 'The generated admin password was not printed in the boot logs');
+
+    composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'restart']);
+    startMode(file);
+    assert.strictEqual(readPassword(), generatedPassword, 'The generated admin password changed after restart');
+    assert.strictEqual((JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Admin/Status'], { capture: true })) as { state: string }).state, 'login');
+    assert(composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'logs'], true).includes(generatedPassword), 'The generated admin password was not printed in the restart logs');
+
+    composeFor(file, [
+      'run', '--rm', '--no-deps', 'seed', '/bin/sh', '-c',
+      'cp /fixtures/immich-frame-options.json /frame-data/options.json',
+    ]);
+    composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'restart']);
+    startMode(file);
+    execFor(file, ['test', '!', '-e', '/data/immichframe_admin_password']);
+    const settings = JSON.parse(execFor(file, [
+      'curl', '-fsS', '-H', 'Authorization: Bearer ci-admin-password', 'http://127.0.0.1:80/api/Admin/Settings',
+    ], { capture: true })) as RawSettings;
+    assert.strictEqual(settings.Accounts.length, 1, 'The configured admin password did not override the generated password');
+  } finally {
+    composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'down', '-v']);
+  }
+}
+
+async function verifyFileMode(): Promise<void> {
+  const file = fileURLToPath(new URL('docker-compose.file.yml', import.meta.url));
+  try {
+    startMode(file);
+    assert.strictEqual((JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Admin/Status'], { capture: true })) as { state: string }).state, 'file');
+    execFor(file, ['test', '!', '-f', '/app/config/immichframe.db']);
+    const original = JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Config'], { capture: true })) as ClientConfig;
+    assert.strictEqual(original.interval, 45);
+
+    composeFor(file, [
+      'run', '--rm', '--no-deps', 'seed', '/bin/sh', '-c',
+      'sed -i \'s/"Interval": 45/"Interval": 47/\' /frame-data/options.json',
+    ]);
+    composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'restart']);
+    startMode(file);
+    const updated = JSON.parse(execFor(file, ['curl', '-fsS', 'http://127.0.0.1:80/api/Config'], { capture: true })) as ClientConfig;
+    assert.strictEqual(updated.interval, 47, 'File-mode options did not apply after restart');
+    assert.strictEqual(execFor(file, ['jq', '-r', '.General.Interval', '/app/config/Settings.json'], { capture: true }), '47');
+    execFor(file, ['test', '!', '-f', '/app/config/immichframe.db']);
+  } finally {
+    composeFor(file, ['--profile', process.env.BUILD_ARCH ?? 'amd64', 'down', '-v']);
+  }
 }
 
 function frameApi<T>(path: string, { method = 'GET', body, admin = false }: ApiOptions = {}): T {
@@ -105,6 +182,11 @@ exec(['test', '-s', '/app/ImmichFrame.Core.dll']);
 exec(['test', '-s', '/app/ImmichFrame.WebApi.dll']);
 assert(!exec(['ldd', '/app/libe_sqlite3.so'], { capture: true }).includes('not found'));
 exec(['test', '-s', '/app/config/immichframe.db']);
+exec(['bash', '-c', 'pid="$(pgrep -x dotnet)"; tr "\\0" "\\n" < "/proc/${pid}/environ" | grep -Fxq "IMMICHFRAME_ADMIN_PASSWORD=ci-admin-password" && tr "\\0" "\\n" < "/proc/${pid}/environ" | grep -Fxq "IMMICHFRAME_CONFIG_SOURCE=database" && tr "\\0" "\\n" < "/proc/${pid}/environ" | grep -Fxq "TEST_IMMICH_FRAME_ENV=ci-env-value"']);
+const settingsKeys = JSON.parse(exec(['jq', '-c', 'keys', '/app/config/Settings.json'], { capture: true })) as string[];
+for (const key of ['IMMICHFRAME_ADMIN_PASSWORD', 'IMMICHFRAME_CONFIG_SOURCE', 'env_vars', 'ssl', 'certfile', 'keyfile']) {
+  assert(!settingsKeys.includes(key), `${key} leaked into ImmichFrame's Settings.json`);
+}
 exec(['nginx', '-t']);
 assert.strictEqual(exec(['curl', '-fsS', 'http://127.0.0.1:80/api/Config/Version'], { capture: true }), '1.0.40.0');
 assert.strictEqual(frameApi<{ state: string }>('/api/Admin/Status').state, 'login');
@@ -189,5 +271,10 @@ assert(assets.some((asset) => asset.id === state.assetId), 'ImmichFrame did not 
 const assetInfo = frameApi<Asset>(`/api/Asset/${state.assetId}/AssetInfo`);
 assert.strictEqual(assetInfo.id, state.assetId);
 assert.strictEqual(assetInfo.originalFileName, 'immich-frame-ci.png');
+
+if (phase === 'initial') {
+  await verifyGeneratedPassword();
+  await verifyFileMode();
+}
 
 console.log(`Immich Frame ${phase} checks passed`);

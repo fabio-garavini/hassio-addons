@@ -1,0 +1,26 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+
+set -e
+
+OPTIONS_SOURCE=/data/options.json
+SETTINGS="/app/config/Settings.json"
+PASSWORD_FILE="${APP_DATA_DIR:-/data}/immichframe_admin_password"
+
+if [[ -n "${IMMICHFRAME_ADMIN_PASSWORD:-}" ]]; then
+    rm -f "${PASSWORD_FILE}"
+else
+    if [[ ! -s "${PASSWORD_FILE}" ]]; then
+        umask 077
+        openssl rand -hex 24 > "${PASSWORD_FILE}"
+    fi
+    chmod 600 "${PASSWORD_FILE}"
+    admin_password="$(cat "${PASSWORD_FILE}")"
+    printf '%s' "${admin_password}" > /var/run/s6/container_environment/IMMICHFRAME_ADMIN_PASSWORD
+    bashio::log.warning "[init-immichframe] Generated admin password: ${admin_password}. Change it in the app Configuration tab."
+fi
+
+[[ ! -d "/app/config" ]] && mkdir -p /app/config
+
+jq -s '.[0] * (.[1] | del(.IMMICHFRAME_ADMIN_PASSWORD, .IMMICHFRAME_CONFIG_SOURCE, .env_vars, .ssl, .certfile, .keyfile))' \
+    /defaults/Settings.json "${OPTIONS_SOURCE}" > "${SETTINGS}"
