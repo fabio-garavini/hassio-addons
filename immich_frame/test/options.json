@@ -1,4 +1,12 @@
 {
+  "IMMICHFRAME_ADMIN_PASSWORD": "ci-admin-password",
+  "IMMICHFRAME_CONFIG_SOURCE": "database",
+  "env_vars": [
+    {
+      "key": "TEST_IMMICH_FRAME_ENV",
+      "value": "ci-env-value"
+    }
+  ],
   "ssl": false,
   "certfile": "fullchain.pem",
   "keyfile": "privkey.pem",
@@ -22,6 +30,7 @@
     "ShowPhotoDate": true,
     "ShowImageDesc": true,
     "ShowPeopleDesc": true,
+    "ShowTagsDesc": true,
     "ShowAlbumName": true,
     "ShowImageLocation": true,
     "PrimaryColor": "#f5deb3",
@@ -33,6 +42,7 @@
     "ImageZoom": true,
     "ImagePan": false,
     "ImageFill": false,
+    "PlayAudio": false,
     "Layout": "splitview"
   },
   "Accounts": [
@@ -40,11 +50,15 @@
       "ImmichServerUrl": "http://immich:2283",
       "ApiKey": "hkQkAy8A1RV8jt9bfZUMdVRHyyYC0NnlzyFwamH4kPo",
       "ShowMemories": false,
+      "ShowOnThisDayMemories": true,
+      "ShowBirthdayMemories": true,
       "ShowFavorites": false,
       "ShowArchived": false,
+      "ShowVideos": false,
       "Albums": [],
       "ExcludedAlbums": [],
-      "People": []
+      "People": [],
+      "Tags": []
     }
   ]
 }

@@ -1,5 +1,17 @@
 name: immich_frame-amd64
 services:
+  seed:
+    build:
+      context: .
+      dockerfile: Dockerfile.seed
+    command:
+      - /bin/sh
+      - -c
+      - cp /fixtures/immich-frame-options.json /frame-data/options.json && cp /fixtures/immich-options.json /immich-data/options.json
+    volumes:
+      - data:/frame-data
+      - immich-data:/immich-data
+
   immich_frame-amd64:
     image: ghcr.io/fabio-garavini/hassio-immich-frame:${VERSION:-latest}-amd64
     build:
@@ -9,17 +21,17 @@ services:
         BUILD_VERSION: ${VERSION:-latest}
     container_name: immich_frame-amd64
     depends_on:
+      seed:
+        condition: service_completed_successfully
       immich:
         condition: service_healthy
     ports:
       - 8080:8080
     environment:
       TZ: Etc/UTC
-      IMMICHFRAME_ADMIN_PASSWORD: ci-admin-password
     volumes:
       - data:/data
       - app-config:/app/config
-      - ./options.json:/data/options.json:ro
       - ssl:/ssl
     healthcheck:
       test: ["CMD-SHELL", "curl -kf http://localhost:8080 || exit 1"]
@@ -31,13 +43,15 @@ services:
   immich:
     image: ghcr.io/fabio-garavini/hassio-immich:latest-amd64
     container_name: immich-amd64
+    depends_on:
+      seed:
+        condition: service_completed_successfully
     ports:
       - 2283:8080
     environment:
       TZ: Etc/UTC
     volumes:
       - immich-data:/data
-      - ./immich-options.json:/data/options.json:ro
       - immich-config:/config
       - ssl:/ssl
       - media:/media

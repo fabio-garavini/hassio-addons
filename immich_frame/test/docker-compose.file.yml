@@ -1,0 +1,61 @@
+name: immich_frame-file
+x-frame-common: &frame-common
+  container_name: immich_frame-file
+  depends_on:
+    seed:
+      condition: service_completed_successfully
+  ports:
+    - 18081:8080
+  environment:
+    TZ: Etc/UTC
+  volumes:
+    - data:/data
+    - app-config:/app/config
+    - ssl:/ssl
+  healthcheck:
+    test: ["CMD-SHELL", "curl -kf http://localhost:8080 || exit 1"]
+    interval: 10s
+    timeout: 5s
+    retries: 5
+    start_period: 10s
+
+services:
+  seed:
+    build:
+      context: .
+      dockerfile: Dockerfile.seed
+    command:
+      - /bin/sh
+      - -c
+      - if [ ! -f /frame-data/options.json ]; then cp /fixtures/immich-frame-options.json /frame-data/options.json; fi && cp /fixtures/immich-options.json /immich-data/options.json && sed -i 's/"database"/"file"/' /frame-data/options.json
+    volumes:
+      - data:/frame-data
+      - immich-data:/immich-data
+
+  immich_frame-amd64:
+    <<: *frame-common
+    profiles:
+      - amd64
+    image: ghcr.io/fabio-garavini/hassio-immich-frame:${VERSION:-latest}-amd64
+    build:
+      context: ..
+      args:
+        BUILD_ARCH: amd64
+        BUILD_VERSION: ${VERSION:-latest}
+
+  immich_frame-aarch64:
+    <<: *frame-common
+    profiles:
+      - aarch64
+    image: ghcr.io/fabio-garavini/hassio-immich-frame:${VERSION:-latest}-aarch64
+    build:
+      context: ..
+      args:
+        BUILD_ARCH: aarch64
+        BUILD_VERSION: ${VERSION:-latest}
+
+volumes:
+  data:
+  app-config:
+  immich-data:
+  ssl:

@@ -12,9 +12,9 @@
 - **Customizable**: Customize your slideshow to your liking.
 - **Wide Device Support**: ImmichFrame can run on any modern browser, Android, Android TV, Apple TV, etc.
 
-[Official ImmichFrame Documentation](https://immichframe.online/docs/getting-started/configuration)
+[Official ImmichFrame Documentation](https://github.com/immichFrame/ImmichFrame/blob/main/docs/docs/getting-started/configuration.md)
 
-<sub>[📖 Upstream documentation](https://immichframe.online/docs)</sub>
+<sub>[📖 Upstream documentation](https://github.com/immichFrame/ImmichFrame/tree/main/docs)</sub>
 
 <!-- APP_AUTHOR_START -->
 <hr>
