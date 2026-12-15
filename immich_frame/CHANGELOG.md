@@ -3,7 +3,8 @@
 ## App configuration
 
 - Added **Admin Password** support through `IMMICHFRAME_ADMIN_PASSWORD`. When left empty, a random password is generated in `$APP_DATA_DIR/immichframe_admin_password` and printed in the logs. Setting a password removes the generated file.
-- Added **Configuration Source** with `database` and `file` modes. Database mode enables the admin UI. File mode applies Home Assistant options on restart.
+- Added **Configuration Source** with `database` and `file` modes. The default is `file`, which applies Home Assistant options on restart. Select `database` to enable the admin UI.
+- Added support for all current upstream slideshow and account fields, including custom `env_vars` entries loaded by `init-addon-config`.
 - Filtered Home Assistant-only options out of `Settings.json` and added upgrade documentation.
 
 # 📦 ImmichFrame Release v1.0.40.0 – November 16, 2026

@@ -22,5 +22,5 @@ fi
 
 [[ ! -d "/app/config" ]] && mkdir -p /app/config
 
-jq -s '.[0] * (.[1] | del(.IMMICHFRAME_ADMIN_PASSWORD, .IMMICHFRAME_CONFIG_SOURCE, .ssl, .certfile, .keyfile))' \
+jq -s '.[0] * (.[1] | del(.IMMICHFRAME_ADMIN_PASSWORD, .IMMICHFRAME_CONFIG_SOURCE, .env_vars, .ssl, .certfile, .keyfile))' \
     /defaults/Settings.json "${OPTIONS_SOURCE}" > "${SETTINGS}"

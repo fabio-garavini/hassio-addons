@@ -6,7 +6,16 @@ configuration:
   IMMICHFRAME_CONFIG_SOURCE:
     name: Configuration Source
     description: >-
-      Use `database` to manage settings in the admin UI. Use `file` to apply these Home Assistant options on every restart and disable the admin UI.
+      The default is `file`, which applies these Home Assistant options on every restart and disables the admin UI. Select `database` to enable the admin UI and manage settings there.
+  env_vars:
+    name: Additional Environment Variables
+    description: >-
+      Custom environment variables passed to ImmichFrame as `KEY=value` entries. Values are loaded by `init-addon-config` and are not included in `Settings.json`.
+    fields:
+      key:
+        name: Environment Variable Name
+      value:
+        name: Environment Variable Value
   ssl:
     name: SSL
     description: Enable HTTPS for the direct Web UI.
@@ -61,6 +70,8 @@ configuration:
         name: Show Image Description
       ShowPeopleDesc:
         name: Show People Description
+      ShowTagsDesc:
+        name: Show Tags Description
       ShowAlbumName:
         name: Show Album Name
       ShowImageLocation:
@@ -83,6 +94,8 @@ configuration:
         name: Image Pan
       ImageFill:
         name: Image Fill
+      PlayAudio:
+        name: Play Audio
       Layout:
         name: Layout
   Accounts:
@@ -92,14 +105,22 @@ configuration:
         name: Immich Server URL
       ApiKey:
         name: Immich API Key
+      ApiKeyFile:
+        name: Immich API Key File
       ImagesFromDate:
         name: Images From Date
       ShowMemories:
         name: Show Memories
+      ShowOnThisDayMemories:
+        name: Show On This Day Memories
+      ShowBirthdayMemories:
+        name: Show Birthday Memories
       ShowFavorites:
         name: Show Favorites
       ShowArchived:
         name: Show Archived Images
+      ShowVideos:
+        name: Show Videos
       ImagesFromDays:
         name: Images From Days
       ImagesUntilDate:
@@ -112,5 +133,7 @@ configuration:
         name: Excluded Albums
       People:
         name: Included People
+      Tags:
+        name: Included Tags
 network:
   8080/tcp: Web UI

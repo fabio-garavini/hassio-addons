@@ -5,9 +5,9 @@ ImmichFrame displays photos from your Immich server as a slideshow in a browser 
 ## Quick start
 
 1. Install and start the app.
-2. Check the app logs for the generated **Admin Password** if you did not set one yourself.
+2. Configure your Immich account and slideshow settings in the app **Configuration** tab. Changes apply on restart.
 3. Open the Web UI. The default Immich account points to the Immich app installed from this repository.
-4. Open `/admin` on the same address and log in with the admin password to change the account and slideshow settings.
+4. To use `/admin`, set **Configuration Source** to `database` and restart. Check the logs for a generated **Admin Password** if you did not set one yourself, then open `/admin` on the same address and log in.
 
 For example, the admin interface is available at `http://homeassistant.local:8089/admin` when the default host port is used. Use HTTPS instead of HTTP when you enable **SSL**.
 
@@ -26,7 +26,9 @@ The admin UI exposes Immich API keys to authenticated administrators. Use HTTPS 
 | Configuration field | Default value | Description |
 | --- | --- | --- |
 | Admin Password | Randomly generated | Password for `/admin`. Restart after changing it. |
-| Configuration Source | `database` | Manage settings in the admin UI. Home Assistant options are imported only on the first startup. |
+| Configuration Source | `file` | Apply Home Assistant options on restart. Select `database` to enable the admin UI. |
+| Environment Variable Name | None | Name of a custom environment variable passed to ImmichFrame. |
+| Environment Variable Value | None | Value assigned to the custom environment variable. |
 | SSL | `false` | Serve the direct Web UI over HTTP. Enable this for HTTPS. |
 | SSL Certificate File | `fullchain.pem` | Certificate file in `/ssl` used when SSL is enabled. |
 | SSL Private Key File | `privkey.pem` | Private key file in `/ssl` used when SSL is enabled. |
@@ -51,6 +53,7 @@ The admin UI exposes Immich API keys to authenticated administrators. Use HTTPS 
 | Show Photo Date | `true` | Display the photo date. |
 | Show Image Description | `true` | Display the image description. |
 | Show People Description | `true` | Display people assigned to the image. |
+| Show Tags Description | `true` | Display tags assigned to the image. |
 | Show Album Name | `true` | Display the album name. |
 | Show Image Location | `true` | Display the image location. |
 | Primary Color | `#f5deb3` | Primary color used by the interface. |
@@ -62,23 +65,29 @@ The admin UI exposes Immich API keys to authenticated administrators. Use HTTPS 
 | Image Zoom | `true` | Gently zoom images during the slideshow. |
 | Image Pan | `false` | Pan randomly across images. |
 | Image Fill | `false` | Crop images to fill the display while preserving aspect ratio. |
+| Play Audio | `false` | Play audio tracks for videos that include them. |
 | Layout | `splitview` | Show two portrait images next to each other when possible. |
 | Immich Server URL | `http://3b88f413-immich:2283` | Immich server used by the default account. |
-| Immich API Key | None | API key used to read Immich content. Set this for your server. |
+| Immich API Key | None | API key used to read Immich content. Set this or **Immich API Key File**. |
+| Immich API Key File | None | Path to a file containing the Immich API key. Set this or **Immich API Key**. |
 | Images From Date | None | Show only images created after this date. |
 | Show Memories | `false` | Include Immich memories. |
+| Show On This Day Memories | `true` | Include photos taken on this date in previous years when memories are enabled. |
+| Show Birthday Memories | `true` | Include birthday memories when memories are enabled and people have birth dates. |
 | Show Favorites | `false` | Include favorite images. |
 | Show Archived Images | `false` | Include archived images. |
+| Show Videos | `false` | Include video assets in the slideshow. |
 | Images From Days | None | Show images from this many recent days. |
 | Images Until Date | None | Show only images created before this date. |
 | Minimum Rating | None | Minimum star rating required for images. |
 | Included Albums | `[]` | Album UUIDs included in the slideshow. |
 | Excluded Albums | `[]` | Album UUIDs excluded from the slideshow. |
 | Included People | `[]` | People UUIDs included in the slideshow. |
+| Included Tags | `[]` | Full hierarchical tag paths included in the slideshow. |
 
 ### Database
 
-This is the default and the recommended mode when you want to use `/admin`.
+Set **Configuration Source** to `database` to enable the admin interface. This is not the default.
 
 ImmichFrame imports `Settings.json` into its database on the first startup. After that, the database is authoritative. Edit accounts and display settings in `/admin`, where changes apply without restarting. Later changes to **General** or **Accounts** in the Home Assistant Configuration tab are intentionally ignored by ImmichFrame.
 
@@ -86,7 +95,7 @@ The database is stored as `immichframe.db` in the app's configuration directory 
 
 ### File
 
-Select `file` to keep managing settings through the Home Assistant Configuration tab. The app writes your **General** and **Accounts** options to `Settings.json`, and ImmichFrame reads that file on every startup. Restart after making changes.
+This is the default mode. Keep managing settings through the Home Assistant Configuration tab. The app writes your **General** and **Accounts** options to `Settings.json`, and ImmichFrame reads that file on every startup. Restart after making changes.
 
 In this mode ImmichFrame disables `/admin`, does not create a settings database, and treats the file as the only source of truth. An existing database is preserved but ignored. Invalid or unknown settings can prevent startup.
 
@@ -100,7 +109,7 @@ The directory is included in Home Assistant app backups. Keep a backup before ch
 
 ## Test configuration
 
-The test fixture intentionally uses the dummy password `ci-admin-password` instead of triggering generation. Other tests verify generated-password file persistence, password output in boot logs, configured-password override and file removal, and option changes after restart in `file` mode.
+The test fixture intentionally uses the dummy password `ci-admin-password`, selects `database` to exercise the admin interface, and sets `TEST_IMMICH_FRAME_ENV=ci-env-value` to verify custom environment variables. Other tests verify generated-password file persistence, password output in boot logs, configured-password override and file removal, and option changes after restart in the default `file` mode.
 
 <!-- APP_AUTHOR_START -->
 <hr>
