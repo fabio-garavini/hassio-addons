@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-FROM ghcr.io/bookorbit/bookorbit:3.12.0
+FROM ghcr.io/bookorbit/bookorbit:3.13.0
 
 # Environment variables
 ENV \
