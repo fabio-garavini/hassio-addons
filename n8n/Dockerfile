@@ -1,10 +1,10 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-ARG BUILD_VERSION=3.6.4-ha54
+ARG BUILD_VERSION=3.6.5-ha55
 
 FROM ghcr.io/n8n-io/runners:${BUILD_VERSION%-ha*} AS runner
 
-FROM ghcr.io/n8n-io/n8n:3.6.4
+FROM ghcr.io/n8n-io/n8n:3.6.5
 
 # n8n environment variables
 # hadolint ignore=DL3064
