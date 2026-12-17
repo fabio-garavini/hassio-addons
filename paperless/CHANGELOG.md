@@ -1,34 +1,39 @@
-## paperless-ngx 3.6.1
+## paperless-ngx 3.6.2
+
+### Features / Enhancements
+
+- Tweak: clearer version numbering @shamoon ([#15081](https://github.com/paperless-ngx/paperless-ngx/pull/15081))
 
 ### Bug Fixes
 
-- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))
-- Fix: remove NUL characters from parsed text so documents with them can be stored @stumpylog ([#15056](https://github.com/paperless-ngx/paperless-ngx/pull/15056))
-- Fix: accept an app logo too large to hold in memory instead of failing with a server error @stumpylog ([#14953](https://github.com/paperless-ngx/paperless-ngx/pull/14953))
-- Fix: correctly request full permissions for ocr templates @shamoon ([#15028](https://github.com/paperless-ngx/paperless-ngx/pull/15028))
-- Fix: Reject a bulk selection with invalid filters instead of selecting everything @stumpylog ([#14955](https://github.com/paperless-ngx/paperless-ngx/pull/14955))
-- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))
-
-### Documentation
-
-- Documentation: remove liblept\* package from bare metal instructions @shamoon ([#15014](https://github.com/paperless-ngx/paperless-ngx/pull/15014))
-
-### Dependencies
-
-- Chore: bump django and filelock for security fixes @stumpylog ([#15060](https://github.com/paperless-ngx/paperless-ngx/pull/15060))
+- Fix: exclude soft-deleted custom fields during WF filters @shamoon ([#15096](https://github.com/paperless-ngx/paperless-ngx/pull/15096))
+- Fix: avoid stale notes from prefetch @shamoon ([#15094](https://github.com/paperless-ngx/paperless-ngx/pull/15094))
+- Fix: clear zone ocr date format field when changing from parse date @shamoon ([#15091](https://github.com/paperless-ngx/paperless-ngx/pull/15091))
+- Fix: Check name uniqueness on update when the request doesn't include the owner @stumpylog ([#14960](https://github.com/paperless-ngx/paperless-ngx/pull/14960))
+- Fix: require global view\_note even for document notes @shamoon ([#15077](https://github.com/paperless-ngx/paperless-ngx/pull/15077))
+- Fix: Reject malformed saved view display fields with a 400 @stumpylog ([#14954](https://github.com/paperless-ngx/paperless-ngx/pull/14954))
+- Fix: use pdf mime type for emailing archive version @shamoon ([#15085](https://github.com/paperless-ngx/paperless-ngx/pull/15085))
+- Fix: show `non_field_errors` when creating objects from doc details @shamoon ([#15084](https://github.com/paperless-ngx/paperless-ngx/pull/15084))
+- Fix: index the latest document version’s page count @shamoon ([#15071](https://github.com/paperless-ngx/paperless-ngx/pull/15071))
+- Fix: fix dashboard card open button navigation @shamoon ([#15070](https://github.com/paperless-ngx/paperless-ngx/pull/15070))
 
 ### All App Changes
 
 <details>
-<summary>9 changes</summary>
+<summary>14 changes</summary>
 
-- Chore: update some npm packages @shamoon ([#15062](https://github.com/paperless-ngx/paperless-ngx/pull/15062))
-- Performance: Update zone OCR to reduce timeouts during rendering @stumpylog ([#15055](https://github.com/paperless-ngx/paperless-ngx/pull/15055))
-- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))
-- Chore: bump django and filelock for security fixes @stumpylog ([#15060](https://github.com/paperless-ngx/paperless-ngx/pull/15060))
-- Fix: remove NUL characters from parsed text so documents with them can be stored @stumpylog ([#15056](https://github.com/paperless-ngx/paperless-ngx/pull/15056))
-- Fix: accept an app logo too large to hold in memory instead of failing with a server error @stumpylog ([#14953](https://github.com/paperless-ngx/paperless-ngx/pull/14953))
-- Fix: correctly request full permissions for ocr templates @shamoon ([#15028](https://github.com/paperless-ngx/paperless-ngx/pull/15028))
-- Fix: Reject a bulk selection with invalid filters instead of selecting everything @stumpylog ([#14955](https://github.com/paperless-ngx/paperless-ngx/pull/14955))
-- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))
+- Fix: exclude soft-deleted custom fields during WF filters @shamoon ([#15096](https://github.com/paperless-ngx/paperless-ngx/pull/15096))
+- Fix: avoid stale notes from prefetch @shamoon ([#15094](https://github.com/paperless-ngx/paperless-ngx/pull/15094))
+- Performance: remove per-row queries in workflow matching and custom field lookups @stumpylog ([#15087](https://github.com/paperless-ngx/paperless-ngx/pull/15087))
+- Fix: clear zone ocr date format field when changing from parse date @shamoon ([#15091](https://github.com/paperless-ngx/paperless-ngx/pull/15091))
+- Fix: Check name uniqueness on update when the request doesn't include the owner @stumpylog ([#14960](https://github.com/paperless-ngx/paperless-ngx/pull/14960))
+- Tweak: clearer version numbering @shamoon ([#15081](https://github.com/paperless-ngx/paperless-ngx/pull/15081))
+- Fix: require global view\_note even for document notes @shamoon ([#15077](https://github.com/paperless-ngx/paperless-ngx/pull/15077))
+- Fix: Reject malformed saved view display fields with a 400 @stumpylog ([#14954](https://github.com/paperless-ngx/paperless-ngx/pull/14954))
+- Fix: use pdf mime type for emailing archive version @shamoon ([#15085](https://github.com/paperless-ngx/paperless-ngx/pull/15085))
+- Fix: show `non_field_errors` when creating objects from doc details @shamoon ([#15084](https://github.com/paperless-ngx/paperless-ngx/pull/15084))
+- Tweak: show 'original' instead of 'version 1' in versions dropdown @shamoon ([#15080](https://github.com/paperless-ngx/paperless-ngx/pull/15080))
+- Fix: index the latest document version’s page count @shamoon ([#15071](https://github.com/paperless-ngx/paperless-ngx/pull/15071))
+- Fix: fix dashboard card open button navigation @shamoon ([#15070](https://github.com/paperless-ngx/paperless-ngx/pull/15070))
+- Chore/fix: remove stargazers direct link @shamoon ([#15065](https://github.com/paperless-ngx/paperless-ngx/pull/15065))
 </details>
