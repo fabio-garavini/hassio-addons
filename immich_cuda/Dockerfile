@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-FROM ghcr.io/imagegenius/immich:3.4.2-cuda
+FROM ghcr.io/imagegenius/immich:3.4.3-cuda
 
 ARG BUILD_ARCH=amd64
 
