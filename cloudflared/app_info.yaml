@@ -1,11 +1,11 @@
 source:
   type: docker
   repo: cloudflare/cloudflared
-  current_version: 2026.12.1
+  current_version: 2026.12.2
   version_template: regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
-  build: 15
+  build: 16
   image: ghcr.io/fabio-garavini/hassio-cloudflared
 build:
   image: alpine
