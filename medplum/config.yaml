@@ -1,5 +1,5 @@
 name: Medplum
-version: 5.2.20-ha4
+version: 5.2.21-ha5
 slug: medplum
 description: Open-source healthcare platform with FHIR API and web app
 url: https://www.medplum.com
