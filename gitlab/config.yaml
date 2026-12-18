@@ -1,5 +1,5 @@
 name: Gitlab
-version: 19.6.4-ha28
+version: 19.7.0-ha29
 slug: gitlab
 description: Gitlab Comunity Edition
 url: https://gitlab.com/rluna-gitlab/gitlab-ce
