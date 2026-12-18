@@ -1,5 +1,5 @@
 
-FROM lscr.io/linuxserver/calibre:v9.20.0-ls439
+FROM lscr.io/linuxserver/calibre:v9.21.0-ls439
 
 ENV \
     START_DOCKER=false \
