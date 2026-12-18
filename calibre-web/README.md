@@ -22,7 +22,7 @@ Calibre Web at its library folder.
 - **Web-based reader** — read e-books in the browser, on any device
 - **Multi-user** — share your library with friends and family, each with
   their own account and permissions
-- **OPDS feed** — connect e-reader apps (KyBook, Moon+ Reader, Calibre
+- **OPDS feed** — connect e-reader apps (KyBook, Moon+ Reader, Lector, Calibre
   Companion, etc.) via the built-in OPDS catalog
 - **Upload & convert** — add new books directly through the web UI
 - **Metadata editing** — update covers, tags and author info on the fly
