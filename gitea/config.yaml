@@ -1,5 +1,5 @@
 name: Gitea
-version: 28.4.0-ha5
+version: 28.5.0-ha6
 slug: gitea
 description: Gitea is a Git hosting, code review, team collaboration, package
   registry, and CI/CD
