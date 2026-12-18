@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-FROM gitea/gitea:28.4.0
+FROM gitea/gitea:28.5.0
 
 ENV GITEA_WORK_DIR=/data \
     INSTALL_LOCK=true \
