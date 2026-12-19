@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-FROM ghcr.io/imagegenius/immich:3.4.3-openvino
+FROM ghcr.io/imagegenius/immich:4.0.0-openvino
 
 ARG BUILD_ARCH=amd64
 
