@@ -7,7 +7,7 @@ FROM gotenberg/gotenberg:${GOTENBERG_VERSION} AS gotenberg
 
 FROM apache/tika:${TIKA_VERSION}.0 AS tika
 
-FROM ghcr.io/paperless-ngx/paperless-ngx:3.6.2
+FROM ghcr.io/paperless-ngx/paperless-ngx:3.6.3
 
 ARG TIKA_VERSION
 ARG BUILD_ARCH=amd64
