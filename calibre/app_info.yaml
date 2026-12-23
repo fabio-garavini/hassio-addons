@@ -1,11 +1,11 @@
 source:
   type: github-releases
   repo: linuxserver/docker-calibre
-  current_version: v9.21.0-ls439
+  current_version: v9.21.0-ls440
   version_template: regex:^v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-ls(?<build>\d+)$
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
-  build: 23
+  build: 24
   image: ghcr.io/fabio-garavini/hassio-calibre
 build:
   image: lscr.io/linuxserver/calibre
