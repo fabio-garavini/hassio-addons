@@ -1,6 +1,6 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-FROM ghcr.io/advplyr/audiobookshelf:2.39.0
+FROM ghcr.io/advplyr/audiobookshelf:3.0.1
 
 ENV METADATA_PATH="/config/metadata"
 
