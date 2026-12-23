@@ -6,7 +6,7 @@
 FROM oven/bun:1 AS builder
 
 # renovate: datasource=github-releases packageName=goniszewski/grimoire versioning=regex:^v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
-ARG GRIMOIRE_VERSION="v1.6.1"
+ARG GRIMOIRE_VERSION="v1.6.2"
 
 WORKDIR /app
 

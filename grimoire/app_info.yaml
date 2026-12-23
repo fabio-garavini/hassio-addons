@@ -1,11 +1,11 @@
 source:
   type: github-releases
   repo: goniszewski/grimoire
-  current_version: v1.6.1
+  current_version: v1.6.2
   version_template: regex:^v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
 config:
   version_template: "{{major}}.{{minor}}.{{patch}}-ha{{app_build}}"
-  build: 13
+  build: 14
   image: ghcr.io/fabio-garavini/hassio-grimoire
 build:
   image: goniszewski/grimoire
