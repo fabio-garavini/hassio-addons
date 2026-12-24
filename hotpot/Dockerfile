@@ -1,6 +1,6 @@
-ARG BUILD_VERSION=0.5.2-ha7
+ARG BUILD_VERSION=0.6.0-ha8
 
-FROM ghcr.io/erik/hotpot:v0.5.2
+FROM ghcr.io/erik/hotpot:v0.6.0
 
 # Generic app variables
 ENV \
