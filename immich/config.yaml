@@ -8,6 +8,7 @@ arch:
   - aarch64
   - amd64
 init: false
+supervisor_api_tcp: false
 map:
   - type: app_config
     read_only: false

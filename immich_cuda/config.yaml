@@ -7,6 +7,7 @@ webui: "[PROTO:ssl]://[HOST]:[PORT:8080]"
 arch:
   - amd64
 init: false
+supervisor_api_tcp: false
 map:
   - type: app_config
     read_only: false
