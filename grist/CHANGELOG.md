@@ -1,83 +1,72 @@
-# 1.7.23-ha6
-
-- Generate and persist a unique boot key and session secret for each installation.
-- Add an optional boot-key override for unattended setup.
-- Add first-run documentation and configuration translations.
-
 ## What's Changed
 
 ### New features
 
-* **Math in Markdown cells**. Markdown cells show LaTeX as typeset math, inline as `$...$` or on its own line as `$$...$$`. Chemical formulas such as `$\ce{H2O}$` work too, and screen readers can read the result ([commit](https://github.com/gristlabs/grist-core/commit/bd39c5ea))
+* **Sign out everywhere else**. A new button on the Account page signs you out of Grist on all your other browsers and devices, for example after a lost laptop. Install admins can do the same for any user with `POST /api/users/:userId/reset-sessions` ([commit](https://github.com/gristlabs/grist-core/commit/db2dff27))
 
 ### Improvements
 
 * UI/UX
-  * Column lists in the right panel get a filter box when there are more than 10 columns. Contributed by @manuhabitela (#2572)
-  * Conditional style formulas can be edited in the expanded formula editor. Contributed by @manuhabitela (#2577)
-* Custom widgets
-  * Widgets made with the Widget Creator can now print themselves and show `alert()` and `confirm()` dialogs ([commit](https://github.com/gristlabs/grist-core/commit/6d69271a))
-  * Small custom widgets no longer scroll sideways. Contributed by @guillett (#2769)
-* Suggestions
-  * Accepting a suggestion applies all of its changes or none, and references to rows it adds point to the right rows (#2492)
-* Accessibility
-  * Keyboard focus stays in a side panel after changing something there, such as a widget's title. Contributed by @manuhabitela (#2435)
-* Sharing
-  * Users are sorted alphabetically in "Manage users" and in "View as" on the Access Rules page. Contributed by @Gwabix (#2607)
-* Access rules
-  * Leaving the Access Rules page with unsaved changes asks for confirmation. Contributed by @manuhabitela (#2557)
-* Attachments
-  * Duplicating a document with externally stored attachments warns that the copy won't include them, and links to how to [restore them](https://support.getgrist.com/exports/#restoring-external-attachments) ([commit](https://github.com/gristlabs/grist-core/commit/f6400061))
+  * `Ctrl+Shift+F` (`Cmd+Shift+F` on Mac) maximizes the active widget, and pressing it again restores it, which helps on a small screen. Contributed by @sofianebeloucif (#2508)
+  * Typing or pasting a date in a format other than its column's is faster (#2849)
+* Assistant
+  * The AI assistant can be turned off for everyone on a site, in "Site settings", or "Account settings" for a personal site ([commit](https://github.com/gristlabs/grist-core/commit/e2b825b2))
+* Security
+  * People whose only access to a document is through public sharing can no longer change its structure, such as tables, columns or pages, whatever the access rules say. They can still view or edit data as shared, and can make a copy and change that ([commit](https://github.com/gristlabs/grist-core/commit/953324fb))
+  * Webhooks, `REQUEST()` formulas and "Import from URL" now refuse internal network addresses, such as loopback, private ranges and cloud metadata, when no proxy is set in `GRIST_PROXY_FOR_UNTRUSTED_URLS`. These features were already off by default, since they can be misused to reach a server's internal network. If you point them at internal services, list those in `GRIST_EGRESS_ALLOWED_INTERNAL_IPS`, or set it to `*` to turn the check off ([commit](https://github.com/gristlabs/grist-core/commit/2fb36ca2))
+* Email
+  * Emails can skip loading images and fonts from SendGrid, Amazon and Google, so recipients' mail apps don't contact outside servers. Set `GRIST_SMTP_ASSETS_MODE` to `installation` to serve images from Grist itself, or `text` for plain-text emails ([commit](https://github.com/gristlabs/grist-core/commit/df25042a))
+* Storage
+  * On Amazon EKS, S3 document storage can use the pod's IAM role (IRSA) instead of access keys, so there are no long-lived keys to store and rotate. Set `GRIST_DOCS_S3_USE_AWS_CREDENTIAL_CHAIN` to use it. Contributed by @Anany-k (#1716)
+* Monitoring
+  * Log lines can carry the reverse proxy's request id and the client's IP address, to see where a session is used from or match lines with load balancer logs. See `GRIST_REQUEST_ID_HEADER`, `GRIST_LOG_CLIENT_IP` and `GRIST_TRUST_PROXY` ([commit](https://github.com/gristlabs/grist-core/commit/5e2716d7))
+  * New Prometheus metrics report open documents, their memory use, doc worker load and home database connections. They are served on `GRIST_PROMCLIENT_PORT`. Contributed by @RaitoBezarius (#2777)
+  * A doc worker that drops out of the pool after a temporary failure adds itself back, rather than sitting idle until restarted. Contributed by @RaitoBezarius (#2779)
 
 ### Fixes
 
-* A formula such as `SUM(Expenses.lookupRecords(Project=$id).Cost)` could report a false circular reference when the lookup found no rows ([commit](https://github.com/gristlabs/grist-core/commit/9a13dde7))
-* Links in cells that end in a dash, such as `https://example.com/a?b=c-`, keep the dash. Contributed by @gretavedberg (#2619)
-* Clicking the comment marker on a Reference List or Choice List cell now opens the comment (#2744)
-* A link in a comment to the same document opens in place instead of in a new tab (#2754)
-* A click into a dialog's field could be undone by the dialog taking focus back a moment after opening (#2748)
-* The member dialogs for team sites and workspaces counted members as guests, as in "1 of 2 guests", since 1.7.19 (#2746)
-* Widgets made with the Widget Creator now shrink to fit when the page layout changes ([commit](https://github.com/gristlabs/grist-core/commit/5be9b8b1))
-* While viewing a suggestion, custom widgets now get the data as it would be once accepted, instead of comparison values and removed rows ([commit](https://github.com/gristlabs/grist-core/commit/83f8452f))
-* Rows matched by webhook triggers were sent to everyone with the document open, including values hidden from them by access rules. They now go only to owners ([commit](https://github.com/gristlabs/grist-core/commit/7e38d4b2))
-* Merging an import into an existing table now requires read access to both tables in full, so it can't reveal data hidden by access rules ([commit](https://github.com/gristlabs/grist-core/commit/228c6d92))
-* Structure and access rule changes from users not allowed to make them are refused before they take effect, rather than applied and then undone. The error now reads "Blocked by full structure access rules" ([commit](https://github.com/gristlabs/grist-core/commit/492b602e))
+* Bitwarden's inline menu no longer covers the dropdown in Choice List cell editors and other fields that complete as you type (#2844)
+* Autocomplete suggestions in the formula editor could fail to appear when the server was slow to answer (#2855)
+* In the form editor, pasting an element right after cutting or copying it could do nothing (#2875)
+* A read-only form could be scrolled to reveal buttons that didn't work. It no longer scrolls (#2787)
+* The "Maximum characters" setting of a form's Text question had no room to show its value (#2864)
+* A form with no saved layout showed visitors only its first 9 fields. It now shows all of them ([commit](https://github.com/gristlabs/grist-core/commit/f442cbfa))
+* Text in forms is sanitized more strictly. A `<style>` at the very start of the text, which used to be dropped, now applies ([commit](https://github.com/gristlabs/grist-core/commit/2620b8cb))
+* The Access Rules page asked to discard unsaved changes when there were none (#2826)
+* Leaving document settings, or closing some dialogs, while they loaded could show a "Cannot read properties of null" error (#2853)
+* With widgets linked to each other, clicking a cell before they all loaded could put every cursor on the "add row" (#2751)
+* Only people who can manage access can now remove public access from a site, workspace or document. Preferences of logged-out visitors are kept only in their own browser ([commit](https://github.com/gristlabs/grist-core/commit/6516f9b2))
+* The original formula assistant now requires full read access to the document ([commit](https://github.com/gristlabs/grist-core/commit/451d1bdc))
+* The assistant now needs a signed-in user, and fetching a file from a URL for an import needs edit access ([commit](https://github.com/gristlabs/grist-core/commit/f0d60d38))
+* Renaming attachments now needs permission to change structure ([commit](https://github.com/gristlabs/grist-core/commit/ca9e86e9))
+* Connecting to Google Drive for an import or export has tighter checks ([commit](https://github.com/gristlabs/grist-core/commit/5bcbda40))
+* A migration removes leftover custom URLs of documents moved to another site before 1.7.22. Contributed by @fflorent (#2867)
 
 ### Full Grist edition extensions
 
 * Table syncing
-  * A table can now be a read-only copy of a table in another document, updated within about 30 seconds of changes there. "Allow syncing" in a table's menu on the Raw Data page offers it to anyone who can view the document, and each sync runs with the permissions of whoever set it up ([commit](https://github.com/gristlabs/grist-core/commit/ccf74cc3), [commit](https://github.com/gristlabs/grist-core/commit/10269bf6), [commit](https://github.com/gristlabs/grist-core/commit/944dc83d), [commit](https://github.com/gristlabs/grist-core/commit/034d0a4d), [commit](https://github.com/gristlabs/grist-core/commit/b928f90d))
-* Assistant
-  * The assistant panel shows each step as it happens, including the tools used and what they return ([commit](https://github.com/gristlabs/grist-core/commit/8d2cd0bf), [commit](https://github.com/gristlabs/grist-core/commit/efc52ada))
-  * Replies appear word by word. This is on by default for reasoning models and gpt-5/gpt-6 chat models, and `ASSISTANT_STREAMING` turns it on or off ([commit](https://github.com/gristlabs/grist-core/commit/0efb734a))
-  * The assistant asks before removing anything from a document, such as a table, column, page, or records. Each turn now costs one credit, however many requests it takes ([commit](https://github.com/gristlabs/grist-core/commit/ce40d1bf))
-  * The assistant could make a reference column show a column that doesn't exist, filling it with errors. It is now told which columns exist, and tries again ([commit](https://github.com/gristlabs/grist-core/commit/f3bffacd))
-* Comments
-  * The VIEW link in comment notification emails opens the right page and cell again ([commit](https://github.com/gristlabs/grist-core/commit/9ac580ce))
-* Grist Fleet
-  * If a server stops without handing off its documents, an admin can release them from the Servers list in the Admin Panel, so they open elsewhere. Also available as `DELETE /api/admin/servers/{id}`, and recorded in the audit log ([commit](https://github.com/gristlabs/grist-core/commit/311f0c77))
+  * A "Cross-document tables" button on the Raw Data page shows how to sync tables between documents. On the community edition, install admins can switch to the full edition from there. Owners and editors can now allow several tables for syncing at once. See the [synced tables](https://support.getgrist.com/synced-tables/) docs ([commit](https://github.com/gristlabs/grist-core/commit/899531c8))
+* OAuth apps
+  * A new `doc.users:read` scope lets an OAuth app list the users who can access a document ([commit](https://github.com/gristlabs/grist-core/commit/11072a57))
 
 ## Contributions
 
-* Grist Labs: @berhalak, @dsagal, @georgegevoian, @paulfitz, @Spoffy
-* @manuhabitela: unsaved-changes warning on the Access Rules page (#2557), keyboard focus in side panels (#2435), filters for the right panel's column lists (#2572), expandable conditional style formulas (#2577)
-* @guillett: no sideways scroll in small custom widgets (#2769)
-* @Gwabix: alphabetical user lists (#2607)
-* @gretavedberg: links ending in a dash (#2619)
-* @hexaltation: translatable filter menu buttons (#2736)
-* @fflorent: `importFromGrist` docs (#2755)
-* @sofianebeloucif: a test fix for grid scrolling (#2757)
+* Grist Labs: @berhalak, @dsagal, @paulfitz, @Spoffy
+* @RaitoBezarius: Prometheus metrics (#2777), doc workers rejoining the pool (#2779), newer gVisor releases (#2847)
+* @Anany-k: S3 storage with IAM roles (#1716)
+* @sofianebeloucif: shortcut to maximize a widget (#2508)
+* @fflorent: cleanup of leftover document URLs (#2867)
+* @sabarishknight: docs link and spelling fixes (#2918)
 
 ### Translations
 
-* Barna Kovács
-* Daniel Nylander
-* Grégoire Cutzach
+* bittin
+* David Heide
 * Martin Harari Thuresson
-* Martin Meyerhoff
 * Orwa Diraneyya
 * RaywanS
+* Romain Thoyer
 
-**Full Changelog**: https://github.com/gristlabs/grist-core/compare/v1.7.22...v1.7.23
+**Full Changelog**: https://github.com/gristlabs/grist-core/compare/v1.7.23...v1.7.24
 
 [Join our Discord Community](https://discord.gg/MYKpYQ3fbP) if you'd like to get into development of Grist.
