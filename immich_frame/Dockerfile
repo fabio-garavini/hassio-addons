@@ -1,8 +1,8 @@
 # check=skip=SecretsUsedInArgOrEnv
 
-FROM ghcr.io/immichframe/immichframe:v1.0.40.0
+FROM ghcr.io/immichframe/immichframe:v1.0.41.0
 
-ARG BUILD_VERSION=1.0.40.0-ha6
+ARG BUILD_VERSION=1.0.41.0-ha7
 
 # Container Environment variables
 ENV \
