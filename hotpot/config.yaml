@@ -1,5 +1,5 @@
 name: Hotpot
-version: 0.5.2-ha7
+version: 0.6.0-ha8
 slug: hotpot
 description: Heatmap renderer and tile server for GPS activity data
 url: https://github.com/erik/hotpot
